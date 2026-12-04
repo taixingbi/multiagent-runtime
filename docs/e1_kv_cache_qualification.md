@@ -1,6 +1,6 @@
 # E1 B02 — GPU Memory and KV Cache Qualification
 
-Status: **APC phase being re-measured from gpu-node-1 (E-D11).** The first APC measurement (13:16–13:18 ET) was taken over the Mac–node Wi-Fi link. Its latencies are network-contaminated, and the tables below are replaced when the node-local rerun completes. The memory accounting and the cached-token counts are unaffected. The no-cache phase (`B02_noapc`) runs after the controlled restart and is appended here. Raw data: `results/e1/raw/B02_micro_apc/` and `results/e1/b02_memory_raw.txt`.
+Status: **APC phase done, measured on gpu-node-1 against localhost (2026-12-04 13:30–13:32 ET; E-D11).** An earlier measurement over the Mac–node Wi-Fi link (13:16–13:18 ET) was invalidated for network jitter and archived. The no-cache phase (`B02_noapc`) runs after the controlled restart and is appended here. The no-cache phase (`B02_noapc`) runs after the controlled restart and is appended here. Raw data: `results/e1/raw/B02_micro_apc/` and `results/e1/b02_memory_raw.txt`.
 
 ## GPU memory accounting (gpu-node-1, RTX 3090, 24,576 MiB)
 
@@ -26,18 +26,18 @@ Five repetitions per length. Prompts were calibrated to exact templated token co
 
 | Input tokens | Cold (cache reset) | Warm (same prompt) | Nonmatching (other prompt cached) | Cached tokens: warm / nonmatch |
 |---|---|---|---|---|
-| 256 | 142.7 [106–176] | 38.9 [36–44] | 85.8 [79–94] | 240 / 16 |
-| 512 | 256.7 [184–262] | 39.2 [38–43] | 166.7 [161–173] | 496 / 16 |
-| 1,024 | 375.5 [299–462] | 41.6 [38–70] | 243.8 [232–285] | 1,008 / 16 |
-| 2,048 | 538.2 [463–624] | 48.4 [42–57] | 433.9 [427–490] | 2,032 / 16 |
-| 3,072 | 758.8 [673–830] | 53.8 [45–60] | 681.3 [661–712] | 3,056 / 16 |
+| 256 | 77 [76–137] | 26 [26–26] | 68 [67–68] | 240 / 16 |
+| 512 | 153 [152–154] | 27 [26–27] | 155 [153–155] | 496 / 16 |
+| 1,024 | 232 [230–234] | 29 [29–29] | 230 [226–231] | 1,008 / 16 |
+| 2,048 | 430 [427–434] | 33 [32–34] | 425 [423–428] | 2,032 / 16 |
+| 3,072 | 665 [657–671] | 36 [36–36] | 655 [648–656] | 3,056 / 16 |
 
 Observations:
 
 1. **Reuse occurs, at full-block granularity.** A warm identical prompt reuses n − 16 tokens: every full block except the last, which vLLM always recomputes so it can produce logits. A nonmatching prompt of the same shape reuses exactly 16 tokens, one block covering the shared system prompt and chat-template opener.
-2. **Warm TTFT is almost flat (39 → 54 ms over 256 → 3,072 tokens).** Cold TTFT grows roughly linearly. At 3,072 tokens the warm TTFT is 14× lower.
-3. **"Cold" right after `/reset_prefix_cache` is slower than "nonmatch" even at 256 tokens (143 ms vs 86 ms), though both compute nearly all tokens.** The first request after a reset appears to pay a fixed cost of roughly 50–90 ms. B05 therefore separates cold-run effects from steady state and does not read the cold-minus-warm difference as pure prefill time.
-4. Single-stream decode is about 50 tokens/s (median 50–58) and does not depend on caching.
+2. **Warm TTFT is almost flat (26 → 36 ms over 256 → 3,072 tokens).** Cold TTFT grows almost linearly, at about 0.21 ms per token. At 3,072 tokens the warm TTFT is 18× lower.
+3. Cold (right after `/reset_prefix_cache`) and nonmatching prompts have the same TTFT within noise. The reset adds no measurable first-request cost; an apparent 50–90 ms cost in the invalidated Wi-Fi run was a network artifact.
+4. Single-stream decode is 50.0 tokens/s (median) and does not depend on caching.
 
 Server counters over the APC phase: 138,215 prompt tokens, of which 34,560 were cache hits (25.0%). That equals the client-side `cached_tokens` sum and the `prompt_tokens_by_source{local_cache_hit}` counter. There were 0 preemptions, and queue time was negligible (2 ms total across 100 requests).
 
