@@ -18,3 +18,4 @@ Tracks E1 blocks only. External workloads that share gpu-node-1 are resource con
 | B05a | stopped | 2026-12-04 13:19 | 2026-12-04 13:25 ET | 5 runs done over Wi-Fi, then stopped: TTFT stalls traced to Mac–node network jitter (E-D11); runs archived; diagnosis and fix 13:25–13:30 |
 | B02b | done | 2026-12-04 13:30 | 2026-12-04 13:32 ET | APC phase rerun on node (localhost): 100 req, 0 failed, 103 s GPU; cold 77→665 ms, warm 26→36 ms (256→3,072 tok); noapc phase after restart |
 | B05 | done | 2026-12-04 13:32 | 2026-12-04 13:55 ET | 22/22 runs from node, 0 retries; analysis below |
+| B06a | done | 2026-12-04 14:00 | 2026-12-04 14:19 ET | APC arms 18/18 runs from node, 0 retries; B05 real rerun 13:57–13:59 |

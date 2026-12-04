@@ -72,11 +72,5 @@
  "reset_endpoint": "POST /reset_prefix_cache (observed in log; used previously)",
  "occupancy_at_record": "busy with an external workload (another project; see configs/gpu_external_occupancy.json): GPU 100% util, 20207 MiB used. Resource constraint only.",
  "e1_gpu_blocks_status": "waiting for gpu-node-1 availability; E1 GPU work, restarts and cache resets start only after preflight P1-P6 pass",
- "current": {
-  "manifest": "B06_apc",
-  "run": "B06_apc_W2_P1_syn_r1",
-  "started_et": "2026-12-04 13:55:21 ET",
-  "index": 1,
-  "pending": 18
- }
+ "current": null
 }
