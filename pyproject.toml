@@ -1,7 +1,7 @@
 [project]
-name = "e1"
+name = "multiagent-runtime"
 version = "0.1.0"
-description = "E1: single-GPU multi-agent KV cache characterization on stock vLLM"
+description = "MultiAgentRuntime research program (E1: single-GPU multi-agent KV cache characterization on stock vLLM)"
 requires-python = ">=3.11"
 dependencies = ["httpx>=0.27", "numpy>=1.26"]
 
