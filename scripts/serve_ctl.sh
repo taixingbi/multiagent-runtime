@@ -30,13 +30,13 @@ stop() {
 start() {
   local mode=$1; shift
   local flag; [[ $mode == apc ]] && flag=--enable-prefix-caching || flag=--no-enable-prefix-caching
-  r "ss -ltn | grep -q ':8000 ' && { echo 'already running (port 8000 in use)'; exit 5; }; source ~/miniconda3/etc/profile.d/conda.sh && conda activate vllm && nohup env CUDA_VISIBLE_DEVICES=0 VLLM_SERVER_DEV_MODE=1 $ENVBIN/vllm serve $BASE $flag $* > ~/vllm_e1_\$(date +%Y%m%dT%H%M%S).log 2>&1 < /dev/null & echo started"
+  r "ss -ltn | grep -q ':8000 ' && { echo 'already running (port 8000 in use)'; exit 5; }; source ~/miniconda3/etc/profile.d/conda.sh && conda activate vllm && setsid nohup env CUDA_VISIBLE_DEVICES=0 VLLM_SERVER_DEV_MODE=1 $ENVBIN/vllm serve $BASE $flag $* > ~/vllm_e1_\$(date +%Y%m%dT%H%M%S).log 2>&1 < /dev/null & echo started"
   for i in $(seq 1 90); do r 'curl -sf localhost:8000/v1/models >/dev/null' && { echo ready; r "grep -hE 'non-default args|GPU KV cache size' \$(ls -t ~/vllm_e1_*.log | head -1) | tail -2 | cut -c1-400"; return 0; }; sleep 4; done
   echo "not ready"; exit 6
 }
 
 restore() {
-  r "ss -ltn | grep -q ':8000 ' && { echo 'running; stop first'; exit 5; }; source ~/miniconda3/etc/profile.d/conda.sh && conda activate vllm && nohup env CUDA_VISIBLE_DEVICES=0 VLLM_SERVER_DEV_MODE=1 $ENVBIN/vllm serve $ORIG >> ~/vllm.log 2>&1 < /dev/null & echo started-original"
+  r "ss -ltn | grep -q ':8000 ' && { echo 'running; stop first'; exit 5; }; source ~/miniconda3/etc/profile.d/conda.sh && conda activate vllm && setsid nohup env CUDA_VISIBLE_DEVICES=0 VLLM_SERVER_DEV_MODE=1 $ENVBIN/vllm serve $ORIG >> ~/vllm.log 2>&1 < /dev/null & echo started-original"
   for i in $(seq 1 90); do r 'curl -sf localhost:8000/v1/models >/dev/null' && { echo ready; return 0; }; sleep 4; done
   exit 6
 }
