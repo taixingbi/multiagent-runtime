@@ -1,5 +1,5 @@
 """E1.5 preflight (authorization section 6). Reuses E1's P1 (idle + external occupants released) and P3 (scope:
-endpoint is gpu-node-1, no AWS/Bedrock code); adds E1.5-specific checks.
+endpoint is gpu-node-1, no cloud-provider SDK code); adds E1.5-specific checks.
 
   uv run python scripts/e15_preflight.py --mode S-obs [--live] [--offline]
 
