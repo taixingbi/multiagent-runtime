@@ -1,6 +1,6 @@
 # E1 B02 — GPU Memory and KV Cache Qualification
 
-Status: **APC phase done (2026-12-04 13:16–13:18 ET).** The no-cache phase (`B02_noapc`) runs after the controlled restart and is appended here. Raw data: `results/e1/raw/B02_micro_apc/` and `results/e1/b02_memory_raw.txt`.
+Status: **APC phase being re-measured from gpu-node-1 (E-D11).** The first APC measurement (13:16–13:18 ET) was taken over the Mac–node Wi-Fi link. Its latencies are network-contaminated, and the tables below are replaced when the node-local rerun completes. The memory accounting and the cached-token counts are unaffected. The no-cache phase (`B02_noapc`) runs after the controlled restart and is appended here. Raw data: `results/e1/raw/B02_micro_apc/` and `results/e1/b02_memory_raw.txt`.
 
 ## GPU memory accounting (gpu-node-1, RTX 3090, 24,576 MiB)
 

@@ -17,3 +17,5 @@
 {"block": "B05", "et": "2026-12-04 13:22:55 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W2_P0_syn_r3", "utc": "2026-12-04T18:22:55+00:00", "wall_s": 82.9}
 {"block": "B05", "et": "2026-12-04 13:23:23 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W1_P0_syn_r1", "utc": "2026-12-04T18:23:23+00:00", "wall_s": 28.4}
 {"block": "B05", "et": "2026-12-04 13:23:32 ET", "event": "run_failed", "rc": 1, "run": "B05_apc_cold_W1_P0_syn_r2", "utc": "2026-12-04T18:23:32+00:00", "wall_s": 8.6}
+{"block": "B05", "et": "2026-12-04 13:24:55 ET", "event": "manifest_start", "manifest": "B05", "pending": 18, "utc": "2026-12-04T18:24:55+00:00"}
+{"block": "B05", "et": "2026-12-04 13:25:24 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W1_P0_syn_r2", "utc": "2026-12-04T18:25:24+00:00", "wall_s": 29.2}

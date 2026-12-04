@@ -5,6 +5,9 @@
 * Verifies the manifest's sha256 against configs/e1_experiments/manifest_index.json (frozen manifests only).
 * Verifies the live server's prefix-caching mode (vllm:cache_config_info) matches the manifest's "server".
 * Skips runs whose output already has meta.json (resume after interruption); never overwrites.
+* Real runs execute ON gpu-node-1 against localhost:8000 (E-D11: the Mac-node Wi-Fi link adds up to ~0.8 s of
+  jitter to client timings). Code and task data are rsynced to ~/e1_runner/ on the node; each finished run's
+  directory is rsynced back. The node's existing Python is used; nothing is installed there.
 * Persists progress to results/e1/state.json ("current") and results/e1/block_tracking.jsonl before/after runs.
 Mock runs go to results/e1/raw/_mock/ and touch neither state.json nor block_tracking.jsonl.
 """
@@ -59,6 +62,31 @@ def argv(run: dict, mock: bool) -> list[str]:
     if mock:
         out.append("--mock")
     return out
+
+
+NODE = "gpu-node-1"
+REMOTE_ROOT = "e1_runner/multiagent-runtime"  # under the node user's home; code + data only, no installs
+REMOTE_PY = "/home/tb/miniconda3/envs/vllm/bin/python"  # existing interpreter (httpx, numpy); never modified
+
+
+def sync_code() -> None:
+    """Copy code, configs and task data to the node (E-D11). Results never flow this way."""
+    subprocess.run(["ssh", "-o", "BatchMode=yes", NODE, f"mkdir -p {REMOTE_ROOT}/results/e1/raw"], check=True)
+    subprocess.run(["rsync", "-a", "--delete", "--exclude", "__pycache__", "src", "scripts", "configs", "data",
+                    f"{NODE}:{REMOTE_ROOT}/"], cwd=ROOT, check=True)
+
+
+def remote_cmd(cmd: list[str], git: str) -> list[str]:
+    """Run a script on the node against localhost:8000 so client timings exclude the Mac-node network."""
+    args = " ".join(f"'{x}'" for x in cmd[2:])
+    inner = (f"cd {REMOTE_ROOT} && E1_BASE_URL=http://localhost:8000 E1_NODE_LOCAL=1 E1_GIT={git} "
+             f"{REMOTE_PY} scripts/{Path(cmd[1]).name} {args}")
+    return ["ssh", "-o", "BatchMode=yes", NODE, inner]
+
+
+def fetch(run: dict) -> None:
+    subprocess.run(["rsync", "-a", f"{NODE}:{REMOTE_ROOT}/results/e1/raw/{run['name']}", str(ROOT / "results/e1/raw/")],
+                   check=False, capture_output=True)
 
 
 def done_path(run: dict, mock: bool) -> Path:
@@ -118,14 +146,25 @@ def main() -> None:
         for r in pending:
             print(" ".join(argv(r, a.mock)[1:]))
         return
-    track({"block": man["block"], "manifest": a.key, "event": "manifest_start", "pending": len(pending)}, a.mock)
+    git = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                         check=False).stdout.strip()
+    if not a.mock:
+        sync_code()
+    track({"block": man["block"], "manifest": a.key, "event": "manifest_start", "pending": len(pending),
+           "client": "mock" if a.mock else "gpu-node-1 localhost"}, a.mock)
     for i, r in enumerate(pending, 1):
         set_current({"manifest": a.key, "run": r["name"], "started_et": et_now(), "index": i,
                      "pending": len(pending)}, a.mock)
         t0 = time.time()
         env = os.environ | {"E1_MOCK_APC": "1" if man["server"] == "apc" else "0"}
         for attempt in (1, 2):  # one bounded retry of a failed run; partial output is kept for audit
-            p = subprocess.run(argv(r, a.mock), cwd=ROOT, capture_output=True, text=True, check=False, env=env)
+            cmd = argv(r, a.mock) if a.mock else remote_cmd(argv(r, False), git)
+            p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False, env=env)
+            if not a.mock:
+                fetch(r)
+                if p.returncode != 0:  # clear the node-side partial so the retry starts clean
+                    subprocess.run(["ssh", "-o", "BatchMode=yes", NODE,
+                                    f"rm -rf {REMOTE_ROOT}/results/e1/raw/{r['name']}"], check=False)
             ok = p.returncode == 0 and done_path(r, a.mock).exists()
             if ok or attempt == 2:
                 break
@@ -140,6 +179,12 @@ def main() -> None:
             print(f"[{et_now()}] retrying {r['name']} (rc={p.returncode})", flush=True)
             time.sleep(5)
         dt = round(time.time() - t0, 1)
+        meta_p = done_path(r, a.mock).parent / "meta.json"
+        if ok and not a.mock and meta_p.exists():  # index lives on the Mac; the node copy is discarded
+            m = json.loads(meta_p.read_text())
+            with (ROOT / "results/e1/run_index.jsonl").open("a") as f:
+                f.write(json.dumps({"name": r["name"], "wall_s": m.get("wall_s"), "end_et": m.get("end_et"),
+                                    "n_tasks": m.get("n_tasks"), "client": m.get("client_host")}) + "\n")
         track({"block": man["block"], "run": r["name"], "event": "run_done" if ok else "run_failed", "wall_s": dt,
                "rc": p.returncode}, a.mock)
         print(f"[{et_now()}] {i}/{len(pending)} {r['name']} {'ok' if ok else 'FAILED'} {dt}s", flush=True)

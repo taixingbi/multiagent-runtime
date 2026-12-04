@@ -76,6 +76,11 @@ class GpuSampler:
         self.f = self.out.open("w")
         self.f.write(q + "\n")
         self.f.flush()
+        if os.environ.get("E1_NODE_LOCAL") == "1":  # running on the GPU node itself (E-D11): no ssh hop
+            self.p = subprocess.Popen(
+                ["nvidia-smi", f"--query-gpu={q}", "--format=csv,noheader,nounits", "-lms", str(self.period)],
+                stdout=self.f, stderr=subprocess.DEVNULL)
+            return
         self.p = subprocess.Popen(
             ["ssh", "-o", "BatchMode=yes", self.host,
              (f"echo $$ > /tmp/e1_gpu_sampler.pid; exec nvidia-smi --query-gpu={q} --format=csv,noheader,nounits "
@@ -86,8 +91,10 @@ class GpuSampler:
         if self.p:
             self.p.terminate()
             self.p.wait(timeout=10)
-            subprocess.run(["ssh", "-o", "BatchMode=yes", self.host, "kill $(cat /tmp/e1_gpu_sampler.pid) 2>/dev/null; rm -f /tmp/e1_gpu_sampler.pid"],
-                           check=False, capture_output=True)
+            if os.environ.get("E1_NODE_LOCAL") != "1":
+                subprocess.run(["ssh", "-o", "BatchMode=yes", self.host,
+                                "kill $(cat /tmp/e1_gpu_sampler.pid) 2>/dev/null; rm -f /tmp/e1_gpu_sampler.pid"],
+                               check=False, capture_output=True)
         self.f.close()
 
 

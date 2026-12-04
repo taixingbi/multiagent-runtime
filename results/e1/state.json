@@ -74,7 +74,9 @@
  "e1_gpu_blocks_status": "waiting for gpu-node-1 availability; E1 GPU work, restarts and cache resets start only after preflight P1-P6 pass",
  "current": {
   "manifest": "B05",
-  "failed_run": "B05_apc_cold_W1_P0_syn_r2",
-  "at_et": "2026-12-04 13:23:32 ET"
+  "run": "B05_apc_cold_W1_P0_syn_r3",
+  "started_et": "2026-12-04 13:25:24 ET",
+  "index": 2,
+  "pending": 18
  }
 }

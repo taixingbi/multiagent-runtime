@@ -85,8 +85,10 @@ def main() -> None:
     meta = {"name": a.name, "args": vars(a), "n_tasks": len(tasks), "task_ids": [t["task_id"] for t in tasks],
             "server_cache_config": cfg, "sampling_pins": SAMPLING_PINS, "templates_sha256": hashlib.sha256(
                 json.dumps(template_registry(), sort_keys=True).encode()).hexdigest(),
-            "git": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True,
-                                  text=True, check=False).stdout.strip() or None}
+            "git": os.environ.get("E1_GIT") or subprocess.run(
+                ["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                check=False).stdout.strip() or None,
+            "client_host": "gpu-node-1 (localhost)" if os.environ.get("E1_NODE_LOCAL") == "1" else "local"}
     if a.reset:
         meta["reset_status"] = client.reset_prefix_cache()
 
