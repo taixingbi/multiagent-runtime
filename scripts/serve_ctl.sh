@@ -3,7 +3,7 @@
 #   serve_ctl.sh status | idle-check | stop | start <apc|noapc> [extra vllm args...] | restore
 # The start command is the ORIGINAL recorded command (results/e1/state.json) with only the prefix-caching flag
 # and explicitly listed extra args changed. `restore` relaunches the exact original command.
-# Refuses to stop if requests are running/waiting or a MultiAgentFailBench job is active.
+# Refuses to stop if requests are running/waiting or a MultiAgentFailBench job targeting node-1 is active.
 set -euo pipefail
 H=gpu-node-1
 ENVBIN=/home/tb/miniconda3/envs/vllm/bin
@@ -15,7 +15,7 @@ idle_check() {
   local m; m=$(r 'curl -s localhost:8000/metrics' || true)
   local run wait; run=$(echo "$m" | awk '/^vllm:num_requests_running/{s+=$2} END{print s+0}')
   wait=$(echo "$m" | awk '/^vllm:num_requests_waiting/{s+=$2} END{print s+0}')
-  local afb; afb=$(pgrep -fl 'p16_1_|multiagentfailbench' | grep -v serve_ctl | wc -l | tr -d ' ')
+  local afb; afb=$(pgrep -fl 'p16_1_queue\.sh n1|--node qwen7b|inj_qwen7b|p16_1_pipeline\.sh' | grep -v -e serve_ctl -e pgrep | wc -l | tr -d ' ')
   echo "running=$run waiting=$wait local_afb_procs=$afb"
   [[ "$run" == "0" && "$wait" == "0" && "$afb" == "0" ]]
 }
