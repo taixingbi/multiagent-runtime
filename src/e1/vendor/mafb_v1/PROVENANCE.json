@@ -1,5 +1,5 @@
 {
- "contracts_json": "generated read-only from multiagentfailbench.agents.base._v1_family('v1').specs[role].response_format() and .prompt_hash (python -B, no writes to the source repo)",
+ "contracts_json": "generated read-only from multiagentfailbench.agents.base._v1_family('v1').specs[role].response_format() and .prompt_hash (python -B, no writes to the source repo); regenerated 2026-12-04 13:57 ET without key sorting so schema property order matches MAFB OUTPUT_KEY_ORDER (E-D12)",
  "local_clone": "~/Documents/paper/platform1-multiAgentFailBench/multiagentfailbench",
  "ported_logic": {
   "final_answer": "orchestration.chain._final_answer, reject_policy=no_answer",
@@ -12,7 +12,7 @@
  "repo_head": "cf1dc3d",
  "sha256": {
   "answer_formats_v1.json": "2567fd7618ae2f8f386e2245b2ad874d567f8ee9e3a2727b2c41bcd560279743",
-  "contracts.json": "701439cace26020b49c4d222e79951df1b9757f853cf628f615a8266d02c0c40",
+  "contracts.json": "edc354a2c4473ecc2428f1f5828ac0fe754c3bc87896c9b8554c66bae3f51d3b",
   "executor_v1.txt": "353779a6c5fc0b1d7968836df20008067cb74503c2f949558e5fe7284e6bc0db",
   "planner_v1.txt": "5c68047ef16c1ff962f8094bbdcda372848ce8990963a3c8731712589d7512be",
   "verifier_v1.txt": "f5a583bc2fb68d59cc0780ed692029806d6b68f9457bc50dedc9ca622812f4c5"

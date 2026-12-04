@@ -84,7 +84,7 @@ def main() -> None:
     cfg = server_config(client.metrics_text())
     meta = {"name": a.name, "args": vars(a), "n_tasks": len(tasks), "task_ids": [t["task_id"] for t in tasks],
             "server_cache_config": cfg, "sampling_pins": SAMPLING_PINS, "templates_sha256": hashlib.sha256(
-                json.dumps(template_registry(), sort_keys=True).encode()).hexdigest(),
+                json.dumps(template_registry()).encode()).hexdigest(),  # order-preserving: key order matters (E-D12)
             "git": os.environ.get("E1_GIT") or subprocess.run(
                 ["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
                 check=False).stdout.strip() or None,

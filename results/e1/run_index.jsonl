@@ -19,4 +19,3 @@
 {"name": "B05_apc_cold_len2400_W2_P0_syn_r1", "wall_s": 70.71, "end_et": "2026-12-04T13:49:50-05:00", "n_tasks": 12, "client": "gpu-node-1 (localhost)"}
 {"name": "B05_apc_cold_len2400_W2_P0_syn_r2", "wall_s": 70.77, "end_et": "2026-12-04T13:51:03-05:00", "n_tasks": 12, "client": "gpu-node-1 (localhost)"}
 {"name": "B05_apc_cold_len2400_W2_P0_syn_r3", "wall_s": 70.76, "end_et": "2026-12-04T13:52:15-05:00", "n_tasks": 12, "client": "gpu-node-1 (localhost)"}
-{"name": "B05_apc_W2_P0_real", "wall_s": 159.64, "end_et": "2026-12-04T13:54:56-05:00", "n_tasks": 120, "client": "gpu-node-1 (localhost)"}

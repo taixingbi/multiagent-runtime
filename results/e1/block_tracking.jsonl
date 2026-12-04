@@ -46,3 +46,4 @@
 {"block": "B05", "et": "2026-12-04 13:52:16 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len2400_W2_P0_syn_r3", "utc": "2026-12-04T18:52:16+00:00", "wall_s": 72.2}
 {"block": "B05", "et": "2026-12-04 13:54:58 ET", "event": "run_done", "rc": 0, "run": "B05_apc_W2_P0_real", "utc": "2026-12-04T18:54:58+00:00", "wall_s": 161.3}
 {"block": "B05", "et": "2026-12-04 13:54:58 ET", "event": "manifest_done", "manifest": "B05", "utc": "2026-12-04T18:54:58+00:00"}
+{"block": "B06", "client": "gpu-node-1 localhost", "et": "2026-12-04 13:55:21 ET", "event": "manifest_start", "manifest": "B06_apc", "pending": 18, "utc": "2026-12-04T18:55:21+00:00"}

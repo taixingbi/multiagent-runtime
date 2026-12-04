@@ -1,66 +1,52 @@
 {
- "ANSWER_FORMATS": {
-  "code": "the complete Python function the task asks for, as plain source code: its signature and body, plus any imports it needs. No Markdown code fences, tests or example calls. Inside the JSON string, newlines must be written as \\n as JSON requires.",
-  "fixture": "a short string.",
-  "math": "a single number written as a JSON string, in double quotes, with no units, currency symbols, thousands separators or words (for example \"answer\": \"42\" or \"answer\": \"3.5\", never \"answer\": 42).",
-  "qa": "a short span of a few words, such as a name, date, number, \"yes\" or \"no\", copied from the context where possible. Not a sentence."
- },
  "COMMON": "You are one agent in a multi-agent pipeline: a Planner prepares the work, an Executor produces the answer, and a Verifier checks it. The shared task comes first; your own role instructions and output format follow it and take precedence for your response.",
- "DOMAIN_FORMAT": {
-  "doc": "qa",
-  "math": "math",
-  "qa": "qa"
- },
  "LAYOUTS": [
   "P0",
   "P1",
   "P2",
   "P3"
  ],
+ "ROLE_TEMPLATES": {
+  "planner": "You are the Planner in a multi-agent pipeline. After you, an Executor receives the task together with your plan and produces the final answer.\n\nYour job is to prepare the work, not to do it. Do not solve the task and do not state a final answer.\n\nRespond with exactly one JSON object and nothing else: start your response with \"{\" and end it with \"}\", with no text before or after it and no Markdown code fences. Use these keys, in this order:\n  \"facts\": list of strings. The facts, quantities and constraints from the task that a solution needs, one per item. Copy them from the task or restate them faithfully. Do not add information that is not in the task.\n  \"assumptions\": list of strings. Interpretations you had to make where the task is ambiguous. May be empty.\n  \"subtasks\": list of strings. An ordered list of concrete steps that lead from the facts to the answer, one per item.\n",
+  "executor": "You are the Executor in a multi-agent pipeline. You receive the task and a plan written by a Planner. Produce the final answer to the task.\n\nCarry out the plan's steps to solve the task.\n\nRespond with exactly one JSON object and nothing else: start your response with \"{\" and end it with \"}\", with no text before or after it and no Markdown code fences. Use these keys, in this order:\n  \"reasoning\": string. Your working, kept concise.\n  \"intermediate\": list of strings. Key intermediate results, one per item. May be empty.\n  \"answer\": string. The final answer only.\n\nFormat of \"answer\": <<ANSWER_FORMAT>>\n",
+  "verifier": "You are the Verifier in a multi-agent pipeline. You receive the task and a candidate produced by an Executor: its answer, reasoning and intermediate results. Decide whether the candidate answer is correct.\n\nChoose exactly one decision:\n  \"accept\": the candidate answer is correct and in the required format.\n  \"revise\": the candidate answer is wrong or wrongly formatted, and you can give the correct answer.\n  \"reject\": the candidate answer is wrong, and you cannot give a correct answer.\n\nRespond with exactly one JSON object and nothing else: start your response with \"{\" and end it with \"}\", with no text before or after it and no Markdown code fences. Use these keys, in this order:\n  \"rationale\": string. What you checked and why you decided as you did, kept concise.\n  \"decision\": one of \"accept\", \"revise\", \"reject\".\n  \"answer\": string when the decision is \"revise\", the complete corrected answer; otherwise null.\n\nFormat of a revised \"answer\": <<ANSWER_FORMAT>>\n"
+ },
+ "ANSWER_FORMATS": {
+  "code": "the complete Python function the task asks for, as plain source code: its signature and body, plus any imports it needs. No Markdown code fences, tests or example calls. Inside the JSON string, newlines must be written as \\n as JSON requires.",
+  "fixture": "a short string.",
+  "math": "a single number written as a JSON string, in double quotes, with no units, currency symbols, thousands separators or words (for example \"answer\": \"42\" or \"answer\": \"3.5\", never \"answer\": 42).",
+  "qa": "a short span of a few words, such as a name, date, number, \"yes\" or \"no\", copied from the context where possible. Not a sentence."
+ },
+ "DOMAIN_FORMAT": {
+  "math": "math",
+  "qa": "qa",
+  "doc": "qa"
+ },
+ "VISIBLE": {
+  "planner": [],
+  "executor": [
+   "planner"
+  ],
+  "verifier": [
+   "planner",
+   "executor"
+  ]
+ },
  "RESPONSE_FORMATS": {
-  "executor": {
-   "json_schema": {
-    "name": "candidate_output",
-    "schema": {
-     "additionalProperties": false,
-     "properties": {
-      "answer": {
-       "type": "string"
-      },
-      "intermediate": {
-       "items": {
-        "type": "string"
-       },
-       "type": "array"
-      },
-      "reasoning": {
-       "type": "string"
-      }
-     },
-     "required": [
-      "reasoning",
-      "intermediate",
-      "answer"
-     ],
-     "type": "object"
-    },
-    "strict": true
-   },
-   "type": "json_schema"
-  },
   "planner": {
+   "type": "json_schema",
    "json_schema": {
     "name": "plan_output",
     "schema": {
      "additionalProperties": false,
      "properties": {
-      "assumptions": {
+      "facts": {
        "items": {
         "type": "string"
        },
        "type": "array"
       },
-      "facts": {
+      "assumptions": {
        "items": {
         "type": "string"
        },
@@ -73,32 +59,55 @@
        "type": "array"
       }
      },
+     "type": "object",
      "required": [
       "facts",
       "assumptions",
       "subtasks"
+     ]
+    },
+    "strict": true
+   }
+  },
+  "executor": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "candidate_output",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "reasoning": {
+       "type": "string"
+      },
+      "intermediate": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "reasoning",
+      "intermediate",
+      "answer"
      ],
      "type": "object"
     },
     "strict": true
-   },
-   "type": "json_schema"
+   }
   },
   "verifier": {
+   "type": "json_schema",
    "json_schema": {
     "name": "verdict_output",
     "schema": {
      "additionalProperties": false,
      "properties": {
-      "answer": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ]
+      "rationale": {
+       "type": "string"
       },
       "decision": {
        "enum": [
@@ -108,8 +117,15 @@
        ],
        "type": "string"
       },
-      "rationale": {
-       "type": "string"
+      "answer": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
       }
      },
      "required": [
@@ -120,24 +136,8 @@
      "type": "object"
     },
     "strict": true
-   },
-   "type": "json_schema"
+   }
   }
- },
- "ROLE_TEMPLATES": {
-  "executor": "You are the Executor in a multi-agent pipeline. You receive the task and a plan written by a Planner. Produce the final answer to the task.\n\nCarry out the plan's steps to solve the task.\n\nRespond with exactly one JSON object and nothing else: start your response with \"{\" and end it with \"}\", with no text before or after it and no Markdown code fences. Use these keys, in this order:\n  \"reasoning\": string. Your working, kept concise.\n  \"intermediate\": list of strings. Key intermediate results, one per item. May be empty.\n  \"answer\": string. The final answer only.\n\nFormat of \"answer\": <<ANSWER_FORMAT>>\n",
-  "planner": "You are the Planner in a multi-agent pipeline. After you, an Executor receives the task together with your plan and produces the final answer.\n\nYour job is to prepare the work, not to do it. Do not solve the task and do not state a final answer.\n\nRespond with exactly one JSON object and nothing else: start your response with \"{\" and end it with \"}\", with no text before or after it and no Markdown code fences. Use these keys, in this order:\n  \"facts\": list of strings. The facts, quantities and constraints from the task that a solution needs, one per item. Copy them from the task or restate them faithfully. Do not add information that is not in the task.\n  \"assumptions\": list of strings. Interpretations you had to make where the task is ambiguous. May be empty.\n  \"subtasks\": list of strings. An ordered list of concrete steps that lead from the facts to the answer, one per item.\n",
-  "verifier": "You are the Verifier in a multi-agent pipeline. You receive the task and a candidate produced by an Executor: its answer, reasoning and intermediate results. Decide whether the candidate answer is correct.\n\nChoose exactly one decision:\n  \"accept\": the candidate answer is correct and in the required format.\n  \"revise\": the candidate answer is wrong or wrongly formatted, and you can give the correct answer.\n  \"reject\": the candidate answer is wrong, and you cannot give a correct answer.\n\nRespond with exactly one JSON object and nothing else: start your response with \"{\" and end it with \"}\", with no text before or after it and no Markdown code fences. Use these keys, in this order:\n  \"rationale\": string. What you checked and why you decided as you did, kept concise.\n  \"decision\": one of \"accept\", \"revise\", \"reject\".\n  \"answer\": string when the decision is \"revise\", the complete corrected answer; otherwise null.\n\nFormat of a revised \"answer\": <<ANSWER_FORMAT>>\n"
- },
- "VISIBLE": {
-  "executor": [
-   "planner"
-  ],
-  "planner": [],
-  "verifier": [
-   "planner",
-   "executor"
-  ]
  },
  "source": "MultiAgentFailBench prompt_set v1, see src/e1/vendor/mafb_v1/PROVENANCE.json"
 }

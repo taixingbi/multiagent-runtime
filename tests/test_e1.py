@@ -212,3 +212,12 @@ def test_aggregate_summarize_and_scoring(tmp_path):
     row = agg.summarize(run, sc)
     assert row["requests"] == 3 and row["failed"] == 0 and row["accuracy"] == 1.0 and row["wf_per_s"] == 1.0
     assert 0 <= row["token_cached_frac"] <= 1 and row["ttft_n"] == 3
+
+
+def test_response_format_property_order_matches_mafb():
+    """Grammar-constrained decoding emits keys in schema order: reasoning must precede the answer (E-D12)."""
+    want = {"planner": ["facts", "assumptions", "subtasks"], "executor": ["reasoning", "intermediate", "answer"],
+            "verifier": ["rationale", "decision", "answer"]}
+    for role, keys in want.items():
+        assert list(roles.response_format(role)["json_schema"]["schema"]["properties"]) == keys
+        assert list(roles.FIELDS[roles.OUTPUT_TYPE[role]]) == keys
