@@ -8,3 +8,6 @@
 {"block":"C2","event":"done","et":"2026-12-04 11:13 ET","utc":"2026-12-04T16:13:01Z"}
 {"block":"C3","event":"done","et":"2026-12-04 11:18 ET","utc":"2026-12-04T16:18:07Z"}
 {"block":"PF","event":"preflight_pass","et":"2026-12-04 13:16 ET","utc":"2026-12-04T18:16:41Z"}
+{"block": "B02", "et": "2026-12-04 13:16:46 ET", "event": "manifest_start", "manifest": "B02_apc", "pending": 1, "utc": "2026-12-04T18:16:46+00:00"}
+{"block": "B02", "et": "2026-12-04 13:18:44 ET", "event": "run_done", "rc": 0, "run": "B02_micro_apc", "utc": "2026-12-04T18:18:44+00:00", "wall_s": 117.2}
+{"block": "B02", "et": "2026-12-04 13:18:44 ET", "event": "manifest_done", "manifest": "B02_apc", "utc": "2026-12-04T18:18:44+00:00"}

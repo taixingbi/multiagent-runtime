@@ -14,3 +14,4 @@ Tracks E1 blocks only. External workloads that share gpu-node-1 are resource con
 | D1 | done | 2026-12-04 11:25 | 2026-12-04 11:27 ET | Documentation: Platform 3 independence (README, plan rev 3, E-D09); external GPU occupancy moved to resource-only config; no change to science, manifests or results |
 | — | idle | 2026-12-04 11:47 | 2026-12-04 13:15 ET | gpu-node-1 released 11:47 ET; release notification reached the agent only at 13:15 ET (~88 min idle, not E1 work) |
 | PF | PASS | 2026-12-04 13:15 | 2026-12-04 13:16 ET | live preflight P1–P6 all pass (worst synthetic prompt 3,892 tokens; long request accepted) |
+| B02a | done | 2026-12-04 13:16 | 2026-12-04 13:18 ET | APC phase: 100 req, 0 failed, 117 s GPU; warm hits n−16, nonmatch 16 tokens; noapc phase runs after restart |

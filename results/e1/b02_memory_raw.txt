@@ -1,0 +1,8 @@
+20207 MiB, 24576 MiB, 0 %, 52, 118.53 W
+455324, 20184 MiB
+(EngineCore_DP0 pid=455324) INFO 11-21 08:44:56 [gpu_model_runner.py:4364] Model loading took 14.25 GiB memory and 4.101180 seconds
+(EngineCore_DP0 pid=455324) INFO 11-21 08:44:59 [gpu_worker.py:424] Available KV cache memory: 3.98 GiB
+(EngineCore_DP0 pid=455324) INFO 11-21 08:44:59 [kv_cache_utils.py:1314] GPU KV cache size: 74,592 tokens
+(EngineCore_DP0 pid=455324) INFO 11-21 08:44:59 [kv_cache_utils.py:1319] Maximum concurrency for 4,096 tokens per request: 18.21x
+(EngineCore_DP0 pid=455324) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   2%|▏         | 1/51 [00:00<00:07,  6.97it/s]Capturing CUDA grap
+(EngineCore_DP0 pid=455324) Capturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   6%|▌         | 2/35 [00:00<00:02, 14.56it/s]Capturing CUDA graphs (decode, FULL):  11%|█▏        
