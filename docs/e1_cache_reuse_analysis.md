@@ -1,6 +1,6 @@
 # E1 B08 — Cache Reuse Analysis
 
-Status: done (2026-12-04 15:59–16:10 ET). Inputs: every valid run of B04–B07 (120 runs). Prompts were re-tokenized post hoc with the serving tokenizer via `/tokenize` on gpu-node-1. Outputs: `results/e1/analyze_prefix.jsonl`, `results/e1/raw/<run>/prefix_rows.jsonl`, `tokens.jsonl`.
+Status: done (2026-12-04 15:59–16:06 ET). Inputs: every valid run of B04–B07 (120 runs). Prompts were re-tokenized post hoc with the serving tokenizer via `/tokenize` on gpu-node-1. Outputs: `results/e1/analyze_prefix.jsonl`, `results/e1/raw/<run>/prefix_rows.jsonl`, `tokens.jsonl`.
 
 Definitions (`scripts/analyze_prefix.py`):
 
