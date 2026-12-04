@@ -1,0 +1,52 @@
+{
+ "utc": "2026-12-04T20:26:50+00:00",
+ "mode": "noapc",
+ "P1_idle": {
+  "pass": true,
+  "external_occupants": [
+   {
+    "occupant": "external: MultiAgentFailBench P16.1 node-1 lane",
+    "marker_released": true,
+    "marker_failed": false,
+    "local_processes": 0
+   }
+  ],
+  "running_waiting_samples": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "P2_serving": {
+  "pass": false,
+  "pid": "4190200",
+  "args_match": true,
+  "version": "0.17.1",
+  "models": [
+   "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "dev_mode": "",
+  "prefix_caching": false,
+  "expected_mode": "noapc"
+ },
+ "P3_scope": {
+  "pass": true,
+  "endpoint_is_node1": true,
+  "aws_code_hits": []
+ },
+ "P4_manifests": {
+  "pass": true,
+  "sha_mismatch": [],
+  "regeneration_drift": [],
+  "runs": 122
+ },
+ "P5_repo": {
+  "pass": true,
+  "tests": "16 passed in 0.05s",
+  "git_clean": true,
+  "free_gib_local": 34.8,
+  "free_gib_node1": 505.8
+ },
+ "pass": false
+}
