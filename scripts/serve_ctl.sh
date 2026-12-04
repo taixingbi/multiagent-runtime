@@ -16,7 +16,7 @@ idle_check() {
   local run wait; run=$(echo "$m" | awk '/^vllm:num_requests_running/{s+=$2} END{print s+0}')
   wait=$(echo "$m" | awk '/^vllm:num_requests_waiting/{s+=$2} END{print s+0}')
   local pat; pat=$(python3 -c 'import json,sys; print("|".join(o["local_process_pattern"] for o in json.load(open(sys.argv[1]))["occupants"]) or "^$")' "$(dirname "$0")/../configs/gpu_external_occupancy.json")
-  local ext; ext=$(pgrep -fl "$pat" | grep -v -e serve_ctl -e pgrep | wc -l | tr -d ' ')
+  local ext; ext=$( { pgrep -fl "$pat" || true; } | { grep -v -e serve_ctl -e pgrep || true; } | wc -l | tr -d ' ')
   echo "running=$run waiting=$wait external_occupant_procs=$ext"
   [[ "$run" == "0" && "$wait" == "0" && "$ext" == "0" ]]
 }
