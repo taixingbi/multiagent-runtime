@@ -1,2 +1,14 @@
 {"block": "B01", "et": "2026-12-04 18:29:12 ET", "event": "manifest_start", "manifest": "GT_orig", "pending": 6, "server": "S-orig", "utc": "2026-12-04T23:29:12+00:00"}
 {"attempt": 1, "block": "B01", "et": "2026-12-04 18:29:12 ET", "event": "run_start", "run": "GTorig_WLA_c16_s101", "utc": "2026-12-04T23:29:12+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:30:10 ET", "event": "run_done", "rc": 0, "run": "GTorig_WLA_c16_s101", "utc": "2026-12-04T23:30:10+00:00", "wall_s": 57.9}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:30:10 ET", "event": "run_start", "run": "GTorig_WLA_c16_s102", "utc": "2026-12-04T23:30:10+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:31:09 ET", "event": "run_done", "rc": 0, "run": "GTorig_WLA_c16_s102", "utc": "2026-12-04T23:31:09+00:00", "wall_s": 59.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:31:09 ET", "event": "run_start", "run": "GTorig_WLA_c16_s103", "utc": "2026-12-04T23:31:09+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:32:08 ET", "event": "run_done", "rc": 0, "run": "GTorig_WLA_c16_s103", "utc": "2026-12-04T23:32:08+00:00", "wall_s": 59.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:32:08 ET", "event": "run_start", "run": "GTorig_WLA_c24_s101", "utc": "2026-12-04T23:32:08+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:35:06 ET", "event": "run_done", "rc": 0, "run": "GTorig_WLA_c24_s101", "utc": "2026-12-04T23:35:06+00:00", "wall_s": 177.1}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:35:06 ET", "event": "run_start", "run": "GTorig_WLA_c24_s102", "utc": "2026-12-04T23:35:06+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:38:04 ET", "event": "run_done", "rc": 0, "run": "GTorig_WLA_c24_s102", "utc": "2026-12-04T23:38:04+00:00", "wall_s": 178.2}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:38:04 ET", "event": "run_start", "run": "GTorig_WLA_c24_s103", "utc": "2026-12-04T23:38:04+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:41:02 ET", "event": "run_done", "rc": 0, "run": "GTorig_WLA_c24_s103", "utc": "2026-12-04T23:41:02+00:00", "wall_s": 177.8}
+{"et": "2026-12-04 18:41:02 ET", "event": "manifest_done", "manifest": "GT_orig", "utc": "2026-12-04T23:41:02+00:00"}
