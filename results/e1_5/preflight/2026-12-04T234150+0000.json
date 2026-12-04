@@ -1,0 +1,62 @@
+{
+ "utc": "2026-12-04T23:41:42+00:00",
+ "mode": "S-obs",
+ "P1_idle": {
+  "pass": true,
+  "external_occupants": [
+   {
+    "occupant": "external: MultiAgentFailBench P16.1 node-1 lane",
+    "marker_released": true,
+    "marker_failed": false,
+    "local_processes": 0
+   }
+  ],
+  "running_waiting_samples": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "P2_serving": {
+  "pass": true,
+  "pid": "15095",
+  "n_vllm_procs": 1,
+  "gpu_compute_pids": [
+   "15153"
+  ],
+  "expected_mode": "S-obs",
+  "detected_mode": "S-obs",
+  "args_match": true,
+  "version": "0.17.1",
+  "models": [
+   "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "dev_mode": "VLLM_SERVER_DEV_MODE=1",
+  "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading"
+ },
+ "P3_scope": {
+  "pass": true,
+  "endpoint_is_node1": true,
+  "aws_code_hits": []
+ },
+ "P4_manifests": {
+  "pass": true,
+  "sha_mismatch": [],
+  "regeneration_drift": [],
+  "manifests": 3,
+  "runs": 37
+ },
+ "P5_repo": {
+  "pass": false,
+  "tests": "29 passed in 3.88s",
+  "git_clean": false,
+  "free_gib_local": 34.4,
+  "free_gib_node1": 505.4
+ },
+ "P6_lengths": {
+  "pass": false,
+  "skipped": "P1-P5 not all passing"
+ },
+ "pass": false
+}
