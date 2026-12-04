@@ -56,9 +56,23 @@ class VLLMClient:
         self.model = model
         self.http = httpx.Client(base_url=self.base_url, timeout=timeout)
 
+    def _ctl(self, method: str, path: str, **kw) -> httpx.Response:
+        """Control/telemetry call (never a measured request): up to 3 attempts on transport errors, each on a
+        fresh connection, because a stale keep-alive connection can be dropped by the server (E-D10)."""
+        for attempt in range(3):
+            try:
+                with httpx.Client(base_url=self.base_url, timeout=60) as c:
+                    r = c.request(method, path, **kw)
+                r.raise_for_status()
+                return r
+            except httpx.TransportError:
+                if attempt == 2:
+                    raise
+                time.sleep(1 + attempt)
+        raise AssertionError("unreachable")
+
     def tokenize(self, messages: list[dict]) -> list[int]:
-        r = self.http.post("/tokenize", json={"model": self.model, "messages": messages, "add_generation_prompt": True})
-        r.raise_for_status()
+        r = self._ctl("POST", "/tokenize", json={"model": self.model, "messages": messages, "add_generation_prompt": True})
         return r.json()["tokens"]
 
     def chat(self, messages: list[dict], max_tokens: int, temperature: float = 0.0, seed: int = 0,
@@ -93,10 +107,10 @@ class VLLMClient:
                    det.get("cached_tokens"), t0, t1, time.time(), "ok", fin)
 
     def metrics_text(self) -> str:
-        return self.http.get("/metrics").text
+        return self._ctl("GET", "/metrics").text
 
     def reset_prefix_cache(self) -> int:
-        return self.http.post("/reset_prefix_cache").status_code
+        return self._ctl("POST", "/reset_prefix_cache").status_code
 
     def close(self) -> None:
         self.http.close()

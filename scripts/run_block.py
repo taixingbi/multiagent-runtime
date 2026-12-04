@@ -124,9 +124,22 @@ def main() -> None:
                      "pending": len(pending)}, a.mock)
         t0 = time.time()
         env = os.environ | {"E1_MOCK_APC": "1" if man["server"] == "apc" else "0"}
-        p = subprocess.run(argv(r, a.mock), cwd=ROOT, capture_output=True, text=True, check=False, env=env)
+        for attempt in (1, 2):  # one bounded retry of a failed run; partial output is kept for audit
+            p = subprocess.run(argv(r, a.mock), cwd=ROOT, capture_output=True, text=True, check=False, env=env)
+            ok = p.returncode == 0 and done_path(r, a.mock).exists()
+            if ok or attempt == 2:
+                break
+            part = done_path(r, a.mock).parent
+            dest = part.parent / "_failed" / f"{r['name']}_{int(time.time())}"
+            if part.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                part.rename(dest)
+                (dest / "stderr_tail.txt").write_text(p.stderr[-4000:])
+            track({"block": man["block"], "run": r["name"], "event": "run_retry", "rc": p.returncode,
+                   "partial_moved_to": str(dest.relative_to(ROOT))}, a.mock)
+            print(f"[{et_now()}] retrying {r['name']} (rc={p.returncode})", flush=True)
+            time.sleep(5)
         dt = round(time.time() - t0, 1)
-        ok = p.returncode == 0 and done_path(r, a.mock).exists()
         track({"block": man["block"], "run": r["name"], "event": "run_done" if ok else "run_failed", "wall_s": dt,
                "rc": p.returncode}, a.mock)
         print(f"[{et_now()}] {i}/{len(pending)} {r['name']} {'ok' if ok else 'FAILED'} {dt}s", flush=True)

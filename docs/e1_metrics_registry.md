@@ -1,6 +1,6 @@
 # E1 Metrics Registry
 
-Status: **DRAFT (CPU prep C3, 2026-12-04).** B02 qualifies it against the live server: it confirms each metric exists, changes as expected under the microbenchmark, and fills the "Qualified" column. A metric that B02 does not confirm is not reported.
+Status: **partly qualified (B02 APC phase, 2026-12-04 13:18 ET); the remainder in later phases.** B02 qualifies it against the live server: it confirms each metric exists, changes as expected under the microbenchmark, and fills the "Qualified" column. A metric that B02 does not confirm is not reported.
 
 ## Server metrics (vLLM 0.17.1 Prometheus `/metrics`)
 
@@ -8,22 +8,22 @@ Status: **DRAFT (CPU prep C3, 2026-12-04).** B02 qualifies it against the live s
 
 | Metric | Type | Seen in B01 | E1 use | Qualified (B02) |
 |---|---|---|---|---|
-| `vllm:prefix_cache_queries_total` | counter (tokens queried) | yes | server-side token hit fraction = hits / queries over a run | pending |
-| `vllm:prefix_cache_hits_total` | counter (tokens hit) | yes | as above | pending |
-| `vllm:prompt_tokens_cached_total` | counter | yes | cross-check of the per-request `cached_tokens` sum | pending |
+| `vllm:prefix_cache_queries_total` | counter (tokens queried) | yes | server-side token hit fraction = hits / queries over a run | yes (B02 APC phase) |
+| `vllm:prefix_cache_hits_total` | counter (tokens hit) | yes | as above | yes (B02 APC phase) |
+| `vllm:prompt_tokens_cached_total` | counter | yes | cross-check of the per-request `cached_tokens` sum | yes (B02 APC phase) |
 | `vllm:prompt_tokens_recomputed_total` | counter | yes | recomputation (with preemption) | pending |
 | `vllm:kv_cache_usage_perc` | gauge, fraction of the KV pool in use | yes | KV utilization time series (`metrics_ts.jsonl`, 1 s) | pending |
 | `vllm:num_preemptions_total` | counter | yes | preemption count per run | pending |
 | `vllm:num_requests_running` / `_waiting` | gauges | yes | queueing time series; preflight idle check | pending |
-| `vllm:time_to_first_token_seconds` | histogram | yes | server-side TTFT mean (cross-check of client TTFT) | pending |
-| `vllm:request_prefill_time_seconds` | histogram | yes | mean prefill time per run | pending |
-| `vllm:request_prefill_kv_computed_tokens` | histogram | yes | tokens actually prefilled (uncached) | pending |
+| `vllm:time_to_first_token_seconds` | histogram | yes | server-side TTFT mean (cross-check of client TTFT) | yes (B02 APC phase) |
+| `vllm:request_prefill_time_seconds` | histogram | yes | mean prefill time per run | yes (B02 APC phase) |
+| `vllm:request_prefill_kv_computed_tokens` | histogram | yes | tokens actually prefilled (uncached) | yes (B02 APC phase) |
 | `vllm:request_prompt_tokens` | histogram | yes | prompt length distribution | pending |
-| `vllm:cache_config_info` | info gauge | yes | block size, number of GPU blocks, prefix-caching mode (run meta, preflight) | pending |
-| `vllm:request_decode_time_seconds` | histogram | unverified | mean decode time per run | pending |
-| `vllm:request_queue_time_seconds` | histogram | unverified | mean server queue time per run | pending |
-| `vllm:e2e_request_latency_seconds` | histogram | unverified | server-side end-to-end latency | pending |
-| `vllm:kv_block_lifetime_seconds`, `vllm:kv_block_idle_before_evict_seconds`, `vllm:kv_block_reuse_gap_seconds` | histograms | unverified | direct retention and eviction evidence for B08, if present | pending |
+| `vllm:cache_config_info` | info gauge | yes | block size, number of GPU blocks, prefix-caching mode (run meta, preflight) | yes (B02 APC phase) |
+| `vllm:request_decode_time_seconds` | histogram | unverified | mean decode time per run | yes (B02 APC phase) |
+| `vllm:request_queue_time_seconds` | histogram | unverified | mean server queue time per run | yes (B02 APC phase) |
+| `vllm:e2e_request_latency_seconds` | histogram | unverified | server-side end-to-end latency | yes (B02 APC phase) |
+| `vllm:kv_block_lifetime_seconds`, `vllm:kv_block_idle_before_evict_seconds`, `vllm:kv_block_reuse_gap_seconds` | histograms | unverified | direct retention and eviction evidence for B08, if present | **absent** → B08 eviction is inferred |
 
 There is no per-block ownership or per-eviction event stream. B08 labels eviction and retention as **inferred**, from controlled probes and hit changes, unless the `kv_block_*` histograms qualify.
 
