@@ -22,3 +22,4 @@ Tracks E1 blocks only. External workloads that share gpu-node-1 are resource con
 | B07p | done | 2026-12-04 14:19 | 2026-12-04 14:27 ET | pilot 10/10 runs, 960 req, 0 failed; main matrix frozen (E-D13) 14:28–14:30 |
 | B07m | done | 2026-12-04 14:31 | 2026-12-04 15:12 ET | main 54/54 runs, 0 failed, 0 retries |
 | — | idle | 2026-12-04 15:13 | 2026-12-04 15:26 ET | controlled restart (APC off) + serve_ctl fixes; server ready 15:16:47, ~10 min GPU idle from a hung launch session (E-D14) |
+| B02c/B04/B06b | done | 2026-12-04 15:27 | 2026-12-04 15:44 ET | no-cache arms: B02 noapc 1/1, B04 7/7, B06 noapc 9/9; 0 failed |
