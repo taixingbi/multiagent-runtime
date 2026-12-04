@@ -48,3 +48,4 @@ gpu-node-1 is shared hardware. E1 GPU work starts only when no external workload
 | `uv run python scripts/run.py --name <run> --workload W2 --layout P0 [--mock]` | run one experiment condition |
 | `uv run python scripts/aggregate.py` / `scripts/figures.py` | build run tables / figures from results |
 | `scripts/serve_ctl.sh status` | show the vLLM service state; also supports `idle-check`, `stop`, `start apc\|noapc`, and `restore` |
+# multiagent-runtime
