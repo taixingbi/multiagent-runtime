@@ -62,7 +62,7 @@ Per-request reuse is available via `usage.prompt_tokens_details.cached_tokens`, 
 
 ## Existing workloads and occupancy
 
-At audit time the GPU was at 100% utilization with 20,207 MiB used. The load was MultiAgentFailBench P16.1, the owner's own authorized experiment (Qwen-7B injection runs). Per the E1 authorization ("Do not interrupt unrelated experiments"; restarts only "when the node is not serving unrelated workloads"), E1 defers all node-1 GPU work until P16.1 releases the node: B02, B04–B07, any restart, and any `/reset_prefix_cache`. Node-1 also runs desktop processes (`gnome-terminal`, `update-manager`) that do not use the GPU.
+At audit time the GPU was at 100% utilization with 20,207 MiB used. The load was another project's experiment (MultiAgentFailBench P16.1, Qwen-7B injection runs). For E1 that is a temporary resource-occupancy constraint only, with no scientific or experimental dependency (E-D09). Per the E1 authorization ("Do not interrupt unrelated experiments"; restarts only "when the node is not serving unrelated workloads"), E1 defers all node-1 GPU work until P16.1 releases the node: B02, B04–B07, any restart, and any `/reset_prefix_cache`. Node-1 also runs desktop processes (`gnome-terminal`, `update-manager`) that do not use the GPU.
 
 ## Existing infrastructure reviewed (`vllm-serving-wired`, read-only)
 

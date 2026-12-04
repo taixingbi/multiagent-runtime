@@ -1,0 +1,15 @@
+{
+ "_purpose": "Resource-availability signal only. Describes the external workload temporarily occupying gpu-node-1 so preflight (P1) and serve_ctl.sh can tell when the node is released. Platform 3 has no scientific, architectural or experimental dependency on this workload; its progress is not tracked here. Remove or replace the occupant entry when it no longer applies.",
+ "node": "gpu-node-1",
+ "occupants": [
+  {
+   "label": "external: MultiAgentFailBench P16.1 node-1 lane",
+   "released_when_file_contains": {
+    "path": "/Users/h/Documents/paper/platform1-multiAgentFailBench/multiagentfailbench/results/tables/p16_1/queue_n1.jsonl",
+    "text": "\"queue\":\"done\""
+   },
+   "blocking_failed_marker": "\"queue\":\"failed\"",
+   "local_process_pattern": "p16_1_queue\\.sh n1|--node qwen7b|inj_qwen7b|p16_1_pipeline\\.sh"
+  }
+ ]
+}

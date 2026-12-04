@@ -1,11 +1,14 @@
-# E1 Progress
+# E1 Progress — Platform 3 (Multi-Agent Runtime)
+
+Tracks E1 blocks only. External workloads that share gpu-node-1 are resource constraints and are not tracked here (see `docs/e1_execution_plan.md`). Times are ET.
 
 | Block | Status | Start (ET) | End (ET) | Notes |
 |---|---|---|---|---|
 | B01 | done | 2026-12-04 10:25 | 2026-12-04 10:36 ET | Literature verified (18 arXiv abstracts + vLLM APC design doc); environment recorded; gap matrix |
-| B02 | waiting for node-1 | | | GPU |
+| B02 | waiting for gpu-node-1 availability | | | GPU; starts automatically when preflight P1–P6 pass |
 | B03 | done | 2026-12-04 10:37 | 2026-12-04 10:44 ET | Workloads W1–W6, layouts P0–P3, trace schema, APC simulator, mock backend; 9 tests pass |
 | M0 | done | 2026-12-04 11:02 | 2026-12-04 11:04 ET | Standalone repo created (history kept, no remote), data copied + verified, plan rev 2, E-D04/E-D05 |
 | C1 | done | 2026-12-04 11:05 | 2026-12-04 11:08 ET | MAFB v1 Planner/Executor/Verifier reused (vendored, pinned, ported logic); P0 = MAFB build_context; E-D05/E-D06; 13 tests; lint clean |
-| C2 | done | 2026-12-04 11:09 | 2026-12-04 11:13 ET | 7 frozen manifests (68 runs, ~4.8k requests), run_block.py (resumable, mode-checked), preflight.py P1–P6; mock execution of all 68 runs OK; sampling pins E-D07; preflight BLOCKED only on P1 (P16.1 active) |
+| C2 | done | 2026-12-04 11:09 | 2026-12-04 11:13 ET | 7 frozen manifests (68 runs, ~4.8k requests), run_block.py (resumable, mode-checked), preflight.py P1–P6; mock execution of all 68 runs OK; sampling pins E-D07; preflight BLOCKED only on P1 (gpu-node-1 occupied by an external workload) |
 | C3 | done | 2026-12-04 11:14 | 2026-12-04 11:18 ET | aggregate.py (scoring, run tables, program-level ledger/manifest), stats.py, figures.py (10 of 14 figures from tables + CSV table views), metrics time-series poller, mock follows server mode, metrics registry draft; 15 tests |
+| D1 | done | 2026-12-04 11:25 | 2026-12-04 11:27 ET | Documentation: Platform 3 independence (README, plan rev 3, E-D09); external GPU occupancy moved to resource-only config; no change to science, manifests or results |

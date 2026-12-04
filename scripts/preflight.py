@@ -2,8 +2,8 @@
 
   uv run python scripts/preflight.py [--mode apc|noapc] [--samples 3] [--live] [--offline]
 
-  P1 node released  P16.1 node-1 queue done; no local process targeting node-1; node-1 running == waiting == 0
-                    for N samples 20 s apart
+  P1 node released  every external occupant in configs/gpu_external_occupancy.json released (marker + no local
+                    process); node-1 running == waiting == 0 for N samples 20 s apart
   P2 serving        node-1 process args == recorded original (apc) or E1 restart (noapc); vLLM 0.17.1;
                     Qwen/Qwen2.5-7B-Instruct served; VLLM_SERVER_DEV_MODE=1; prefix caching == --mode
   P3 scope          endpoint host is gpu-node-1 (never gpu-node-2); no AWS/Bedrock code in src/ or scripts/
@@ -56,30 +56,35 @@ def metric_sum(text: str, name: str) -> float:
     return sum(float(x.split()[-1]) for x in text.splitlines() if x.startswith((name + "{", name + " ")))
 
 
-# P16.1 releases node-1 when its node-1 queue writes {"queue":"done"}. Its Bedrock lane may continue; it does not
-# use node-1. Local processes that do target node-1: the n1 queue, qwen7b prim runs, injection on qwen7b, pipeline.
-AFB = Path("/Users/h/Documents/paper/platform1-multiAgentFailBench/multiagentfailbench")
-N1_QUEUE = AFB / "results/tables/p16_1/queue_n1.jsonl"
-NODE1_PROCS = r"p16_1_queue\.sh n1|--node qwen7b|inj_qwen7b|p16_1_pipeline\.sh"
+# Node availability: configs/gpu_external_occupancy.json describes any external workload temporarily occupying
+# node-1 (a resource constraint only). Each occupant is released when its marker file contains the release text
+# and none of its local processes remain.
+OCC = json.loads((ROOT / "configs/gpu_external_occupancy.json").read_text())
 
 
-def n1_released() -> bool:
-    return N1_QUEUE.exists() and '"queue":"done"' in N1_QUEUE.read_text()
+def occupants_released() -> tuple[bool, list[dict]]:
+    status = []
+    for o in OCC["occupants"]:
+        m = o["released_when_file_contains"]
+        p = Path(m["path"])
+        txt = p.read_text() if p.exists() else ""
+        _, out = sh(["pgrep", "-fl", o["local_process_pattern"]])
+        procs = [x for x in out.splitlines() if x.strip() and "preflight" not in x and "pgrep" not in x]
+        status.append({"occupant": o["label"], "marker_released": m["text"] in txt,
+                       "marker_failed": o.get("blocking_failed_marker", "\0") in txt, "local_processes": len(procs)})
+    return all(x["marker_released"] and not x["local_processes"] for x in status), status
 
 
 def p1_idle(samples: int) -> dict:
-    _, out = sh(["pgrep", "-fl", NODE1_PROCS])
-    local = [x for x in out.splitlines() if x.strip() and "preflight" not in x and "pgrep" not in x]
-    released = n1_released()
+    released, occ = occupants_released()
     seen = []
     for i in range(samples):
         m = node("curl -s localhost:8000/metrics")
         seen.append((metric_sum(m, "vllm:num_requests_running"), metric_sum(m, "vllm:num_requests_waiting")))
         if i + 1 < samples:
             time.sleep(20)
-    ok = released and not local and all(r == 0 and w == 0 for r, w in seen)
-    return {"pass": ok, "p16_1_n1_queue_done": released, "local_node1_processes": len(local),
-            "running_waiting_samples": seen}
+    ok = released and all(r == 0 and w == 0 for r, w in seen)
+    return {"pass": ok, "external_occupants": occ, "running_waiting_samples": seen}
 
 
 def p2_serving(mode: str) -> dict:

@@ -1,6 +1,6 @@
 # Provenance of reused components
 
-`multiagent-runtime` reuses material from two repositories that stay independent and unchanged. It never imports them as packages, never writes to them, and pins everything it reuses.
+Platform 3 (`multiagent-runtime`) reuses material from two repositories that stay independent and unchanged. It never imports them as packages, never writes to them, and pins everything it reuses.
 
 ## vllm-serving-wired (https://github.com/taixingbi/vllm-serving-wired)
 
@@ -13,7 +13,7 @@ Local clone `~/Documents/paper/model-serving/vllm-serving-wired`, commit `17b486
 
 ## multiagentfailbench (https://github.com/taixingbi/multiagentfailbench)
 
-Local clone `~/Documents/paper/platform1-multiAgentFailBench/multiagentfailbench`, HEAD `cf1dc3d`. The working tree held uncommitted P16.1 changes, none of them in the files E1 reuses.
+Local clone `~/Documents/paper/platform1-multiAgentFailBench/multiagentfailbench`, HEAD `cf1dc3d`. The working tree held uncommitted changes from other work, none of them in the files E1 reuses.
 
 | Reused | How | Pin |
 |---|---|---|
