@@ -174,3 +174,41 @@ def test_w6_candidates_rendered_as_separate_blocks(tmp_path):
     man = [json.loads(x) for x in (tmp_path / "request_manifest.jsonl").read_text().splitlines()]
     v = next(m for m in man if m["role"] == "verifier")
     assert v["messages"][1]["content"].count("UPSTREAM CANDIDATE FROM EXECUTOR:") == 2
+
+
+def test_stats_units_and_tests():
+    from e1.stats import bootstrap_ci, diff_ci, mcnemar_exact, pct, summary
+
+    assert pct([1, 2, 3, 4], 50) == 2.5 and summary([])["n"] == 0
+    p, lo, hi = bootstrap_ci([10.0, 12.0, 11.0])
+    assert lo <= p <= hi
+    assert bootstrap_ci([5.0])[1] is None  # a single run has no CI
+    d = diff_ci([10, 11, 12], [20, 21, 22])
+    assert d["lo"] > 0 and d["diff"] == 10 and abs(d["ratio"] - 21 / 11) < 1e-9
+    a = {f"t{i}": True for i in range(20)}
+    b = dict(a) | {f"t{i}": False for i in range(8)}
+    r = mcnemar_exact(a, b)
+    assert r["b_breaks"] == 8 and r["b_fixes"] == 0 and r["p_value"] < 0.01
+    assert mcnemar_exact(a, a)["p_value"] == 1.0
+
+
+def test_aggregate_summarize_and_scoring(tmp_path):
+    import importlib.util
+    import pathlib
+
+    spec = importlib.util.spec_from_file_location("agg", pathlib.Path("scripts/aggregate.py"))
+    agg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(agg)
+    run = tmp_path / "R"
+    ctx = RunCtx(MockClient(), "R", "P1", run)
+    task = {"task_id": "m1", "domain": "math", "question": "2+40?", "documents": "", "synthetic": False}
+    w = run_w2(ctx, task)
+    (run / "workflows.jsonl").write_text(json.dumps({"task_id": "m1", **w}) + "\n")
+    (run / "meta.json").write_text(json.dumps({"name": "B05_x", "wall_s": 1.0, "server_cache_config": {},
+                                               "args": {"workload": "W2", "layout": "P1", "tasks": "real",
+                                                        "concurrency": 1, "seed": 0}}))
+    sc = agg.score_run(run, {"m1": {"answer": "42"}}, {"m1": task})
+    assert sc[0]["correct"] and sc[0]["verifier_effect"] == "kept_correct" and sc[0]["termination"] == "completed"
+    row = agg.summarize(run, sc)
+    assert row["requests"] == 3 and row["failed"] == 0 and row["accuracy"] == 1.0 and row["wf_per_s"] == 1.0
+    assert 0 <= row["token_cached_frac"] <= 1 and row["ttft_n"] == 3

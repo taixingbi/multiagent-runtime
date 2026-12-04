@@ -107,3 +107,42 @@ def base_url_from_env() -> str:
     """E1_BASE_URL (environment, then .env), else the MultiAgentFailBench node-1 variable, /v1 removed. Never logged."""
     u = os.environ.get("E1_BASE_URL") or _dotenv("E1_BASE_URL") or os.environ.get("AFB_QWEN_BASE_URL", "")
     return re.sub(r"/v1/?$", "", u)
+
+
+class MetricsPoller:
+    """Polls the server's /metrics every `period_s` and appends gauge and counter values to a JSONL file:
+    kv_cache_usage_perc, num_requests_running/waiting, preemptions and prefix-cache counters. Used for
+    utilization-over-time and queueing (B07). The client is used only for GET /metrics."""
+
+    FIELDS = (*GAUGES, "vllm:num_preemptions_total", "vllm:prefix_cache_queries_total",
+              "vllm:prefix_cache_hits_total")
+
+    def __init__(self, client, out: Path, period_s: float = 1.0):
+        import threading
+
+        self.client, self.out, self.period = client, out, period_s
+        self._stop = threading.Event()
+        self._t = threading.Thread(target=self._loop, daemon=True)
+
+    def _loop(self) -> None:
+        import json
+        import time
+
+        with self.out.open("a") as f:
+            while not self._stop.is_set():
+                t = time.time()
+                try:
+                    m = parse(self.client.metrics_text())
+                    row = {"t": t, **{k: m.get(k) for k in self.FIELDS}}
+                except Exception as e:  # noqa: BLE001 - a missed sample is recorded, never fatal
+                    row = {"t": t, "error": repr(e)[:200]}
+                f.write(json.dumps(row) + "\n")
+                f.flush()
+                self._stop.wait(self.period)
+
+    def start(self) -> None:
+        self._t.start()
+
+    def stop(self) -> None:
+        self._stop.set()
+        self._t.join(timeout=5)

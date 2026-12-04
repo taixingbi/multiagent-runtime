@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -27,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from e1.client import SAMPLING_PINS, MockClient, VLLMClient
 from e1.prompts import template_registry
 from e1.tasks import load_tasks, synthetic_task, synthetic_w5
-from e1.telemetry import GpuSampler, base_url_from_env, delta, snapshot
+from e1.telemetry import GpuSampler, MetricsPoller, base_url_from_env, delta, snapshot
 from e1.workflow import RUNNERS, RunCtx, run_concurrent
 
 ET = ZoneInfo("America/New_York")
@@ -78,7 +79,7 @@ def main() -> None:
     if (out / "meta.json").exists():
         sys.exit(f"{out} already complete; refusing to overwrite")
     out.mkdir(parents=True, exist_ok=True)
-    client = MockClient() if a.mock else VLLMClient(base_url_from_env())
+    client = MockClient(enable_cache=os.environ.get("E1_MOCK_APC", "1") == "1") if a.mock else VLLMClient(base_url_from_env())
     tasks = build_tasks(a)
     cfg = server_config(client.metrics_text())
     meta = {"name": a.name, "args": vars(a), "n_tasks": len(tasks), "task_ids": [t["task_id"] for t in tasks],
@@ -98,11 +99,18 @@ def main() -> None:
     if a.warm:
         go(RunCtx(client, a.name + "_warmup", a.layout, out / "warmup", a.fixed_output, a.gap, a.seed))
     sampler = None if (a.mock or a.no_gpu) else GpuSampler(out / "gpu.csv")
+    # separate HTTP client so polling never shares a connection pool with measured requests
+    poller = None if a.mock else MetricsPoller(VLLMClient(base_url_from_env()), out / "metrics_ts.jsonl")
     if sampler:
         sampler.start()
+    if poller:
+        poller.start()
     m0, t0 = snapshot(client), time.time()
     results = go(RunCtx(client, a.name, a.layout, out, a.fixed_output, a.gap, a.seed))
     t1, m1 = time.time(), snapshot(client)
+    if poller:
+        poller.stop()
+        poller.client.close()
     if sampler:
         sampler.stop()
     client.close()

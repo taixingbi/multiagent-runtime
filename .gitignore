@@ -4,3 +4,5 @@ __pycache__/
 .env
 data/e1/
 results/e1/raw/
+results/e1/request_manifest.jsonl
+results/e1/_mock/

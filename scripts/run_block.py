@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -122,7 +123,8 @@ def main() -> None:
         set_current({"manifest": a.key, "run": r["name"], "started_et": et_now(), "index": i,
                      "pending": len(pending)}, a.mock)
         t0 = time.time()
-        p = subprocess.run(argv(r, a.mock), cwd=ROOT, capture_output=True, text=True, check=False)
+        env = os.environ | {"E1_MOCK_APC": "1" if man["server"] == "apc" else "0"}
+        p = subprocess.run(argv(r, a.mock), cwd=ROOT, capture_output=True, text=True, check=False, env=env)
         dt = round(time.time() - t0, 1)
         ok = p.returncode == 0 and done_path(r, a.mock).exists()
         track({"block": man["block"], "run": r["name"], "event": "run_done" if ok else "run_failed", "wall_s": dt,

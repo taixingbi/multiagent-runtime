@@ -151,7 +151,7 @@ class MockClient:
         return Gen(out, len(toks), n_out, cached if self.enable else 0, t0, t1, t2, "ok", "stop")
 
     def metrics_text(self) -> str:
-        return ""
+        return f'vllm:cache_config_info{{block_size="16",enable_prefix_caching="{self.enable}"}} 1.0\n'
 
     def reset_prefix_cache(self) -> int:
         with self.lock:
