@@ -1,10 +1,19 @@
 {
  "experiment": "E1.5",
- "updated_et": "2026-12-04 18:16 ET",
- "blocks_done": ["B00"],
- "next_block": "B00-I",
+ "updated_et": "2026-12-04 18:26 ET",
+ "blocks_done": [
+  "B00",
+  "B00-I"
+ ],
+ "next_block": "B01 (preflight S-orig -> GT_orig -> restart S-obs -> GT_obs -> G-T -> B01_pilot)",
  "gpu_held": false,
  "current_serving": "S-orig (pid 1835, original command, unchanged since E1 restore)",
- "rules": ["no push", "no E2", "E1 read-only", "one GPU gpu-node-1 only", "restore S-orig at end"],
+ "rules": [
+  "no push",
+  "no E2",
+  "E1 read-only",
+  "one GPU gpu-node-1 only",
+  "restore S-orig at end"
+ ],
  "resume": "read docs/e1_5/progress.md and docs/e1_5/execution_plan.md; continue with next_block"
 }
