@@ -6,7 +6,7 @@ endpoint is gpu-node-1, no AWS/Bedrock code); adds E1.5-specific checks.
 P1 idle        0 running / 0 waiting over samples; every external occupant released (configs/gpu_external_occupancy.json)
 P2 serving     exactly one `vllm serve` process; its args equal the expected E1.5 mode (src/e15/serving.py); vLLM
                version, model, dev mode; no other GPU compute process on the node
-P3 scope       as E1
+P3 scope       as E1 (scans src/ and scripts/ for cloud SDK names)
 P4 manifests   every E1.5 manifest matches its frozen sha256 and regenerates byte-identically
 P5 repo        tests pass, git clean, disk space
 P6 lengths     (--live) worst E1.5 prompts + output fit max-model-len 4096; one real long request succeeds
