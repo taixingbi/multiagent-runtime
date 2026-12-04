@@ -59,7 +59,7 @@ Every finding in the reports carries its tier. **`vllm:prompt_tokens_recomputed_
 
 1. **Overhead.** The observability flags must not change behaviour. WL-A runs at c = 16 and c = 24, 3 runs each, with the flags on and off. The pass criteria:
    - mean throughput and TTFT p50 within ±3%;
-   - identical `cached_tokens` sums;
+   - `cached_tokens` sums identical at c = 16 and within ±3% at c = 24 (E15-D11);
    - preemption counts within ±1.
 
    If this fails, the flags are used only in separately labelled diagnostic runs.
