@@ -15,4 +15,4 @@ Tracks E1 blocks only. External workloads that share gpu-node-1 are resource con
 | — | idle | 2026-12-04 11:47 | 2026-12-04 13:15 ET | gpu-node-1 released 11:47 ET; release notification reached the agent only at 13:15 ET (~88 min idle, not E1 work) |
 | PF | PASS | 2026-12-04 13:15 | 2026-12-04 13:16 ET | live preflight P1–P6 all pass (worst synthetic prompt 3,892 tokens; long request accepted) |
 | B02a | invalidated | 2026-12-04 13:16 | 2026-12-04 13:18 ET | APC phase over Wi-Fi: latencies network-contaminated (E-D11); archived; rerun from node |
-| B05a | stopped | 2026-12-04 13:19 | 2026-12-04 13:25 ET | 5 runs done over Wi-Fi, then stopped: TTFT stalls traced to Mac–node network jitter (E-D11); runs archived; diagnosis 13:25–13:35 |
+| B05a | stopped | 2026-12-04 13:19 | 2026-12-04 13:25 ET | 5 runs done over Wi-Fi, then stopped: TTFT stalls traced to Mac–node network jitter (E-D11); runs archived; diagnosis and fix 13:25–13:30 |
