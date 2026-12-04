@@ -1,0 +1,64 @@
+{
+ "block": "B01",
+ "runs": [
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "GTobs_WLA_c16_s101",
+   "seed": 101,
+   "stage": "diag",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "GTobs_WLA_c16_s102",
+   "seed": 102,
+   "stage": "diag",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "GTobs_WLA_c16_s103",
+   "seed": 103,
+   "stage": "diag",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "GTobs_WLA_c24_s101",
+   "seed": 101,
+   "stage": "diag",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "GTobs_WLA_c24_s102",
+   "seed": 102,
+   "stage": "diag",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "GTobs_WLA_c24_s103",
+   "seed": 103,
+   "stage": "diag",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 4,
+   "name": "GTobs_probe_WLC_c1_s110",
+   "seed": 110,
+   "stage": "diag",
+   "workload": "WL-C"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "diag"
+}

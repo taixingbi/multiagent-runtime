@@ -10,7 +10,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = [
+    "msgspec>=0.23.0",
+    "pytest>=8",
+    "pyzmq>=27.3.0",
+    "ruff>=0.6",
+]
 
 [build-system]
 requires = ["hatchling"]

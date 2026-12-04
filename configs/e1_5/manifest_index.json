@@ -1,0 +1,27 @@
+{
+ "files": {
+  "B01_pilot.json": {
+   "runs": 24,
+   "server": "S-obs",
+   "sha256": "8821c5937f2b1d0fef7c56a4e922c5d04f0b34794be8d4c348936b4324d27608",
+   "stage": "pilot"
+  },
+  "GT_obs.json": {
+   "runs": 7,
+   "server": "S-obs",
+   "sha256": "de28ea0c6b447da609c80ac5ce1fc0f638ad8c8ba98d6880eac8ab3f9f651f4d",
+   "stage": "diag"
+  },
+  "GT_orig.json": {
+   "runs": 6,
+   "server": "S-orig",
+   "sha256": "ea0375eb95f5c84156d6fc85d4f2d2e6a2687ab77cdb9d94bf35112069ea20fb",
+   "stage": "diag"
+  }
+ },
+ "order": [
+  "GT_orig",
+  "GT_obs",
+  "B01_pilot"
+ ]
+}
