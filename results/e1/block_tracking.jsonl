@@ -22,3 +22,27 @@
 {"block": "B02", "client": "gpu-node-1 localhost", "et": "2026-12-04 13:30:20 ET", "event": "manifest_start", "manifest": "B02_apc", "pending": 1, "utc": "2026-12-04T18:30:20+00:00"}
 {"block": "B02", "et": "2026-12-04 13:32:03 ET", "event": "run_done", "rc": 0, "run": "B02_micro_apc", "utc": "2026-12-04T18:32:03+00:00", "wall_s": 102.8}
 {"block": "B02", "et": "2026-12-04 13:32:03 ET", "event": "manifest_done", "manifest": "B02_apc", "utc": "2026-12-04T18:32:03+00:00"}
+{"block": "B05", "client": "gpu-node-1 localhost", "et": "2026-12-04 13:32:25 ET", "event": "manifest_start", "manifest": "B05", "pending": 22, "utc": "2026-12-04T18:32:25+00:00"}
+{"block": "B05", "et": "2026-12-04 13:33:24 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W2_P0_syn_r1", "utc": "2026-12-04T18:33:24+00:00", "wall_s": 59.7}
+{"block": "B05", "et": "2026-12-04 13:34:25 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W2_P0_syn_r2", "utc": "2026-12-04T18:34:25+00:00", "wall_s": 60.3}
+{"block": "B05", "et": "2026-12-04 13:35:25 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W2_P0_syn_r3", "utc": "2026-12-04T18:35:25+00:00", "wall_s": 60.2}
+{"block": "B05", "et": "2026-12-04 13:35:50 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W1_P0_syn_r1", "utc": "2026-12-04T18:35:50+00:00", "wall_s": 25.4}
+{"block": "B05", "et": "2026-12-04 13:36:15 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W1_P0_syn_r2", "utc": "2026-12-04T18:36:15+00:00", "wall_s": 24.3}
+{"block": "B05", "et": "2026-12-04 13:36:35 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W1_P0_syn_r3", "utc": "2026-12-04T18:36:35+00:00", "wall_s": 20.6}
+{"block": "B05", "et": "2026-12-04 13:37:04 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W3_P0_syn_r1", "utc": "2026-12-04T18:37:04+00:00", "wall_s": 28.6}
+{"block": "B05", "et": "2026-12-04 13:37:32 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W3_P0_syn_r2", "utc": "2026-12-04T18:37:32+00:00", "wall_s": 28.7}
+{"block": "B05", "et": "2026-12-04 13:38:01 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_W3_P0_syn_r3", "utc": "2026-12-04T18:38:01+00:00", "wall_s": 28.6}
+{"block": "B05", "et": "2026-12-04 13:39:48 ET", "event": "run_done", "rc": 0, "run": "B05_apc_warm_W2_P0_syn_r1", "utc": "2026-12-04T18:39:48+00:00", "wall_s": 106.7}
+{"block": "B05", "et": "2026-12-04 13:41:35 ET", "event": "run_done", "rc": 0, "run": "B05_apc_warm_W2_P0_syn_r2", "utc": "2026-12-04T18:41:35+00:00", "wall_s": 106.8}
+{"block": "B05", "et": "2026-12-04 13:43:21 ET", "event": "run_done", "rc": 0, "run": "B05_apc_warm_W2_P0_syn_r3", "utc": "2026-12-04T18:43:21+00:00", "wall_s": 106.6}
+{"block": "B05", "et": "2026-12-04 13:44:13 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len300_W2_P0_syn_r1", "utc": "2026-12-04T18:44:13+00:00", "wall_s": 51.6}
+{"block": "B05", "et": "2026-12-04 13:45:05 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len300_W2_P0_syn_r2", "utc": "2026-12-04T18:45:05+00:00", "wall_s": 52.1}
+{"block": "B05", "et": "2026-12-04 13:45:57 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len300_W2_P0_syn_r3", "utc": "2026-12-04T18:45:57+00:00", "wall_s": 51.6}
+{"block": "B05", "et": "2026-12-04 13:46:51 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len600_W2_P0_syn_r1", "utc": "2026-12-04T18:46:51+00:00", "wall_s": 54.3}
+{"block": "B05", "et": "2026-12-04 13:47:45 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len600_W2_P0_syn_r2", "utc": "2026-12-04T18:47:45+00:00", "wall_s": 54.1}
+{"block": "B05", "et": "2026-12-04 13:48:39 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len600_W2_P0_syn_r3", "utc": "2026-12-04T18:48:39+00:00", "wall_s": 54.2}
+{"block": "B05", "et": "2026-12-04 13:49:52 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len2400_W2_P0_syn_r1", "utc": "2026-12-04T18:49:52+00:00", "wall_s": 72.5}
+{"block": "B05", "et": "2026-12-04 13:51:04 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len2400_W2_P0_syn_r2", "utc": "2026-12-04T18:51:04+00:00", "wall_s": 72.3}
+{"block": "B05", "et": "2026-12-04 13:52:16 ET", "event": "run_done", "rc": 0, "run": "B05_apc_cold_len2400_W2_P0_syn_r3", "utc": "2026-12-04T18:52:16+00:00", "wall_s": 72.2}
+{"block": "B05", "et": "2026-12-04 13:54:58 ET", "event": "run_done", "rc": 0, "run": "B05_apc_W2_P0_real", "utc": "2026-12-04T18:54:58+00:00", "wall_s": 161.3}
+{"block": "B05", "et": "2026-12-04 13:54:58 ET", "event": "manifest_done", "manifest": "B05", "utc": "2026-12-04T18:54:58+00:00"}
