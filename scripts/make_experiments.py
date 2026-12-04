@@ -77,10 +77,38 @@ def manifests() -> dict[str, dict]:
                      **(PERF | {"concurrency": 16, "limit": 32, "doc_words": 2400})))
     m["B07_pilot"] = {"block": "B07", "server": "apc", "runs": pilot,
                       "note": "pilot only; B07_main.json is frozen from pilot results"}
+    m["B07_main"] = {"block": "B07", "server": "apc", "runs": b07_main(),
+                     "note": "frozen 2026-12-04 from the B07 pilot (E-D13); 3 repetitions per configuration"}
     return m
 
 
-ORDER = ["B02_apc", "B05", "B06_apc", "B07_pilot", "B02_noapc", "B04", "B06_noapc"]
+def b07_main() -> list[dict]:
+    """Frozen from the pilot (E-D13). The pilot never exceeded 76% KV use, lost no reuse and saw 0 preemptions, so
+    the main matrix extends the working set beyond the 74,592-token pool and combines delays with pressure."""
+    base = PERF | {"limit": 32}
+    runs = []
+    for r in (21, 22, 23):
+        for c in (1, 4, 8, 16):  # A: concurrency curve, low -> moderate pressure
+            runs.append(run(f"B07m_A_W4_P2_c{c}_r{r}", workload="W4", layout="P2", seed=r, reset=True,
+                            **(base | {"concurrency": c})))
+        for c in (16, 24, 32):  # B: high pressure, long prompts (working set beyond the pool at c >= 24)
+            runs.append(run(f"B07m_B_W4_P2_long_c{c}_r{r}", workload="W4", layout="P2", seed=r, reset=True,
+                            **(base | {"concurrency": c, "doc_words": 2400})))
+        for f in (0.0, 0.25, 0.5, 0.75, 0.9):  # C: shared-document fraction across workflows
+            runs.append(run(f"B07m_C_W5_P2_c8_f{int(f * 100)}_r{r}", workload="W5", layout="P2", seed=r,
+                            reset=True, shared_fraction=f, **(base | {"concurrency": 8})))
+        for g in (0.0, 0.5, 2.0, 5.0):  # D: dependency delay under pressure
+            runs.append(run(f"B07m_D_W5_P3_long_c24_f50_gap{g:g}_r{r}", workload="W5", layout="P3", seed=r,
+                            reset=True, shared_fraction=0.5, gap=g,
+                            **(base | {"concurrency": 24, "doc_words": 2400, "limit": 48})))
+        runs.append(run(f"B07m_E_W4_P2_mix300-2400_c16_r{r}", workload="W4", layout="P2", seed=r, reset=True,
+                        doc_words_mix="300,2400", **(base | {"concurrency": 16})))  # E: mixed short/long
+        runs.append(run(f"B07m_F_W4_P2_burst16_gap5_r{r}", workload="W4", layout="P2", seed=r, reset=True,
+                        burst=16, burst_gap=5.0, **base))  # F: bursty arrivals
+    return runs
+
+
+ORDER = ["B02_apc", "B05", "B06_apc", "B07_pilot", "B07_main", "B02_noapc", "B04", "B06_noapc"]
 
 
 def main() -> None:

@@ -41,6 +41,9 @@ def build_tasks(a) -> list[dict]:
             ts = [t for t in ts if t["domain"] == a.domain]
     elif a.workload == "W5":
         ts = synthetic_w5(a.limit or 16, a.doc_words, a.shared_fraction, seed=a.seed + 7)
+    elif a.doc_words_mix:  # mixed short/long workflows, interleaved (B07 mixed workload)
+        ws = [int(x) for x in a.doc_words_mix.split(",")]
+        ts = [synthetic_task(ws[i % len(ws)], a.seed * 1000 + i) for i in range(a.limit or 16)]
     else:
         ts = [synthetic_task(a.doc_words, a.seed * 1000 + i) for i in range(a.limit or 16)]
     return ts[: a.limit] if a.limit else ts
@@ -70,6 +73,9 @@ def main() -> None:
     ap.add_argument("--shared-fraction", type=float, default=0.5)
     ap.add_argument("--fixed-output", type=int, default=None)
     ap.add_argument("--k", type=int, default=3)
+    ap.add_argument("--doc-words-mix", default=None, help="comma list, e.g. 300,2400: tasks alternate lengths")
+    ap.add_argument("--burst", type=int, default=0, help="bursty arrivals: release N workflows at once ...")
+    ap.add_argument("--burst-gap", type=float, default=0.0, help="... then idle this many seconds after each burst")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--no-gpu", action="store_true")
@@ -94,6 +100,13 @@ def main() -> None:
 
     def go(ctx: RunCtx) -> list[dict]:
         kw = {"k": a.k} if a.workload in ("W3", "W6") else {}
+        if a.burst:  # bursts of N simultaneous workflows separated by idle gaps
+            out_rows = []
+            for i in range(0, len(tasks), a.burst):
+                out_rows += run_concurrent(ctx, tasks[i : i + a.burst], a.burst, a.workload, **kw)
+                if a.burst_gap and i + a.burst < len(tasks):
+                    time.sleep(a.burst_gap)
+            return out_rows
         if a.concurrency > 1 or a.workload in ("W4", "W5"):
             return run_concurrent(ctx, tasks, a.concurrency, a.workload, **kw)
         return [{"task_id": t["task_id"], **RUNNERS[a.workload](ctx, t, **kw)} for t in tasks]

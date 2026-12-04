@@ -30,6 +30,11 @@
    "server": "noapc",
    "sha256": "6b3284ae4a0f0de7c773dd1c84d4c40c08b52bf42b9e3234b6d56a492ba46db5"
   },
+  "B07_main.json": {
+   "runs": 54,
+   "server": "apc",
+   "sha256": "9d0676ca5d29ca4819cba8806b307abbad6bdb0df2ddd339fb07619b385c91a4"
+  },
   "B07_pilot.json": {
    "runs": 10,
    "server": "apc",
@@ -41,6 +46,7 @@
   "B05",
   "B06_apc",
   "B07_pilot",
+  "B07_main",
   "B02_noapc",
   "B04",
   "B06_noapc"

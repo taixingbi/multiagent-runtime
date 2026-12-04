@@ -70,3 +70,15 @@
 {"block": "B06", "et": "2026-12-04 14:18:27 ET", "event": "run_done", "rc": 0, "run": "B06_apc_W6_P3_syn_r2", "utc": "2026-12-04T19:18:27+00:00", "wall_s": 57.1}
 {"block": "B06", "et": "2026-12-04 14:19:22 ET", "event": "run_done", "rc": 0, "run": "B06_apc_W6_P3_syn_r3", "utc": "2026-12-04T19:19:22+00:00", "wall_s": 55.2}
 {"block": "B06", "et": "2026-12-04 14:19:22 ET", "event": "manifest_done", "manifest": "B06_apc", "utc": "2026-12-04T19:19:22+00:00"}
+{"block": "B07", "client": "gpu-node-1 localhost", "et": "2026-12-04 14:19:41 ET", "event": "manifest_start", "manifest": "B07_pilot", "pending": 10, "utc": "2026-12-04T19:19:41+00:00"}
+{"block": "B07", "et": "2026-12-04 14:22:05 ET", "event": "run_done", "rc": 0, "run": "B07p_W4_P2_c1", "utc": "2026-12-04T19:22:05+00:00", "wall_s": 143.2}
+{"block": "B07", "et": "2026-12-04 14:22:55 ET", "event": "run_done", "rc": 0, "run": "B07p_W4_P2_c4", "utc": "2026-12-04T19:22:55+00:00", "wall_s": 50.8}
+{"block": "B07", "et": "2026-12-04 14:23:23 ET", "event": "run_done", "rc": 0, "run": "B07p_W4_P2_c16", "utc": "2026-12-04T19:23:23+00:00", "wall_s": 27.7}
+{"block": "B07", "et": "2026-12-04 14:23:59 ET", "event": "run_done", "rc": 0, "run": "B07p_W5_P2_c8_f0", "utc": "2026-12-04T19:23:59+00:00", "wall_s": 35.7}
+{"block": "B07", "et": "2026-12-04 14:24:29 ET", "event": "run_done", "rc": 0, "run": "B07p_W5_P2_c8_f50", "utc": "2026-12-04T19:24:29+00:00", "wall_s": 29.8}
+{"block": "B07", "et": "2026-12-04 14:24:53 ET", "event": "run_done", "rc": 0, "run": "B07p_W5_P2_c8_f90", "utc": "2026-12-04T19:24:53+00:00", "wall_s": 24.3}
+{"block": "B07", "et": "2026-12-04 14:25:22 ET", "event": "run_done", "rc": 0, "run": "B07p_W5_P3_c8_f50_gap0", "utc": "2026-12-04T19:25:22+00:00", "wall_s": 28.7}
+{"block": "B07", "et": "2026-12-04 14:25:58 ET", "event": "run_done", "rc": 0, "run": "B07p_W5_P3_c8_f50_gap1", "utc": "2026-12-04T19:25:58+00:00", "wall_s": 36.2}
+{"block": "B07", "et": "2026-12-04 14:27:06 ET", "event": "run_done", "rc": 0, "run": "B07p_W5_P3_c8_f50_gap5", "utc": "2026-12-04T19:27:06+00:00", "wall_s": 68.0}
+{"block": "B07", "et": "2026-12-04 14:27:46 ET", "event": "run_done", "rc": 0, "run": "B07p_W4_P2_c16_long", "utc": "2026-12-04T19:27:46+00:00", "wall_s": 39.9}
+{"block": "B07", "et": "2026-12-04 14:27:46 ET", "event": "manifest_done", "manifest": "B07_pilot", "utc": "2026-12-04T19:27:46+00:00"}

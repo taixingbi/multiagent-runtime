@@ -104,6 +104,8 @@ def summarize(run: Path, scores: list[dict]) -> dict:
            "tasks": a["tasks"], "concurrency": a["concurrency"], "seed": a["seed"], "doc_words": a.get("doc_words"),
            "shared_fraction": a.get("shared_fraction") if a["workload"] == "W5" else None, "gap_s": a.get("gap"),
            "warm": a.get("warm"), "server_apc": cfg.get("enable_prefix_caching"),
+           "burst": a.get("burst") or None, "burst_gap": a.get("burst_gap") or None,
+           "doc_words_mix": a.get("doc_words_mix"),
            "requests": len(led), "failed": len(led) - len(ok),
            "warmup_requests": len(jl(run / "warmup" / "request_ledger.jsonl")),
            "timeouts": sum(1 for r in led if r["error"] and "Timeout" in r["error"]),
