@@ -53,11 +53,11 @@ def node(cmd: str, timeout: int = 60) -> str:
 
 
 def metric_sum(text: str, name: str) -> float:
-    return sum(float(x.split()[-1]) for x in text.splitlines() if x.startswith(name + "{") or x.startswith(name + " "))
+    return sum(float(x.split()[-1]) for x in text.splitlines() if x.startswith((name + "{", name + " ")))
 
 
 def p1_idle(samples: int) -> dict:
-    rc, out = sh(["pgrep", "-fl", "p16_1_|multiagentfailbench"])
+    _, out = sh(["pgrep", "-fl", "p16_1_|multiagentfailbench"])
     local = [x for x in out.splitlines() if x.strip() and "preflight" not in x]
     seen = []
     for i in range(samples):
@@ -94,9 +94,9 @@ def p3_scope() -> dict:
     from e1.telemetry import base_url_from_env
 
     host = urlparse(base_url_from_env()).hostname or ""
-    rc, out = sh(["ssh", "-G", NODE])
+    _, out = sh(["ssh", "-G", NODE])
     node_host = next((ln.split()[1] for ln in out.splitlines() if ln.startswith("hostname ")), NODE)
-    rc2, out2 = sh(["ssh", "-G", "gpu-node-2"])
+    _, out2 = sh(["ssh", "-G", "gpu-node-2"])
     node2_host = next((ln.split()[1] for ln in out2.splitlines() if ln.startswith("hostname ")), "gpu-node-2")
     pat = re.compile(r"\b(boto3|botocore|bedrock|amazonaws)\b", re.IGNORECASE)
     hits = [str(p.relative_to(ROOT)) for d in ("src", "scripts") for p in (ROOT / d).rglob("*.py")

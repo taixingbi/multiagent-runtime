@@ -91,7 +91,19 @@ class GpuSampler:
         self.f.close()
 
 
+def _dotenv(key: str) -> str | None:
+    """Value from the repository's git-ignored .env, if present."""
+    p = Path(__file__).resolve().parents[2] / ".env"
+    if not p.exists():
+        return None
+    for line in p.read_text().splitlines():
+        k, sep, v = line.strip().partition("=")
+        if sep and k == key:
+            return v.strip().strip("'\"")
+    return None
+
+
 def base_url_from_env() -> str:
-    """E1_BASE_URL, else the MultiAgentFailBench node-1 variable with its /v1 suffix removed. Never logged."""
-    u = os.environ.get("E1_BASE_URL") or os.environ.get("AFB_QWEN_BASE_URL", "")
+    """E1_BASE_URL (environment, then .env), else the MultiAgentFailBench node-1 variable, /v1 removed. Never logged."""
+    u = os.environ.get("E1_BASE_URL") or _dotenv("E1_BASE_URL") or os.environ.get("AFB_QWEN_BASE_URL", "")
     return re.sub(r"/v1/?$", "", u)

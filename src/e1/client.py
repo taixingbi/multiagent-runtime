@@ -44,6 +44,12 @@ class Gen:
         return (self.t_end - self.t_start) * 1000
 
 
+# Explicit sampling pins (E-D07): the server runs with generation_config=auto, which would otherwise apply the
+# model's generation_config.json defaults silently. Values match MultiAgentFailBench's Qwen-7B pins; with
+# temperature 0 only repetition_penalty affects outputs.
+SAMPLING_PINS = {"top_p": 0.8, "top_k": 20, "repetition_penalty": 1.05}
+
+
 class VLLMClient:
     def __init__(self, base_url: str | None = None, model: str = "Qwen/Qwen2.5-7B-Instruct", timeout: float = 300):
         self.base_url = base_url or os.environ["E1_BASE_URL"]
@@ -58,7 +64,7 @@ class VLLMClient:
     def chat(self, messages: list[dict], max_tokens: int, temperature: float = 0.0, seed: int = 0,
              fixed_output: bool = False, response_format: dict | None = None) -> Gen:
         body = {"model": self.model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
-                "seed": seed, "stream": True, "stream_options": {"include_usage": True}}
+                "seed": seed, "stream": True, "stream_options": {"include_usage": True}, **SAMPLING_PINS}
         if fixed_output:  # controlled output length for microbenchmarks (vLLM extra sampling params)
             body |= {"ignore_eos": True, "min_tokens": max_tokens}
         if response_format is not None:

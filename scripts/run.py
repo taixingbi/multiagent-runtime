@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from e1.client import MockClient, VLLMClient
+from e1.client import SAMPLING_PINS, MockClient, VLLMClient
 from e1.prompts import template_registry
 from e1.tasks import load_tasks, synthetic_task, synthetic_w5
 from e1.telemetry import GpuSampler, base_url_from_env, delta, snapshot
@@ -82,7 +82,7 @@ def main() -> None:
     tasks = build_tasks(a)
     cfg = server_config(client.metrics_text())
     meta = {"name": a.name, "args": vars(a), "n_tasks": len(tasks), "task_ids": [t["task_id"] for t in tasks],
-            "server_cache_config": cfg, "templates_sha256": hashlib.sha256(
+            "server_cache_config": cfg, "sampling_pins": SAMPLING_PINS, "templates_sha256": hashlib.sha256(
                 json.dumps(template_registry(), sort_keys=True).encode()).hexdigest(),
             "git": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True,
                                   text=True, check=False).stdout.strip() or None}
