@@ -1,0 +1,122 @@
+"""E1 run driver: one condition -> results/e1/raw/<name>/ (ledger, manifest, metrics delta, GPU samples, meta).
+
+  uv run python scripts/run.py --name B05_apc_P0_W2_real_r1 --workload W2 --layout P0 --tasks real \
+      [--limit N] [--concurrency 1] [--reset] [--warm] [--gap 0] [--doc-words 1600] [--shared-fraction 0.5] \
+      [--fixed-output 64] [--k 3] [--seed 0] [--mock] [--no-gpu]
+
+--reset : POST /reset_prefix_cache before the run (cold cache; dev-mode endpoint, E1-only use while node idle).
+--warm  : run the identical request sequence once untimed-labelled as warm-up before the measured pass.
+Server-side configuration is read back from vllm:cache_config_info and stored in meta.json; the endpoint URL is
+never written.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from e1.client import MockClient, VLLMClient  # noqa: E402
+from e1.prompts import template_registry  # noqa: E402
+from e1.tasks import load_tasks, synthetic_task, synthetic_w5  # noqa: E402
+from e1.telemetry import GpuSampler, base_url_from_env, delta, snapshot  # noqa: E402
+from e1.workflow import RUNNERS, RunCtx, run_concurrent  # noqa: E402
+
+ET = ZoneInfo("America/New_York")
+
+
+def build_tasks(a) -> list[dict]:
+    if a.tasks == "real":
+        ts = load_tasks(ROOT / "data/e1/tasks.jsonl")
+        if a.domain:
+            ts = [t for t in ts if t["domain"] == a.domain]
+    elif a.workload == "W5":
+        ts = synthetic_w5(a.limit or 16, a.doc_words, a.shared_fraction, seed=a.seed + 7)
+    else:
+        ts = [synthetic_task(a.doc_words, a.seed * 1000 + i) for i in range(a.limit or 16)]
+    return ts[: a.limit] if a.limit else ts
+
+
+def server_config(text: str) -> dict:
+    for line in text.splitlines():
+        if line.startswith("vllm:cache_config_info{"):
+            body = line[line.index("{") + 1 : line.rindex("}")]
+            return dict(kv.split("=", 1) for kv in body.replace('"', "").split(","))
+    return {}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--workload", default="W2", choices=["W1", "W2", "W3", "W4", "W5", "W6"])
+    ap.add_argument("--layout", default="P0", choices=["P0", "P1", "P2", "P3"])
+    ap.add_argument("--tasks", default="real", choices=["real", "synthetic"])
+    ap.add_argument("--domain", default=None)
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--concurrency", type=int, default=1)
+    ap.add_argument("--reset", action="store_true")
+    ap.add_argument("--warm", action="store_true")
+    ap.add_argument("--gap", type=float, default=0.0)
+    ap.add_argument("--doc-words", type=int, default=1600)
+    ap.add_argument("--shared-fraction", type=float, default=0.5)
+    ap.add_argument("--fixed-output", type=int, default=None)
+    ap.add_argument("--k", type=int, default=3)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--no-gpu", action="store_true")
+    a = ap.parse_args()
+
+    out = ROOT / "results/e1/raw" / a.name
+    if (out / "meta.json").exists():
+        sys.exit(f"{out} already complete; refusing to overwrite")
+    out.mkdir(parents=True, exist_ok=True)
+    client = MockClient() if a.mock else VLLMClient(base_url_from_env())
+    tasks = build_tasks(a)
+    cfg = server_config(client.metrics_text())
+    meta = {"name": a.name, "args": vars(a), "n_tasks": len(tasks), "task_ids": [t["task_id"] for t in tasks],
+            "server_cache_config": cfg, "templates_sha256": hashlib.sha256(
+                json.dumps(template_registry(), sort_keys=True).encode()).hexdigest(),
+            "git": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True,
+                                  text=True).stdout.strip() or None}
+    if a.reset:
+        meta["reset_status"] = client.reset_prefix_cache()
+
+    def go(ctx: RunCtx) -> list[dict]:
+        kw = {"k": a.k} if a.workload in ("W3", "W6") else {}
+        if a.concurrency > 1 or a.workload in ("W4", "W5"):
+            return run_concurrent(ctx, tasks, a.concurrency, a.workload, **kw)
+        return [{"task_id": t["task_id"], **RUNNERS[a.workload](ctx, t, **kw)} for t in tasks]
+
+    if a.warm:
+        go(RunCtx(client, a.name + "_warmup", a.layout, out / "warmup", a.fixed_output, a.gap, a.seed))
+    sampler = None if (a.mock or a.no_gpu) else GpuSampler(out / "gpu.csv")
+    if sampler:
+        sampler.start()
+    m0, t0 = snapshot(client), time.time()
+    results = go(RunCtx(client, a.name, a.layout, out, a.fixed_output, a.gap, a.seed))
+    t1, m1 = time.time(), snapshot(client)
+    if sampler:
+        sampler.stop()
+    client.close()
+    (out / "workflows.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in results))
+    (out / "metrics_delta.json").write_text(json.dumps({"before": m0, "after": m1, "delta": delta(m0, m1)}, indent=1))
+    meta |= {"start_et": datetime.fromtimestamp(t0, ET).isoformat(timespec="seconds"),
+             "end_et": datetime.fromtimestamp(t1, ET).isoformat(timespec="seconds"), "wall_s": round(t1 - t0, 2),
+             "utc_end": datetime.now(UTC).isoformat(timespec="seconds")}
+    (out / "meta.json").write_text(json.dumps(meta, indent=1, sort_keys=True))
+    with (ROOT / "results/e1/run_index.jsonl").open("a") as f:
+        f.write(json.dumps({"name": a.name, "wall_s": meta["wall_s"], "end_et": meta["end_et"],
+                            "n_tasks": len(tasks)}) + "\n")
+    print(json.dumps({"name": a.name, "wall_s": meta["wall_s"], "n_workflows": len(results)}))
+
+
+if __name__ == "__main__":
+    main()

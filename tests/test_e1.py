@@ -1,0 +1,115 @@
+import json
+
+from e1.cache_sim import BlockCache, SimRequest, block_hashes, hit_rate, replay
+from e1.client import MockClient, mock_tokenize
+from e1.evaluate import adherence, final_answer, score
+from e1.prompts import LAYOUTS, ROLE_INSTR, build_messages
+from e1.tasks import synthetic_task, synthetic_w5
+from e1.workflow import RunCtx, run_concurrent, run_w2, run_w3, run_w6
+
+TASK = {"task_id": "t1", "domain": "qa", "question": "Who?", "documents": "[1] Doc one text here.", "synthetic": False}
+OUTS = {"planner": "1. a\n2. b", "executor": "work\nFinal answer: x"}
+
+
+def _lcp(a, b):
+    n = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        n += 1
+    return n
+
+
+def test_layouts_carry_same_information():
+    for lay in LAYOUTS:
+        for role in ("planner", "executor", "verifier"):
+            m = build_messages(lay, role, TASK, OUTS)
+            text = "\n".join(x["content"] for x in m)
+            assert "Who?" in text and "Doc one" in text and ROLE_INSTR[role] in text
+            if role == "verifier":
+                assert "Final answer: x" in text and "1. a" in text
+
+
+def test_p3_is_append_only_and_p0_is_role_first():
+    p = build_messages("P3", "planner", TASK, OUTS)
+    e = build_messages("P3", "executor", TASK, OUTS)
+    v = build_messages("P3", "verifier", TASK, OUTS)
+    assert e[: len(p)] == p and v[: len(e)] == e
+    a, b = mock_tokenize(build_messages("P0", "planner", TASK, {})), mock_tokenize(build_messages("P0", "executor", TASK, {}))
+    c, d = mock_tokenize(build_messages("P1", "planner", TASK, {})), mock_tokenize(build_messages("P1", "executor", TASK, {}))
+    assert _lcp(a, b) < _lcp(c, d)
+
+
+def test_block_hash_chain_and_full_blocks_only():
+    t = list(range(40))
+    h = block_hashes(t)
+    assert len(h) == 2 and block_hashes(t[:32]) == h
+    t2 = [99] + t[1:]
+    assert block_hashes(t2)[1] != h[1]  # chain: change in block 0 changes block 1
+
+
+def test_replay_lru_reuse_and_eviction_order():
+    a = list(range(64))
+    reqs = [SimRequest("r1", 0, 1, a), SimRequest("r2", 2, 3, a + [500] * 16)]
+    res = replay(reqs, capacity_blocks=100)
+    assert res[0].cached_tokens == 0 and res[1].cached_tokens == 64
+    # identical full-block prompt: last block recomputed
+    res = replay([SimRequest("r1", 0, 1, a), SimRequest("r2", 2, 3, a)], 100)
+    assert res[1].cached_tokens == 48
+    c = BlockCache(4)
+    hs = block_hashes(list(range(64)))
+    c.acquire(hs, 0, 0)
+    c.release(hs)
+    assert next(iter(c.free)) == hs[-1]  # tail evicted first
+
+
+def test_opt_never_worse_than_lru():
+    import random
+
+    rnd = random.Random(0)
+    docs = [[rnd.randrange(1000) for _ in range(160)] for _ in range(6)]
+    reqs = [SimRequest(f"r{i}", i, i + 0.5, docs[rnd.randrange(6)] + [i] * 20) for i in range(60)]
+    lru, opt = hit_rate(replay(reqs, 25)), hit_rate(replay(reqs, 25, policy="opt"))
+    assert opt >= lru
+
+
+def test_evaluator_and_adherence():
+    assert final_answer("x\nFinal answer: **18**") == "18"
+    assert score("math", "$1,018", "1018")["correct"]
+    assert score("qa", "the Eiffel Tower", "Eiffel tower")["em"] == 1.0
+    assert adherence("planner", "1. a\n2. b")["role_ok"]
+    assert not adherence("planner", "1. a\nFinal answer: 3")["role_ok"]
+    assert adherence("verifier", "Verdict: INCORRECT. no.\nFinal answer: 3")["verdict"] == "INCORRECT"
+
+
+def test_mock_workflows_trace_schema(tmp_path):
+    cl = MockClient()
+    ctx = RunCtx(cl, "test", "P3", tmp_path)
+    r = run_w2(ctx, TASK)
+    assert set(r["outputs"]) == {"planner", "executor", "verifier"}
+    run_w3(ctx, TASK, k=3)
+    run_w6(ctx, TASK, k=2)
+    run_concurrent(ctx, [synthetic_task(200, s) for s in range(4)], 2, "W4")
+    led = [json.loads(x) for x in (tmp_path / "request_ledger.jsonl").read_text().splitlines()]
+    man = [json.loads(x) for x in (tmp_path / "request_manifest.jsonl").read_text().splitlines()]
+    assert len(led) == len(man) == 3 + 3 + 4 + 12
+    need = {"workflow_id", "agent_id", "role", "parent_request_id", "order", "depends_on", "input_tokens",
+            "output_tokens", "cached_tokens", "t_start", "t_end", "ttft_ms", "e2e_ms", "status"}
+    assert all(need <= set(x) for x in led)
+    w2 = [x for x in led if x["workload"] == "W2"]
+    assert w2[1]["parent_request_id"] == w2[0]["request_id"]
+    assert w2[2]["cached_tokens"] > 0  # P3 verifier reuses executor prompt in the mock APC
+
+
+def test_w5_shared_prefix():
+    ts = synthetic_w5(3, 400, 0.5, seed=1)
+    a, b = ts[0]["documents"], ts[1]["documents"]
+    assert _lcp(a, b) > 0.3 * len(a) and a != b
+
+
+def test_no_reference_access_outside_evaluate():
+    import pathlib
+
+    for p in pathlib.Path("src/e1").glob("*.py"):
+        if p.name != "evaluate.py":
+            assert "references" not in p.read_text().replace("references live", ""), p
