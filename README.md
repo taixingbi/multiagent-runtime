@@ -1,6 +1,8 @@
 # MultiAgentRuntime
 
-A research repository for the Distributed Multi-Agent Runtime program. It is separate from MultiAgentFailBench, which this repository only reads; it never writes to it.
+A standalone, local-only research platform for multi-agent runtime optimization, KV cache management, resource sharing and distributed GPU scheduling. It reuses serving infrastructure from `vllm-serving-wired` and agent workflow components from `multiagentfailbench`. Both stay independent: this repository reads them and vendors pinned copies (see `docs/e1_provenance.md`), and it never writes to them. It has no remote and is not pushed.
+
+Only E1 is authorized. Later experiments (E2 and beyond) need separate authorization. The current plan is `docs/e1_execution_plan.md`.
 
 | Experiment | Namespace | Status |
 |---|---|---|
