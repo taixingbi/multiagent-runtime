@@ -1,0 +1,48 @@
+{
+ "files": {
+  "B02_apc.json": {
+   "runs": 1,
+   "server": "apc",
+   "sha256": "3978fb7ffa13c20ce2816b34d505388f374d8a4077f3d186e24bc9e3765d9a44"
+  },
+  "B02_noapc.json": {
+   "runs": 1,
+   "server": "noapc",
+   "sha256": "2ee53180cf8e6c30c9a5db6c305d21f1a181bb9e129818e36baac499ca18a9a3"
+  },
+  "B04.json": {
+   "runs": 7,
+   "server": "noapc",
+   "sha256": "925ca49bb2600a2a75a9c3614ac0a5c11774c31d18074b4b7b4a33ddfb02dd33"
+  },
+  "B05.json": {
+   "runs": 22,
+   "server": "apc",
+   "sha256": "79ab35e4191464bd246e9089764123c58701b60fb2158fc0d31f8f2bb6764989"
+  },
+  "B06_apc.json": {
+   "runs": 18,
+   "server": "apc",
+   "sha256": "9c25ff967dc099e7290c9adbf58389339a3fb3a7643daf4c1c0bcf3cd4b2055e"
+  },
+  "B06_noapc.json": {
+   "runs": 9,
+   "server": "noapc",
+   "sha256": "6b3284ae4a0f0de7c773dd1c84d4c40c08b52bf42b9e3234b6d56a492ba46db5"
+  },
+  "B07_pilot.json": {
+   "runs": 10,
+   "server": "apc",
+   "sha256": "abb2259a46c0ef642bb5b1c1135eb1144a65f68b1fc3427caf0ee3f5eb22f1e6"
+  }
+ },
+ "order": [
+  "B02_apc",
+  "B05",
+  "B06_apc",
+  "B07_pilot",
+  "B02_noapc",
+  "B04",
+  "B06_noapc"
+ ]
+}

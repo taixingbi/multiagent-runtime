@@ -1,0 +1,123 @@
+{
+ "block": "B06",
+ "runs": [
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P1",
+   "limit": 12,
+   "name": "B06_noapc_W2_P1_syn_r1",
+   "reset": true,
+   "script": "run.py",
+   "seed": 1,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P1",
+   "limit": 12,
+   "name": "B06_noapc_W2_P1_syn_r2",
+   "reset": true,
+   "script": "run.py",
+   "seed": 2,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P1",
+   "limit": 12,
+   "name": "B06_noapc_W2_P1_syn_r3",
+   "reset": true,
+   "script": "run.py",
+   "seed": 3,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P2",
+   "limit": 12,
+   "name": "B06_noapc_W2_P2_syn_r1",
+   "reset": true,
+   "script": "run.py",
+   "seed": 1,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P2",
+   "limit": 12,
+   "name": "B06_noapc_W2_P2_syn_r2",
+   "reset": true,
+   "script": "run.py",
+   "seed": 2,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P2",
+   "limit": 12,
+   "name": "B06_noapc_W2_P2_syn_r3",
+   "reset": true,
+   "script": "run.py",
+   "seed": 3,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P3",
+   "limit": 12,
+   "name": "B06_noapc_W2_P3_syn_r1",
+   "reset": true,
+   "script": "run.py",
+   "seed": 1,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P3",
+   "limit": 12,
+   "name": "B06_noapc_W2_P3_syn_r2",
+   "reset": true,
+   "script": "run.py",
+   "seed": 2,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P3",
+   "limit": 12,
+   "name": "B06_noapc_W2_P3_syn_r3",
+   "reset": true,
+   "script": "run.py",
+   "seed": 3,
+   "tasks": "synthetic",
+   "workload": "W2"
+  }
+ ],
+ "server": "noapc"
+}

@@ -1,0 +1,13 @@
+{
+ "block": "B02",
+ "runs": [
+  {
+   "name": "B02_micro_apc",
+   "out_tokens": 32,
+   "phase": "apc",
+   "reps": 5,
+   "script": "microbench.py"
+  }
+ ],
+ "server": "apc"
+}

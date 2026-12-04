@@ -49,7 +49,7 @@ def main() -> None:
     ap.add_argument("--out-tokens", type=int, default=32)
     ap.add_argument("--mock", action="store_true")
     a = ap.parse_args()
-    out = ROOT / "results/e1/raw" / f"B02_micro_{a.phase}{'_mock' if a.mock else ''}"
+    out = ROOT / "results/e1/raw" / ("_mock" if a.mock else "") / f"B02_micro_{a.phase}"
     out.mkdir(parents=True, exist_ok=True)
     c = MockClient(enable_cache=a.phase == "apc") if a.mock else VLLMClient(base_url_from_env())
     rows = []

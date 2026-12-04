@@ -2,8 +2,8 @@
 
 Logical agents keep separate role instructions and private inputs; they share only the physical model.
 Each request appends one row to the request ledger (timings, tokens, cache) and one row to the request
-manifest (exact messages; token ids are added post-hoc by scripts/tokenize_manifest.py so tokenisation does
-not perturb timing).
+manifest (exact messages; token ids are added post-hoc by scripts/analyze_prefix.py via /tokenize, so
+tokenisation does not perturb timing).
 
 W1 single-agent control       : one Executor-style request, no plan.
 W2 sequential P -> E -> V      : the main workflow.

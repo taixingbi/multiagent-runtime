@@ -1,0 +1,93 @@
+{
+ "block": "B04",
+ "runs": [
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P0",
+   "limit": 12,
+   "name": "B04_noapc_W2_P0_syn_r1",
+   "reset": true,
+   "script": "run.py",
+   "seed": 1,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P0",
+   "limit": 12,
+   "name": "B04_noapc_W2_P0_syn_r2",
+   "reset": true,
+   "script": "run.py",
+   "seed": 2,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P0",
+   "limit": 12,
+   "name": "B04_noapc_W2_P0_syn_r3",
+   "reset": true,
+   "script": "run.py",
+   "seed": 3,
+   "tasks": "synthetic",
+   "workload": "W2"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P0",
+   "limit": 12,
+   "name": "B04_noapc_W1_P0_syn_r1",
+   "reset": true,
+   "script": "run.py",
+   "seed": 1,
+   "tasks": "synthetic",
+   "workload": "W1"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P0",
+   "limit": 12,
+   "name": "B04_noapc_W1_P0_syn_r2",
+   "reset": true,
+   "script": "run.py",
+   "seed": 2,
+   "tasks": "synthetic",
+   "workload": "W1"
+  },
+  {
+   "concurrency": 1,
+   "doc_words": 1200,
+   "fixed_output": 64,
+   "layout": "P0",
+   "limit": 12,
+   "name": "B04_noapc_W1_P0_syn_r3",
+   "reset": true,
+   "script": "run.py",
+   "seed": 3,
+   "tasks": "synthetic",
+   "workload": "W1"
+  },
+  {
+   "concurrency": 8,
+   "layout": "P0",
+   "name": "B04_noapc_W2_P0_real",
+   "script": "run.py",
+   "seed": 0,
+   "tasks": "real",
+   "workload": "W2"
+  }
+ ],
+ "server": "noapc"
+}
