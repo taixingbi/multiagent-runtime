@@ -28,7 +28,7 @@ def main() -> None:
             b = rows.get(n.replace("GTorig_", "GTobs_"))
             if b:
                 pairs.append((o, b))
-    rel = lambda a, b: (b - a) / a if a else None  # noqa: E731
+    rel = lambda a, b: (b - a) / a if a else None
     per = []
     for o, b in pairs:
         per.append({"run": o["run"].replace("GTorig_", ""),
@@ -36,9 +36,10 @@ def main() -> None:
                     "ss_rel": rel(o.get("ss_wf_per_s"), b.get("ss_wf_per_s")) if o.get("ss_wf_per_s") else None,
                     "ttft_p50_rel": rel(o["ttft_p50"], b["ttft_p50"]),
                     "cached_equal": (o["cached_tokens"] == b["cached_tokens"]) if o["concurrency"] <= 16 else
-                    abs(rel(o["cached_tokens"], b["cached_tokens"]) or 0) <= 0.03,  # E15-D11 "cached_off": o["cached_tokens"],
+                    abs(rel(o["cached_tokens"], b["cached_tokens"]) or 0) <= 0.03,  # E15-D11
+                    "cached_off": o["cached_tokens"],
                     "cached_on": b["cached_tokens"], "preempt_off": o["preemptions"], "preempt_on": b["preemptions"]})
-    mean = lambda k: sum(p[k] for p in per if p[k] is not None) / max(1, sum(p[k] is not None for p in per))  # noqa: E731
+    mean = lambda k: sum(p[k] for p in per if p[k] is not None) / max(1, sum(p[k] is not None for p in per))
     by_c = {}
     for c in sorted({p["run"].split("_")[1] for p in per}):
         sub = [p for p in per if p["run"].split("_")[1] == c]
