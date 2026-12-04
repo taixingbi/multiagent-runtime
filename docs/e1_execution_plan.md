@@ -1,4 +1,4 @@
-# E1 Execution Plan (revision 2, 2026-12-04 11:05 ET)
+# E1 Execution Plan (revision 2, 2026-12-04 11:04 ET)
 
 Governing documents: `approvals/execution/e1_single_gpu_authorization.md` (scope, blocks B01–B10, gate G-E1) and `approvals/execution/e1_plan_update_2026-12-04_repository.md` (repository and scheduling update). **The scientific scope, blocks and gate are unchanged.** Revision 2 changes only where the work lives and when GPU blocks may start.
 
