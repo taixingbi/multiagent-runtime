@@ -91,7 +91,7 @@ def p2_serving(mode: str) -> dict:
     st = json.loads((ROOT / "results/e1/state.json").read_text())
     orig = st["original_serving"]["command"]
     want = orig if mode == "apc" else orig.replace("--enable-prefix-caching", "--no-enable-prefix-caching")
-    ps = node("ps -eo pid,args | grep '[v]llm serve' | head -1").strip()
+    ps = node("ps -eo pid,args | grep -E '[p]ython[0-9.]* .*vllm serve' | head -1").strip()
     pid, _, args = ps.partition(" ")
     args = args[args.find("vllm serve"):] if "vllm serve" in args else args
     env = node(f"tr '\\0' '\\n' < /proc/{pid}/environ | grep -E '^VLLM_SERVER_DEV_MODE=' || true").strip()
