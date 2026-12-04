@@ -1,6 +1,6 @@
 # E1 B02 — GPU Memory and KV Cache Qualification
 
-Status: **APC phase done, measured on gpu-node-1 against localhost (2026-12-04 13:30–13:32 ET; E-D11).** An earlier measurement over the Mac–node Wi-Fi link (13:16–13:18 ET) was invalidated for network jitter and archived. The no-cache phase (`B02_noapc`) runs after the controlled restart and is appended here. The no-cache phase (`B02_noapc`) runs after the controlled restart and is appended here. Raw data: `results/e1/raw/B02_micro_apc/` and `results/e1/b02_memory_raw.txt`.
+Status: **complete (B09 2026-12-04). APC phase measured on gpu-node-1 against localhost (2026-12-04 13:30–13:32 ET; E-D11).** An earlier measurement over the Mac–node Wi-Fi link (13:16–13:18 ET) was invalidated for network jitter and archived. The no-cache phase ran after the controlled restart (15:27–15:28 ET) and is below. Raw data: `results/e1/raw/B02_micro_apc/` and `results/e1/b02_memory_raw.txt`.
 
 ## GPU memory accounting (gpu-node-1, RTX 3090, 24,576 MiB)
 
@@ -45,7 +45,20 @@ Server counters over the APC phase: 138,215 prompt tokens, of which 34,560 were 
 
 See `docs/e1_metrics_registry.md`. Confirmed to exist and to move consistently: prefix-cache queries and hits, `prompt_tokens_cached_total`, `prompt_tokens_by_source_total{local_cache_hit,local_compute}`, and the prefill, decode, queue, end-to-end, TTFT and `prefill_kv_computed_tokens` histograms. **Absent:** the `kv_block_lifetime`, `kv_block_idle_before_evict` and `kv_block_reuse_gap` histograms. This server configuration does not expose them (the enabling option was not identified, and E1 does not change serving flags). Eviction and retention in B08 are therefore **inferred**.
 
-## Pending
+## No-cache phase (APC off, restarted server, 15:27–15:28 ET)
 
-- The no-cache phase: same lengths, plus a repeat that must show 0 cached tokens with APC off.
-- Figure 2 (memory allocation) is generated from the table above in B09.
+Same prompts and lengths, five repetitions, then a repeat of each prompt (`noapc_repeat`), which reuses 0 tokens when APC is off. TTFT median, with min–max for the first pass; cold APC TTFT is from the table above.
+
+| Input tokens | APC off | APC off, same prompt repeated | Cached tokens (both) | APC on, cold |
+|---|---|---|---|---|
+| 256 | 65 [64–71] | 68 | 0 | 77 |
+| 512 | 141 [140–142] | 145 | 0 | 153 |
+| 1,024 | 216 [214–217] | 228 | 0 | 232 |
+| 2,048 | 411 [406–417] | 418 | 0 | 430 |
+| 3,072 | 640 [632–644] | 643 | 0 | 665 |
+
+1. **With APC off, nothing is reused.** Across all 50 requests the server counters show `prefix_cache_queries_total` = `hits` = `prompt_tokens_cached_total` = 0, and 69,110 tokens were computed locally. This is the clean baseline for B04 and the B06 no-cache arms.
+2. **APC bookkeeping costs 3–7% TTFT on a cold miss** (for example 640 vs 665 ms at 3,072 tokens). That is small, consistent across lengths, and measured on one server per mode. Two restarts separate the measurements, so part of it can be run-to-run drift. It is far smaller than the 18× warm-hit gain.
+3. Decode is 50 tokens/s with APC on or off.
+
+Figure 2 (`results/e1/figures/fig02_gpu_memory.png`) draws the memory table above.

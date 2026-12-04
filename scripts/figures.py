@@ -8,7 +8,7 @@ required because three palette colors sit below 3:1 contrast on white). Performa
 independent runs; error bars are min-max across runs (n is in the CSV), never request-level spread.
 Figures whose input runs do not exist yet are skipped and listed.
 
-Fig 1 (architecture) and Fig 2 (memory allocation) are a diagram and a table, produced in B02/B10.
+Fig 1 (architecture) is a diagram in the final report; Fig 2 (memory) is drawn here from the B02 table.
 Fig 14 (retention-policy comparison) is produced by B08 only if the simulator qualifies.
 """
 
@@ -160,29 +160,61 @@ def main() -> None:
     cw = [r for r in syn if r["run"].startswith(("B05_apc_cold_W2_P0", "B05_apc_warm_W2_P0"))]
     note(bars(out, "fig05_cold_vs_warm", "Cold vs warm cache (W2, P0, synthetic)", "TTFT p50 (ms)",
               {"TTFT p50": agg(cw, lambda r: "warm" if r["warm"] else "cold", "ttft_p50")}), "fig05")
-    # Fig 6-8: concurrency (B07 W4)
-    w4 = [r for r in syn if r["workload"] == "W4" and r["doc_words"] == 1200]
+    # Fig 6-11: B07 main matrix only (frozen, 3 runs per configuration; pilot runs are excluded), one part each.
+    part = lambda p: [r for r in syn if r["run"].startswith(f"B07m_{p}_")]
     by_c = lambda r: r["concurrency"]
-    note(lines(out, "fig06_ttft_vs_concurrency", "TTFT vs concurrent workflows (W4, P2)", "concurrent workflows",
-               "TTFT (ms)", {"p50": agg(w4, by_c, "ttft_p50"), "p95": agg(w4, by_c, "ttft_p95")}, log_x=True), "fig06")
-    note(lines(out, "fig07_wf_latency_vs_concurrency", "Workflow latency vs concurrent workflows (W4, P2)",
-               "concurrent workflows", "workflow latency (ms)",
-               {"p50": agg(w4, by_c, "wf_lat_p50"), "p95": agg(w4, by_c, "wf_lat_p95")}, log_x=True), "fig07")
-    note(lines(out, "fig08_kv_usage_vs_concurrency", "KV cache usage vs concurrent workflows (W4, P2)",
-               "concurrent workflows", "KV cache usage (fraction of pool)",
-               {"mean": agg(w4, by_c, "kv_usage_mean"), "max": agg(w4, by_c, "kv_usage_max")}, log_x=True), "fig08")
-    # Fig 9: throughput vs cache pressure (W5 shared fraction as pressure proxy until B07 main defines pressure)
-    w5 = [r for r in syn if r["workload"] == "W5" and not r.get("gap_s")]
-    note(lines(out, "fig09_throughput_vs_shared_fraction", "Workflow throughput vs shared-document fraction (W5, c=8)",
-               "shared fraction", "workflows / s", {"P2": agg(w5, lambda r: r["shared_fraction"], "wf_per_s")}),
-         "fig09")
-    # Fig 10: reuse vs dependency delay
-    gap = [r for r in syn if r["workload"] == "W5" and r["layout"] == "P3"]
-    note(lines(out, "fig10_reuse_vs_dependency_delay", "Cached-token fraction vs dependency delay (W5, P3, c=8)",
-               "delay between dependent agents (s)", "cached-token fraction",
-               {"P3": agg(gap, lambda r: r["gap_s"], "token_cached_frac")}), "fig10")
-    # Fig 11 (mixed-workload tail latency) needs the B07 main matrix: skipped until it exists.
-    skipped.append("fig11 (B07 main matrix)")
+    a_, b_ = part("A"), part("B")
+    note(lines(out, "fig06_ttft_vs_concurrency", "TTFT p95 vs concurrent workflows (B07 A/B, W4, P2)",
+               "concurrent workflows", "TTFT p95 (ms)",
+               {"1,200-word docs": agg(a_, by_c, "ttft_p95"), "2,400-word docs": agg(b_, by_c, "ttft_p95")},
+               log_x=True), "fig06")
+    note(lines(out, "fig07_wf_latency_vs_concurrency", "Workflow latency p50 vs concurrent workflows (B07 A/B)",
+               "concurrent workflows", "workflow latency p50 (ms)",
+               {"1,200-word docs": agg(a_, by_c, "wf_lat_p50"), "2,400-word docs": agg(b_, by_c, "wf_lat_p50")},
+               log_x=True), "fig07")
+    note(lines(out, "fig08_kv_usage_vs_concurrency", "Peak KV cache usage vs concurrent workflows (B07 A/B)",
+               "concurrent workflows", "peak KV usage (fraction of pool)",
+               {"1,200-word docs": agg(a_, by_c, "kv_usage_max"), "2,400-word docs": agg(b_, by_c, "kv_usage_max")},
+               log_x=True), "fig08")
+    note(lines(out, "fig08b_reuse_vs_concurrency", "Cached-token fraction vs concurrent workflows (B07 A/B)",
+               "concurrent workflows", "cached-token fraction",
+               {"1,200-word docs": agg(a_, by_c, "token_cached_frac"),
+                "2,400-word docs": agg(b_, by_c, "token_cached_frac")}, log_x=True), "fig08b")
+    note(lines(out, "fig09_throughput_vs_shared_fraction", "Workflow throughput vs shared-document fraction (B07 C)",
+               "fraction of workflows sharing one document set", "workflows / s",
+               {"P2, c=8": agg(part("C"), lambda r: r["shared_fraction"], "wf_per_s")}), "fig09")
+    d_ = part("D")
+    note(lines(out, "fig10_reuse_vs_dependency_delay", "Throughput vs dependency delay (B07 D, c=24, 2,400 words)",
+               "delay between dependent agents (s)", "workflows / s",
+               {"P3": agg(d_, lambda r: r["gap_s"], "wf_per_s")}), "fig10")
+    note(lines(out, "fig10b_gpu_util_vs_dependency_delay", "GPU utilisation vs dependency delay (B07 D)",
+               "delay between dependent agents (s)", "GPU utilisation (%)",
+               {"P3": agg(d_, lambda r: r["gap_s"], "gpu_util_mean")}), "fig10b")
+    # Fig 11: mixed short/long workload, per-class tail latency (from scripts/b09_stats.py)
+    mx = base / "tables/b09_b07_mixed.json"
+    if mx.exists():
+        m = json.loads(mx.read_text())["mean_over_runs"]
+        t = lambda c, k: (m[c][k]["mean"], m[c][k]["min"], m[c][k]["max"], m[c][k]["n"])
+        note(bars(out, "fig11_mixed_tail_latency", "TTFT by document class, mixed workload (B07 E, c=16)",
+                  "TTFT (ms)", {q: {"300-word docs": t("short", f"ttft_{q}"), "2,400-word docs": t("long", f"ttft_{q}")}
+                                for q in ("p50", "p95", "p99")}), "fig11")
+    else:
+        skipped.append("fig11 (run scripts/b09_stats.py first)")
+    # Fig 2: GPU memory allocation (B02 table; vLLM log + nvidia-smi)
+    mem = {"model weights": 14.25, "KV cache pool": 3.98, "activations, graphs, context": 1.48,
+           "not allocated": 24.0 - 19.71}
+    fig, ax = plt.subplots(figsize=(6, 2.2))
+    left, tbl = 0.0, []
+    for i, (k, v) in enumerate(mem.items()):
+        col = SERIES[i] if i < 3 else "#d9d9d9"
+        ax.barh([0], [v], left=left, color=col, edgecolor="white", linewidth=2, height=0.5, label=f"{k} ({v:.2f} GiB)")
+        left += v
+        tbl.append({"component": k, "gib": v})
+    ax.set_yticks([])
+    style(ax, "GPU memory (GiB), RTX 3090 24 GiB, Qwen2.5-7B fp16, util 0.80", "", "")
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=2)
+    made.append(save(fig, out, "fig02_gpu_memory", tbl) and "fig02")
     # Fig 12: reuse vs prompt organization, APC on/off factorial (W2 synthetic)
     w2 = [r for r in syn if r["workload"] == "W2" and r["block"] in ("B04", "B05", "B06") and r["doc_words"] == 1200
           and not r["warm"]]

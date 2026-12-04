@@ -1,6 +1,6 @@
 # E1 Metrics Registry
 
-Status: **partly qualified (B02 APC phase, 2026-12-04 13:18 ET); the remainder in later phases.** B02 qualifies it against the live server: it confirms each metric exists, changes as expected under the microbenchmark, and fills the "Qualified" column. A metric that B02 does not confirm is not reported.
+Status: **qualified (B02 APC phase 13:30 ET; B02 no-cache phase 15:27 ET; pressure metrics in B07 main, 14:19–15:12 ET; closed in B09 2026-12-04).** B02 qualifies it against the live server: it confirms each metric exists, changes as expected under the microbenchmark, and fills the "Qualified" column. A metric that B02 does not confirm is not reported.
 
 ## Server metrics (vLLM 0.17.1 Prometheus `/metrics`)
 
@@ -8,17 +8,17 @@ Status: **partly qualified (B02 APC phase, 2026-12-04 13:18 ET); the remainder i
 
 | Metric | Type | Seen in B01 | E1 use | Qualified (B02) |
 |---|---|---|---|---|
-| `vllm:prefix_cache_queries_total` | counter (tokens queried) | yes | server-side token hit fraction = hits / queries over a run | yes (B02 APC phase) |
+| `vllm:prefix_cache_queries_total` | counter (tokens queried) | yes | server-side token hit fraction = hits / queries over a run | yes (B02 APC phase; stays 0 with APC off) |
 | `vllm:prefix_cache_hits_total` | counter (tokens hit) | yes | as above | yes (B02 APC phase) |
 | `vllm:prompt_tokens_cached_total` | counter | yes | cross-check of the per-request `cached_tokens` sum | yes (B02 APC phase) |
-| `vllm:prompt_tokens_recomputed_total` | counter | yes | recomputation (with preemption) | pending |
-| `vllm:kv_cache_usage_perc` | gauge, fraction of the KV pool in use | yes | KV utilization time series (`metrics_ts.jsonl`, 1 s) | pending |
-| `vllm:num_preemptions_total` | counter | yes | preemption count per run | pending |
-| `vllm:num_requests_running` / `_waiting` | gauges | yes | queueing time series; preflight idle check | pending |
+| `vllm:prompt_tokens_recomputed_total` | counter | yes | recomputation (with preemption) | exists, but **not usable**: its per-run delta is 0 in every B07 run, including runs with 3–6 preemptions and ≈150–200 k lost prefix tokens, so it does not measure preemption or eviction recompute in this configuration |
+| `vllm:kv_cache_usage_perc` | gauge, fraction of the KV pool in use | yes | KV utilization time series (`metrics_ts.jsonl`, 1 s) | yes (B07: 0.03 at c=1 → 1.00 at c≥24 long) |
+| `vllm:num_preemptions_total` | counter | yes | preemption count per run | yes (0 below capacity; 3.7 / 5.7 mean per run at B c=24 / 32) |
+| `vllm:num_requests_running` / `_waiting` | gauges | yes | queueing time series; preflight idle check | yes (waiting up to 30 at c=32) |
 | `vllm:time_to_first_token_seconds` | histogram | yes | server-side TTFT mean (cross-check of client TTFT) | yes (B02 APC phase) |
 | `vllm:request_prefill_time_seconds` | histogram | yes | mean prefill time per run | yes (B02 APC phase) |
 | `vllm:request_prefill_kv_computed_tokens` | histogram | yes | tokens actually prefilled (uncached) | yes (B02 APC phase) |
-| `vllm:request_prompt_tokens` | histogram | yes | prompt length distribution | pending |
+| `vllm:request_prompt_tokens` | histogram | yes | prompt length distribution | yes (count tracks requests) |
 | `vllm:cache_config_info` | info gauge | yes | block size, number of GPU blocks, prefix-caching mode (run meta, preflight) | yes (B02 APC phase) |
 | `vllm:request_decode_time_seconds` | histogram | unverified | mean decode time per run | yes (B02 APC phase) |
 | `vllm:request_queue_time_seconds` | histogram | unverified | mean server queue time per run | yes (B02 APC phase) |

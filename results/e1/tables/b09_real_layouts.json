@@ -1,0 +1,98 @@
+{
+ "P0": {
+  "acc": 0.6666666666666666,
+  "by_domain": {
+   "math": 0.7333333333333333,
+   "qa": 0.6
+  },
+  "n": 120,
+  "verifier_effect": {
+   "broke": 8,
+   "fixed": 4,
+   "kept_correct": 76,
+   "kept_wrong": 32
+  }
+ },
+ "P1": {
+  "acc": 0.6333333333333333,
+  "by_domain": {
+   "math": 0.75,
+   "qa": 0.5166666666666667
+  },
+  "diff_vs_P0": {
+   "diff": -0.03333333333333333,
+   "hi": 0.058333333333333334,
+   "lo": -0.125
+  },
+  "mcnemar_vs_P0": {
+   "acc_a": 0.6666666666666666,
+   "acc_b": 0.6333333333333333,
+   "b_breaks": 17,
+   "b_fixes": 13,
+   "n_tasks": 120,
+   "p_value": 0.584664711728692
+  },
+  "n": 120,
+  "verifier_effect": {
+   "broke": 8,
+   "fixed": 3,
+   "kept_correct": 73,
+   "kept_wrong": 36
+  }
+ },
+ "P2": {
+  "acc": 0.65,
+  "by_domain": {
+   "math": 0.8,
+   "qa": 0.5
+  },
+  "diff_vs_P0": {
+   "diff": -0.016666666666666666,
+   "hi": 0.075,
+   "lo": -0.1
+  },
+  "mcnemar_vs_P0": {
+   "acc_a": 0.6666666666666666,
+   "acc_b": 0.65,
+   "b_breaks": 15,
+   "b_fixes": 13,
+   "n_tasks": 120,
+   "p_value": 0.8505540192127228
+  },
+  "n": 120,
+  "verifier_effect": {
+   "broke": 2,
+   "fixed": 3,
+   "kept_correct": 75,
+   "kept_wrong": 38,
+   "none": 1,
+   "rejected_correct": 1
+  }
+ },
+ "P3": {
+  "acc": 0.7333333333333333,
+  "by_domain": {
+   "math": 0.85,
+   "qa": 0.6166666666666667
+  },
+  "diff_vs_P0": {
+   "diff": 0.06666666666666667,
+   "hi": 0.15833333333333333,
+   "lo": -0.025
+  },
+  "mcnemar_vs_P0": {
+   "acc_a": 0.6666666666666666,
+   "acc_b": 0.7333333333333333,
+   "b_breaks": 11,
+   "b_fixes": 19,
+   "n_tasks": 120,
+   "p_value": 0.20048842206597328
+  },
+  "n": 120,
+  "verifier_effect": {
+   "broke": 1,
+   "kept_correct": 88,
+   "kept_wrong": 31
+  }
+ }
+}

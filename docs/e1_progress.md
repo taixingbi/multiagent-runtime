@@ -5,7 +5,7 @@ Tracks E1 blocks only. External workloads that share gpu-node-1 are resource con
 | Block | Status | Start (ET) | End (ET) | Notes |
 |---|---|---|---|---|
 | B01 | done | 2026-12-04 10:25 | 2026-12-04 10:36 ET | Literature verified (18 arXiv abstracts + vLLM APC design doc); environment recorded; gap matrix |
-| B02 | waiting for gpu-node-1 availability | | | GPU; starts automatically when preflight P1–P6 pass |
+| B02 | done | 2026-12-04 13:30 | 2026-12-04 15:28 ET | APC phase B02b + no-cache phase B02c (rows below) |
 | B03 | done | 2026-12-04 10:37 | 2026-12-04 10:44 ET | Workloads W1–W6, layouts P0–P3, trace schema, APC simulator, mock backend; 9 tests pass |
 | M0 | done | 2026-12-04 11:02 | 2026-12-04 11:04 ET | Standalone repo created (history kept, no remote), data copied + verified, plan rev 2, E-D04/E-D05 |
 | C1 | done | 2026-12-04 11:05 | 2026-12-04 11:08 ET | MAFB v1 Planner/Executor/Verifier reused (vendored, pinned, ported logic); P0 = MAFB build_context; E-D05/E-D06; 13 tests; lint clean |
@@ -25,3 +25,5 @@ Tracks E1 blocks only. External workloads that share gpu-node-1 are resource con
 | B02c/B04/B06b | done | 2026-12-04 15:27 | 2026-12-04 15:44 ET | no-cache arms: B02 noapc 1/1, B04 7/7, B06 noapc 9/9; 0 failed |
 | R | done | 2026-12-04 15:44 | 2026-12-04 15:58 ET | original serving restored exactly (E-D15); serve_ctl fixes |
 | B08 | done | 2026-12-04 15:59 | 2026-12-04 16:06 ET | token-level analysis of 120 runs; reuse = bound below capacity; 45–60% of tokens recomputed above capacity (queue-time eviction, inferred) |
+| — | idle | 2026-12-04 16:06 | 2026-12-04 17:44 ET | no E1 work (agent context reset); no GPU held, original server running |
+| B09 | done | 2026-12-04 17:44 | 2026-12-04 17:49 ET | b09_stats.py; figures restricted to B07 main parts (pilot mixing fixed) + fig02/fig08b/fig10b/fig11; 6 docs; B02 no-cache section; metrics registry closed |
