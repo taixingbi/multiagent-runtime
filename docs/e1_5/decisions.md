@@ -1,0 +1,10 @@
+# E1.5 Decisions
+
+| ID | Date (ET) | Decision | Reason |
+|---|---|---|---|
+| E15-D01 | 2026-12-04 18:12 | E1.5 lives in the same repository under separate namespaces (`src/e15`, `configs/e1_5`, `results/e1_5`, `docs/e1_5`). E1 code, data and tag are read-only; E1.5 imports `e1` modules without editing them | instruction §1, §5 (preserve E1; separate namespaces) |
+| E15-D02 | 2026-12-04 18:12 | The user's commit `2c498ea` (README line), the branch rename to `main` and the `origin` remote are left as they are. E1.5 commits are local and never pushed | the user's own repository actions; instruction §7 forbids pushing |
+| E15-D03 | 2026-12-04 18:14 | E1's capacity-cliff runs were **single closed batches** of 32 workflows: c = 32 was one synchronized wave, and c = 24 was a wave of 24 plus a tail of 8. E1.5 measures sustained closed-loop steady state with staggered starts, and keeps the single wave as an explicit H1b condition. E1's comparison of the same 32 workflows (78.5 s at c = 32 vs 38.4 s at c = 16) still shows the collapse is real for equal work | methodological: E1 throughput mixed steady-state and tail effects |
+| E15-D04 | 2026-12-04 18:16 | Candidate direct eviction telemetry: `--kv-events-config` (ZMQ `BlockRemoved` emitted in `_maybe_evict_cached_block`) and `--kv-cache-metrics` (residency histograms, 1% sampled). Both exist in the installed vLLM 0.17.1 [SRC]. They are used as M-tier evidence only after the protocol §6 overhead and consistency validation | instruction §B02 "validate telemetry"; E1's eviction was inferred only |
+| E15-D05 | 2026-12-04 18:22 | RQ3's workflow-aware admission controller is close to prior art (MARS external admission; Basin predicted-peak reservation; Continuum TTL). E1.5 evaluates it as a known idea in a stock-vLLM, single 24 GB GPU setting and claims no new mechanism without a full-text check | instruction §B00 "do not claim novelty without evidence" |
+| E15-D06 | 2026-12-04 18:24 | Goodput SLO per class = 4 × the isolated c = 1 median workflow latency; frozen at G-E1.5A from measured values | a definition before the data; a class-relative SLO avoids favouring short workflows |

@@ -6,3 +6,6 @@ data/e1/
 results/e1/raw/
 results/e1/request_manifest.jsonl
 results/e1/_mock/
+results/e1_5/raw/
+results/e1_5/_mock/
+results/e1_5/request_manifest.jsonl
