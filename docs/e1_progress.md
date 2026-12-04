@@ -27,3 +27,4 @@ Tracks E1 blocks only. External workloads that share gpu-node-1 are resource con
 | B08 | done | 2026-12-04 15:59 | 2026-12-04 16:06 ET | token-level analysis of 120 runs; reuse = bound below capacity; 45–60% of tokens recomputed above capacity (queue-time eviction, inferred) |
 | — | idle | 2026-12-04 16:06 | 2026-12-04 17:44 ET | no E1 work (agent context reset); no GPU held, original server running |
 | B09 | done | 2026-12-04 17:44 | 2026-12-04 17:49 ET | b09_stats.py; figures restricted to B07 main parts (pilot mixing fixed) + fig02/fig08b/fig10b/fig11; 6 docs; B02 no-cache section; metrics registry closed |
+| B10 | done | 2026-12-04 17:50 | 2026-12-04 17:51 ET | final report, gate report: G-E1 PASS (17/17); annotated tag e1-single-gpu-pass (local) |

@@ -13,7 +13,7 @@ Platform 3 has its own experiment numbering (E1, E2, …), research questions, p
 
 | ID | Title | Status | Namespace |
 |---|---|---|---|
-| E1 | Single-GPU multi-agent resource sharing and KV cache characterization | in progress: CPU preparation complete; GPU blocks waiting for gpu-node-1 availability | `src/e1`, `docs/e1_*`, `configs/e1_*`, `results/e1/`, `approvals/execution/e1_*` |
+| E1 | Single-GPU multi-agent resource sharing and KV cache characterization | **complete, G-E1 PASS** (2026-12-04; tag `e1-single-gpu-pass`). Summary: `docs/e1_final_report.md` | `src/e1`, `docs/e1_*`, `configs/e1_*`, `results/e1/`, `approvals/execution/e1_*` |
 | E2+ | — | **not authorized**; requires separate authorization | — |
 
 The current plan is in `docs/e1_execution_plan.md`, progress in `docs/e1_progress.md`, and decisions in `docs/e1_decisions.md`. Governing documents are under `approvals/execution/`.

@@ -1,5 +1,7 @@
 # E1 Execution Plan (revision 3, 2026-12-04 11:27 ET)
 
+**Status: complete. All blocks B01–B10 are done and G-E1 passed (2026-12-04 17:51 ET; `docs/e1_gate_report.md`). E2 is not started.**
+
 **Platform 3 (Multi-Agent Runtime), experiment E1.** Platform 3 is an independent research platform with its own experiment numbering, protocols, milestones, manifests, traces, reports and progress tracking. E1 is its first experiment. It is not part of any other project's experiment series.
 
 Governing documents (`approvals/execution/`):
