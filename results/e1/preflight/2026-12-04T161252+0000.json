@@ -1,0 +1,45 @@
+{
+ "utc": "2026-12-04T16:12:52+00:00",
+ "mode": "apc",
+ "P1_idle": {
+  "pass": false,
+  "local_afb_processes": 8,
+  "running_waiting_samples": [
+   [
+    4.0,
+    18.0
+   ]
+  ]
+ },
+ "P2_serving": {
+  "pass": true,
+  "pid": "455271",
+  "args_match": true,
+  "version": "0.17.1",
+  "models": [
+   "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "dev_mode": "VLLM_SERVER_DEV_MODE=1",
+  "prefix_caching": true,
+  "expected_mode": "apc"
+ },
+ "P3_scope": {
+  "pass": true,
+  "endpoint_is_node1": true,
+  "aws_code_hits": []
+ },
+ "P4_manifests": {
+  "pass": true,
+  "sha_mismatch": [],
+  "regeneration_drift": [],
+  "runs": 68
+ },
+ "P5_repo": {
+  "pass": true,
+  "tests": "13 passed in 0.04s",
+  "git_clean": true,
+  "free_gib_local": 35.6,
+  "free_gib_node1": 505.9
+ },
+ "pass": false
+}
