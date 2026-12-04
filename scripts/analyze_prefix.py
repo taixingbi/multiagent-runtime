@@ -24,10 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from e1.cache_sim import SimRequest, hit_rate, replay  # noqa: E402
-from e1.client import MockClient, VLLMClient  # noqa: E402
-from e1.prompts import shared_text  # noqa: E402
-from e1.telemetry import base_url_from_env  # noqa: E402
+from e1.cache_sim import SimRequest, hit_rate, replay
+from e1.client import MockClient, VLLMClient
+from e1.prompts import shared_text
+from e1.telemetry import base_url_from_env
 
 BS = 16
 

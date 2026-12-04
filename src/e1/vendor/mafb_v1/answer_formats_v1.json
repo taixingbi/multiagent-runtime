@@ -1,0 +1,6 @@
+{
+  "code": "the complete Python function the task asks for, as plain source code: its signature and body, plus any imports it needs. No Markdown code fences, tests or example calls. Inside the JSON string, newlines must be written as \\n as JSON requires.",
+  "fixture": "a short string.",
+  "math": "a single number written as a JSON string, in double quotes, with no units, currency symbols, thousands separators or words (for example \"answer\": \"42\" or \"answer\": \"3.5\", never \"answer\": 42).",
+  "qa": "a short span of a few words, such as a name, date, number, \"yes\" or \"no\", copied from the context where possible. Not a sentence."
+}

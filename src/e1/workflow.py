@@ -24,9 +24,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from e1.prompts import ROLE_INSTR, build_messages
+from e1 import roles
+from e1.prompts import build_messages
 
-MAX_TOKENS = {"planner": 160, "executor": 320, "verifier": 160}
+# MultiAgentFailBench Qwen-7B chain config (p14_qwen7b_chain.yaml): max_tokens 768 for every role (E-D05).
+MAX_TOKENS = {"planner": 768, "executor": 768, "verifier": 768}
 
 
 @dataclass
@@ -38,6 +40,9 @@ class RunCtx:
     fixed_output: int | None = None  # if set, every request generates exactly this many tokens
     gap_s: float = 0.0  # dependency interval between dependent agent steps (simulated tool/think time)
     seed: int = 0
+    # MAFB output_policy server_json_schema: per-role response_format. Off in fixed-output (synthetic
+    # performance) runs, where ignore_eos/min_tokens would conflict with grammar-constrained termination.
+    json_schema: bool = True
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
     def __post_init__(self):
@@ -55,14 +60,15 @@ def _call(ctx: RunCtx, wf: dict, role: str, agent_id: str, messages: list[dict],
           parent: str | None, depends: list[str], temperature: float = 0.0, seed: int | None = None) -> tuple[str, str]:
     rid = uuid.uuid4().hex[:16]
     mt = ctx.fixed_output or MAX_TOKENS[role]
+    rf = roles.response_format(role) if ctx.json_schema and ctx.fixed_output is None else None
     g = ctx.client.chat(messages, mt, temperature=temperature, seed=ctx.seed if seed is None else seed,
-                        fixed_output=ctx.fixed_output is not None)
+                        fixed_output=ctx.fixed_output is not None, response_format=rf)
     led = {"request_id": rid, "workflow_id": wf["workflow_id"], "workload": wf["workload"], "task_id": wf["task_id"],
            "agent_id": agent_id, "role": role, "order": order, "parent_request_id": parent, "depends_on": depends,
            "condition": ctx.condition, "layout": ctx.layout, "input_tokens": g.prompt_tokens,
            "output_tokens": g.completion_tokens, "cached_tokens": g.cached_tokens, "t_start": g.t_start,
            "t_first": g.t_first, "t_end": g.t_end, "ttft_ms": g.ttft_ms, "e2e_ms": g.e2e_ms, "status": g.status,
-           "finish_reason": g.finish_reason, "error": g.error, "temperature": temperature, "max_tokens": mt,
+           "finish_reason": g.finish_reason, "error": g.error, "temperature": temperature, "max_tokens": mt, "json_schema": rf is not None,
            "concurrency": wf.get("concurrency"), "shared_fraction": wf.get("shared_fraction"), "gap_s": ctx.gap_s,
            "synthetic": wf.get("synthetic", False)}
     ctx.log(led, {"request_id": rid, "workflow_id": wf["workflow_id"], "role": role, "layout": ctx.layout,
@@ -113,10 +119,10 @@ def run_w6(ctx: RunCtx, task: dict, k: int = 3, temperature: float = 0.7, **kw) 
                           build_messages(ctx.layout, "executor", task, {"planner": plan}), 1, pid, [pid],
                           temperature, ctx.seed + i + 1) for i in range(k)]
         cands = [f.result() for f in futs]
-    joined = "\n\n".join(f"Candidate {i + 1}:\n{t}" for i, (_, t) in enumerate(cands))
-    msgs = build_messages(ctx.layout, "verifier", task, {"planner": plan, "executor": joined})
+    texts = [t for _, t in cands]
+    msgs = build_messages(ctx.layout, "verifier", task, {"planner": plan, "executor": texts})
     _, ver = _call(ctx, wf, "verifier", "verifier", msgs, 2, cands[0][0], [c[0] for c in cands])
-    return {"workflow_id": wf["workflow_id"], "outputs": {"planner": plan, "executor": joined, "verifier": ver},
+    return {"workflow_id": wf["workflow_id"], "outputs": {"planner": plan, "executor": texts, "verifier": ver},
             "final_role": "verifier"}
 
 
@@ -135,4 +141,4 @@ def run_concurrent(ctx: RunCtx, tasks: list[dict], concurrency: int, workload: s
 
 
 def role_instructions() -> dict:
-    return dict(ROLE_INSTR)
+    return {r: roles.template(r) for r in roles.ROLES}

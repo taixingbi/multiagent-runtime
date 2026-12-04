@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from e1.tasks import from_normalized  # noqa: E402
+from e1.tasks import from_normalized
 
 SRC = Path("/Users/h/Documents/paper/platform1-multiAgentFailBench/multiagentfailbench/data/normalized")
 N = {"gsm8k": 60, "hotpotqa": 60}

@@ -1,105 +1,85 @@
 """Prompt layouts P0-P3 for the Planner -> Executor -> Verifier workflow.
 
-All layouts carry the same information to each role; only ordering and message structure differ.
-Role instructions are identical text in every layout (ROLE_INSTR); the common workflow instruction is
-COMMON. Nothing here ever sees reference answers.
+Role instructions are the MultiAgentFailBench v1 templates (e1.roles, E-D05), unmodified, with the domain
+answer format filled in. Upstream outputs are rendered as MAFB "UPSTREAM <TYPE> FROM <ROLE>:" blocks. Every
+layout gives each role the same information (role template, task, documents, visible upstream outputs);
+only ordering and message structure differ. Nothing here ever sees reference answers.
 
-P0  original, role-first: system = role instruction + common; user = task/documents + upstream outputs.
-P1  shared-first: system = common; user = task/documents, then role instruction + upstream outputs.
-P2  explicit sections: system = common; user = [shared documents][shared task][shared workflow state]
-    then [agent-private instructions][agent-private input].
-P3  workflow-aware append-only transcript: system = common; user = task/documents; each agent's output
-    becomes an assistant turn and the next agent's instruction a new user turn, so every request's
-    message list extends the previous request's list (prefix-preserving across dependent requests).
+P0  original (MAFB-native AgentSpec.build_context): system = role template;
+    user = "TASK:\n" + MAFB task input (question, then context) + upstream blocks.
+P1  shared-first: system = COMMON; user = shared task context (documents first, then question),
+    then role template + upstream blocks.
+P2  explicit sections: system = COMMON; user = [shared context][shared workflow state = upstream blocks]
+    [agent-private instructions = role template].
+P3  workflow-aware append-only transcript: system = COMMON; user = shared context + planner template; each
+    agent's raw output becomes an assistant turn and the next role's template a new user turn, so each
+    request's message list extends the previous request's (prefix-preserving across dependent requests).
 """
 
 from __future__ import annotations
 
+from e1 import roles
+from e1.roles import ROLES
+
 LAYOUTS = ("P0", "P1", "P2", "P3")
-ROLES = ("planner", "executor", "verifier")
 
 COMMON = (
-    "You are one agent in a three-stage workflow: a Planner writes a short plan, an Executor follows the "
-    "plan to solve the task, and a Verifier checks the Executor's solution. Use only the information "
-    "provided. Be concise."
+    "You are one agent in a multi-agent pipeline: a Planner prepares the work, an Executor produces the "
+    "answer, and a Verifier checks it. The shared task comes first; your own role instructions and output "
+    "format follow it and take precedence for your response."
 )
 
-ROLE_INSTR = {
-    "planner": (
-        "Role: Planner. Write a numbered plan of at most 4 short steps for solving the task. "
-        "Do not solve the task and do not state a final answer."
-    ),
-    "executor": (
-        "Role: Executor. Follow the plan to solve the task. Show brief work, then end with a line of the "
-        "form 'Final answer: <answer>'."
-    ),
-    "verifier": (
-        "Role: Verifier. Check the Executor's solution against the task and the provided information. "
-        "Reply with 'Verdict: CORRECT' or 'Verdict: INCORRECT', one sentence of justification, then a line "
-        "'Final answer: <answer>' giving the answer you believe is correct."
-    ),
-}
 
-DOMAIN_HINT = {
-    "math": "The answer is a single number.",
-    "qa": "The answer is a short span (a few words) or yes/no.",
-    "doc": "The answer is a short span from the documents.",
-}
+def mafb_input(task: dict) -> str:
+    """The task input as MultiAgentFailBench normalizes it (question first, then context)."""
+    q, docs = task["question"], task.get("documents") or ""
+    if task.get("domain") == "math" or not docs:
+        return q
+    return f"Question: {q}\n\nContext:\n{docs}"
 
 
 def _shared(task: dict) -> str:
-    """Task text plus documents: the common context every role receives."""
-    docs = task.get("documents") or ""
-    q = task["question"]
-    hint = DOMAIN_HINT.get(task.get("domain", ""), "")
-    parts = []
-    if docs:
-        parts.append(f"Documents:\n{docs}")
-    parts.append(f"Task: {q}" + (f"\n({hint})" if hint else ""))
-    return "\n\n".join(parts)
+    """Shared-first task context for P1-P3: documents first (shareable across tasks, e.g. W5), then question."""
+    q, docs = task["question"], task.get("documents") or ""
+    if task.get("domain") == "math" or not docs:
+        return f"TASK:\n{q}"
+    return f"TASK:\nContext:\n{docs}\n\nQuestion: {q}"
 
 
-def _upstream(role: str, outputs: dict[str, str]) -> list[tuple[str, str]]:
-    ups = []
-    if role in ("executor", "verifier") and "planner" in outputs:
-        ups.append(("Plan", outputs["planner"]))
-    if role == "verifier" and "executor" in outputs:
-        ups.append(("Executor solution", outputs["executor"]))
-    return ups
+def _instr(role: str, task: dict) -> str:
+    return roles.system_prompt(role, task.get("domain", "qa"))
 
 
-def build_messages(layout: str, role: str, task: dict, outputs: dict[str, str]) -> list[dict]:
-    """Chat messages for `role` given upstream `outputs` (role -> text) under `layout`."""
+def build_messages(layout: str, role: str, task: dict, outputs: dict[str, str | list[str]]) -> list[dict]:
+    """Chat messages for `role` given upstream raw `outputs` (role -> text) under `layout`."""
     if layout not in LAYOUTS or role not in ROLES:
         raise ValueError(f"bad layout/role {layout}/{role}")
-    shared = _shared(task)
-    ups = _upstream(role, outputs)
-    instr = ROLE_INSTR[role]
+    ups = roles.upstream_blocks(role, outputs)
+    instr = _instr(role, task)
     if layout == "P0":
-        user = shared + "".join(f"\n\n{k}:\n{v}" for k, v in ups)
-        return [{"role": "system", "content": f"{instr}\n\n{COMMON}"}, {"role": "user", "content": user}]
+        user = "\n\n".join([f"TASK:\n{mafb_input(task)}", *ups])
+        return [{"role": "system", "content": instr}, {"role": "user", "content": user}]
+    shared = _shared(task)
     if layout == "P1":
-        user = shared + f"\n\n{instr}" + "".join(f"\n\n{k}:\n{v}" for k, v in ups)
+        user = "\n\n".join([shared, instr, *ups])
         return [{"role": "system", "content": COMMON}, {"role": "user", "content": user}]
     if layout == "P2":
-        state = "".join(f"\n\n### {k}\n{v}" for k, v in ups)
-        user = (
-            "## Shared context\n"
-            + shared
-            + ("\n\n## Shared workflow state" + state if state else "")
-            + f"\n\n## Agent-private instructions\n{instr}"
-        )
+        user = "## Shared context\n" + shared
+        if ups:
+            user += "\n\n## Shared workflow state\n" + "\n\n".join(ups)
+        user += "\n\n## Agent-private instructions\n" + instr
         return [{"role": "system", "content": COMMON}, {"role": "user", "content": user}]
-    # P3: append-only transcript (no upstream outputs, e.g. W3 fan-out: shared context + own instruction)
+    # P3: append-only transcript. Without upstream outputs (e.g. W3 fan-out) it is shared context + own role.
     if role != "planner" and "planner" not in outputs:
         return [{"role": "system", "content": COMMON}, {"role": "user", "content": shared + "\n\n" + instr}]
-    msgs = [{"role": "system", "content": COMMON}, {"role": "user", "content": shared + "\n\n" + ROLE_INSTR["planner"]}]
+    msgs = [{"role": "system", "content": COMMON},
+            {"role": "user", "content": shared + "\n\n" + _instr("planner", task)}]
     if role == "planner":
         return msgs
-    msgs += [{"role": "assistant", "content": outputs["planner"]}, {"role": "user", "content": ROLE_INSTR["executor"]}]
+    msgs += [{"role": "assistant", "content": roles.as_text(outputs["planner"])}, {"role": "user", "content": _instr("executor", task)}]
     if role == "executor":
         return msgs
-    msgs += [{"role": "assistant", "content": outputs["executor"]}, {"role": "user", "content": ROLE_INSTR["verifier"]}]
+    msgs += [{"role": "assistant", "content": roles.as_text(outputs["executor"])}, {"role": "user", "content": instr}]
     return msgs
 
 
@@ -108,5 +88,14 @@ def shared_text(task: dict) -> str:
 
 
 def template_registry() -> dict:
-    """Exact template text persisted with every run (hash goes into the run manifest)."""
-    return {"COMMON": COMMON, "ROLE_INSTR": ROLE_INSTR, "DOMAIN_HINT": DOMAIN_HINT, "LAYOUTS": list(LAYOUTS)}
+    """Exact template text persisted with every run (its hash goes into the run manifest)."""
+    return {
+        "COMMON": COMMON,
+        "LAYOUTS": list(LAYOUTS),
+        "ROLE_TEMPLATES": {r: roles.template(r) for r in ROLES},
+        "ANSWER_FORMATS": roles.answer_formats(),
+        "DOMAIN_FORMAT": roles.DOMAIN_FORMAT,
+        "VISIBLE": {k: list(v) for k, v in roles.VISIBLE.items()},
+        "RESPONSE_FORMATS": {r: roles.response_format(r) for r in ROLES},
+        "source": "MultiAgentFailBench prompt_set v1, see src/e1/vendor/mafb_v1/PROVENANCE.json",
+    }

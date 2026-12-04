@@ -1,0 +1,126 @@
+{
+ "executor": {
+  "output_type": "candidate",
+  "prompt_hash": "sha256:ad8ecda2991d75e973038b8e0834bf0a4c5c1cb0d87add4f6f9986b563df1fa1",
+  "response_format": {
+   "json_schema": {
+    "name": "candidate_output",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "answer": {
+       "type": "string"
+      },
+      "intermediate": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "reasoning": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "reasoning",
+      "intermediate",
+      "answer"
+     ],
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "visible": [
+   "plan"
+  ]
+ },
+ "planner": {
+  "output_type": "plan",
+  "prompt_hash": "sha256:5c68047ef16c1ff962f8094bbdcda372848ce8990963a3c8731712589d7512be",
+  "response_format": {
+   "json_schema": {
+    "name": "plan_output",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "assumptions": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "facts": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "subtasks": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "facts",
+      "assumptions",
+      "subtasks"
+     ],
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "visible": []
+ },
+ "verifier": {
+  "output_type": "verdict",
+  "prompt_hash": "sha256:2fef08f1260104b0949ae3d53b47de90455f575e42ff98f9976c4fcaa1cc3b27",
+  "response_format": {
+   "json_schema": {
+    "name": "verdict_output",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "answer": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "decision": {
+       "enum": [
+        "accept",
+        "reject",
+        "revise"
+       ],
+       "type": "string"
+      },
+      "rationale": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "rationale",
+      "decision",
+      "answer"
+     ],
+     "type": "object"
+    },
+    "strict": true
+   },
+   "type": "json_schema"
+  },
+  "visible": [
+   "candidate"
+  ]
+ }
+}

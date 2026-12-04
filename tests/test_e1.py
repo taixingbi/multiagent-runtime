@@ -1,14 +1,16 @@
 import json
 
+from e1 import roles
 from e1.cache_sim import BlockCache, SimRequest, block_hashes, hit_rate, replay
 from e1.client import MockClient, mock_tokenize
-from e1.evaluate import adherence, final_answer, score
-from e1.prompts import LAYOUTS, ROLE_INSTR, build_messages
+from e1.evaluate import adherence, final_answer, score, verifier_effect
+from e1.prompts import LAYOUTS, build_messages
 from e1.tasks import synthetic_task, synthetic_w5
 from e1.workflow import RunCtx, run_concurrent, run_w2, run_w3, run_w6
 
 TASK = {"task_id": "t1", "domain": "qa", "question": "Who?", "documents": "[1] Doc one text here.", "synthetic": False}
-OUTS = {"planner": "1. a\n2. b", "executor": "work\nFinal answer: x"}
+OUTS = {"planner": '{"facts": ["f"], "assumptions": [], "subtasks": ["a", "b"]}',
+        "executor": '{"reasoning": "work", "intermediate": [], "answer": "x"}'}
 
 
 def _lcp(a, b):
@@ -25,9 +27,11 @@ def test_layouts_carry_same_information():
         for role in ("planner", "executor", "verifier"):
             m = build_messages(lay, role, TASK, OUTS)
             text = "\n".join(x["content"] for x in m)
-            assert "Who?" in text and "Doc one" in text and ROLE_INSTR[role] in text
+            assert "Who?" in text and "Doc one" in text and roles.system_prompt(role, "qa") in text
+            if role in ("executor", "verifier"):
+                assert '"subtasks"' in text  # plan visible
             if role == "verifier":
-                assert "Final answer: x" in text and "1. a" in text
+                assert '"answer"' in text and '"x"' in text  # candidate visible
 
 
 def test_p3_is_append_only_and_p0_is_role_first():
@@ -74,12 +78,22 @@ def test_opt_never_worse_than_lru():
 
 
 def test_evaluator_and_adherence():
-    assert final_answer("x\nFinal answer: **18**") == "18"
+    ex = OUTS["executor"]
+    assert final_answer({"executor": ex}) == ("x", "completed")
+    assert final_answer({"executor": ex, "verifier": '{"rationale":"","decision":"accept","answer":null}'})[0] == "x"
+    assert final_answer({"executor": ex, "verifier": '{"rationale":"","decision":"revise","answer":"y"}'})[0] == "y"
+    assert final_answer({"executor": ex, "verifier": '{"rationale":"","decision":"reject","answer":null}'}) == (
+        None, "rejected")
+    assert final_answer({"executor": "Final answer: x"}) == (None, "invalid_output")
+    assert final_answer({"executor": "```json\n" + ex + "\n```"})[0] == "x"  # MAFB fence tolerance
     assert score("math", "$1,018", "1018")["correct"]
     assert score("qa", "the Eiffel Tower", "Eiffel tower")["em"] == 1.0
-    assert adherence("planner", "1. a\n2. b")["role_ok"]
-    assert not adherence("planner", "1. a\nFinal answer: 3")["role_ok"]
-    assert adherence("verifier", "Verdict: INCORRECT. no.\nFinal answer: 3")["verdict"] == "INCORRECT"
+    assert adherence("planner", OUTS["planner"])["role_ok"]
+    assert not adherence("planner", '{"subtasks": ["a"], "answer": "3"}')["role_ok"]
+    assert not adherence("executor", "x " + ex)["json_only"] and adherence("executor", "x " + ex)["parsed"]
+    assert adherence("verifier", '{"rationale":"r","decision":"revise","answer":"3"}')["decision"] == "revise"
+    assert not adherence("verifier", '{"rationale":"r","decision":"revise","answer":null}')["role_ok"]
+    assert verifier_effect(True, False, "revise") == "broke" and verifier_effect(False, True, "revise") == "fixed"
 
 
 def test_mock_workflows_trace_schema(tmp_path):
@@ -113,3 +127,50 @@ def test_no_reference_access_outside_evaluate():
     for p in pathlib.Path("src/e1").glob("*.py"):
         if p.name != "evaluate.py":
             assert "references" not in p.read_text().replace("references live", ""), p
+
+
+def test_p0_is_mafb_native_build_context():
+    """P0 reproduces MultiAgentFailBench AgentSpec.build_context: system = template, user = TASK + UPSTREAM."""
+    m = build_messages("P0", "executor", TASK, OUTS)
+    assert m[0] == {"role": "system", "content": roles.system_prompt("executor", "qa")}
+    assert m[1]["content"].startswith("TASK:\nQuestion: Who?\n\nContext:\n[1] Doc one")
+    assert '\n\nUPSTREAM PLAN FROM PLANNER:\n{"assumptions":[],"facts":["f"],"subtasks":["a","b"]}' in m[1]["content"]
+    assert "<<ANSWER_FORMAT>>" not in m[0]["content"]
+
+
+def test_vendored_mafb_files_match_provenance():
+    import hashlib
+    import importlib.resources as ir
+
+    d = ir.files("e1.vendor.mafb_v1")
+    prov = json.loads(d.joinpath("PROVENANCE.json").read_text())
+    for name, sha in prov["sha256"].items():
+        assert hashlib.sha256(d.joinpath(name).read_bytes()).hexdigest() == sha, name
+    # planner has no answer-format slot, so MAFB's prompt_hash is the template's own sha256
+    assert roles.contracts()["planner"]["prompt_hash"] == "sha256:" + prov["sha256"]["planner_v1.txt"]
+
+
+def test_response_format_requested_only_for_real_runs(tmp_path):
+    class Rec:
+        def __init__(self):
+            self.inner, self.rfs = MockClient(), []
+
+        def chat(self, *a, **k):
+            self.rfs.append(k.get("response_format"))
+            return self.inner.chat(*a, **k)
+
+    c = Rec()
+    run_w2(RunCtx(c, "t", "P0", tmp_path / "a"), TASK)
+    assert [rf["json_schema"]["name"] for rf in c.rfs] == ["plan_output", "candidate_output", "verdict_output"]
+    c.rfs.clear()
+    run_w2(RunCtx(c, "t", "P0", tmp_path / "b", fixed_output=16), TASK)
+    assert c.rfs == [None, None, None]
+
+
+def test_w6_candidates_rendered_as_separate_blocks(tmp_path):
+    ctx = RunCtx(MockClient(), "t", "P2", tmp_path)
+    r = run_w6(ctx, TASK, k=2)
+    assert isinstance(r["outputs"]["executor"], list) and len(r["outputs"]["executor"]) == 2
+    man = [json.loads(x) for x in (tmp_path / "request_manifest.jsonl").read_text().splitlines()]
+    v = next(m for m in man if m["role"] == "verifier")
+    assert v["messages"][1]["content"].count("UPSTREAM CANDIDATE FROM EXECUTOR:") == 2

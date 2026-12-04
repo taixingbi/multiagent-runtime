@@ -19,9 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from e1.client import MockClient, VLLMClient  # noqa: E402
-from e1.tasks import synthetic_document  # noqa: E402
-from e1.telemetry import base_url_from_env, delta, snapshot  # noqa: E402
+from e1.client import MockClient, VLLMClient
+from e1.tasks import synthetic_document
+from e1.telemetry import base_url_from_env, delta, snapshot
 
 LENGTHS = (256, 512, 1024, 2048, 3072)
 SYS = "You are a careful assistant. Summarise the document in one sentence."

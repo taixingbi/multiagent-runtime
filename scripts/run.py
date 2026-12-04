@@ -24,11 +24,11 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from e1.client import MockClient, VLLMClient  # noqa: E402
-from e1.prompts import template_registry  # noqa: E402
-from e1.tasks import load_tasks, synthetic_task, synthetic_w5  # noqa: E402
-from e1.telemetry import GpuSampler, base_url_from_env, delta, snapshot  # noqa: E402
-from e1.workflow import RUNNERS, RunCtx, run_concurrent  # noqa: E402
+from e1.client import MockClient, VLLMClient
+from e1.prompts import template_registry
+from e1.tasks import load_tasks, synthetic_task, synthetic_w5
+from e1.telemetry import GpuSampler, base_url_from_env, delta, snapshot
+from e1.workflow import RUNNERS, RunCtx, run_concurrent
 
 ET = ZoneInfo("America/New_York")
 
@@ -74,7 +74,7 @@ def main() -> None:
     ap.add_argument("--no-gpu", action="store_true")
     a = ap.parse_args()
 
-    out = ROOT / "results/e1/raw" / a.name
+    out = ROOT / "results/e1/raw" / ("_mock" if a.mock else "") / a.name
     if (out / "meta.json").exists():
         sys.exit(f"{out} already complete; refusing to overwrite")
     out.mkdir(parents=True, exist_ok=True)
@@ -85,7 +85,7 @@ def main() -> None:
             "server_cache_config": cfg, "templates_sha256": hashlib.sha256(
                 json.dumps(template_registry(), sort_keys=True).encode()).hexdigest(),
             "git": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True,
-                                  text=True).stdout.strip() or None}
+                                  text=True, check=False).stdout.strip() or None}
     if a.reset:
         meta["reset_status"] = client.reset_prefix_cache()
 
@@ -111,7 +111,11 @@ def main() -> None:
     meta |= {"start_et": datetime.fromtimestamp(t0, ET).isoformat(timespec="seconds"),
              "end_et": datetime.fromtimestamp(t1, ET).isoformat(timespec="seconds"), "wall_s": round(t1 - t0, 2),
              "utc_end": datetime.now(UTC).isoformat(timespec="seconds")}
+    meta["mock"] = a.mock
     (out / "meta.json").write_text(json.dumps(meta, indent=1, sort_keys=True))
+    if a.mock:  # mock runs never enter the run index (it lists real GPU runs only)
+        print(json.dumps({"name": a.name, "mock": True, "n_workflows": len(results)}))
+        return
     with (ROOT / "results/e1/run_index.jsonl").open("a") as f:
         f.write(json.dumps({"name": a.name, "wall_s": meta["wall_s"], "end_et": meta["end_et"],
                             "n_tasks": len(tasks)}) + "\n")

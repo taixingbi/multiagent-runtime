@@ -44,7 +44,7 @@ def parse(text: str) -> dict[str, float]:
         if not m:
             continue
         name, labels, val = m.group(1), m.group(2) or "", float(m.group(3))
-        if name.endswith("_bucket") or name.endswith("_created"):
+        if name.endswith(("_bucket", "_created")):
             continue
         if name == "vllm:prompt_tokens_by_source_total":
             src = re.search(r'source="([^"]+)"', labels)
@@ -78,8 +78,8 @@ class GpuSampler:
         self.f.flush()
         self.p = subprocess.Popen(
             ["ssh", "-o", "BatchMode=yes", self.host,
-             f"echo $$ > /tmp/e1_gpu_sampler.pid; exec nvidia-smi --query-gpu={q} --format=csv,noheader,nounits "
-             f"-lms {self.period}"],
+             (f"echo $$ > /tmp/e1_gpu_sampler.pid; exec nvidia-smi --query-gpu={q} --format=csv,noheader,nounits "
+              f"-lms {self.period}")],
             stdout=self.f, stderr=subprocess.DEVNULL)
 
     def stop(self) -> None:

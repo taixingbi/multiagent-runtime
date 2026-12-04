@@ -56,11 +56,13 @@ class VLLMClient:
         return r.json()["tokens"]
 
     def chat(self, messages: list[dict], max_tokens: int, temperature: float = 0.0, seed: int = 0,
-             fixed_output: bool = False) -> Gen:
+             fixed_output: bool = False, response_format: dict | None = None) -> Gen:
         body = {"model": self.model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
                 "seed": seed, "stream": True, "stream_options": {"include_usage": True}}
         if fixed_output:  # controlled output length for microbenchmarks (vLLM extra sampling params)
             body |= {"ignore_eos": True, "min_tokens": max_tokens}
+        if response_format is not None:
+            body["response_format"] = response_format
         t0, t1, text, usage, fin = time.time(), None, [], {}, None
         try:
             with self.http.stream("POST", "/v1/chat/completions", json=body) as r:
@@ -121,7 +123,7 @@ class MockClient:
     def tokenize(self, messages):
         return mock_tokenize(messages)
 
-    def chat(self, messages, max_tokens, temperature=0.0, seed=0, fixed_output=False) -> Gen:
+    def chat(self, messages, max_tokens, temperature=0.0, seed=0, fixed_output=False, response_format=None) -> Gen:
         toks = mock_tokenize(messages)
         hs = block_hashes(toks)
         with self.lock:
@@ -155,10 +157,12 @@ class MockClient:
 
 
 def _mock_answer(messages: list[dict]) -> str:
+    """MAFB-contract JSON for the role whose template appears last in the request."""
     text = "\n".join(m["content"] for m in messages)
-    role = text[text.rfind("Role: ") + 6 :].split(".")[0] if "Role: " in text else "Planner"
+    pos = {r: text.rfind(f"You are the {r} in a multi-agent pipeline") for r in ("Planner", "Executor", "Verifier")}
+    role = max(pos, key=pos.get) if max(pos.values()) >= 0 else "Planner"
     if role == "Verifier":
-        return "Verdict: CORRECT. The solution follows the plan.\nFinal answer: 42"
+        return json.dumps({"rationale": "The candidate follows the plan.", "decision": "accept", "answer": None})
     if role == "Executor":
-        return "Step 1 done. Step 2 done.\nFinal answer: 42"
-    return "1. Read the task.\n2. Compute.\n3. Report."
+        return json.dumps({"reasoning": "Step 1 done. Step 2 done.", "intermediate": ["40 + 2"], "answer": "42"})
+    return json.dumps({"facts": ["the task"], "assumptions": [], "subtasks": ["Read the task.", "Compute.", "Report."]})

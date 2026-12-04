@@ -1,10 +1,15 @@
 """Evaluation: the ONLY module that reads references (data/e1/references.jsonl). Workflow code never imports it.
 
-Correctness: math = numeric exact match of the final answer; qa = SQuAD-style normalized EM and token F1.
-Role adherence (format checks, no references needed):
-  planner  : has >=1 numbered step, <=6 steps, no 'Final answer:' line
-  executor : ends with a parsable 'Final answer:' line
-  verifier : has 'Verdict: CORRECT|INCORRECT' and a 'Final answer:' line
+Agents follow the MultiAgentFailBench v1 JSON contracts (e1.roles). The workflow's final answer follows MAFB:
+accept -> candidate answer, revise -> verifier answer, reject -> no answer.
+Correctness: math = numeric exact match; qa = SQuAD-style normalized EM and token F1; doc (synthetic) unscored.
+Role adherence (no references needed):
+  json_only : the response is exactly one JSON object (MAFB contract: no text before or after it)
+  parsed    : the object satisfies the role's output contract
+  planner   : >= 1 subtask and no "answer" key (does not solve the task)
+  executor  : non-empty "answer"
+  verifier  : decision in accept/revise/reject (revise carries an answer)
+Verifier effect (B06 semantic validation): kept_correct / fixed / broke / kept_wrong / rejected_*.
 """
 
 from __future__ import annotations
@@ -15,13 +20,14 @@ import string
 from collections import Counter
 from pathlib import Path
 
-_FA = re.compile(r"final answer\s*:\s*(.+)", re.IGNORECASE)
+from e1 import roles
+
 _NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
 
-def final_answer(text: str) -> str | None:
-    m = _FA.findall(text or "")
-    return m[-1].strip().strip("*").strip() if m else None
+def final_answer(outputs: dict) -> tuple[str | None, str]:
+    """(answer, termination) of a workflow from its raw role outputs."""
+    return roles.final_answer(outputs)
 
 
 def _num(s: str | None) -> float | None:
@@ -65,17 +71,28 @@ def score(domain: str, answer: str | None, gold: str) -> dict:
 
 
 def adherence(role: str, text: str) -> dict:
-    t = text or ""
-    steps = re.findall(r"^\s*\d+[.)]\s+\S", t, re.MULTILINE)
-    fa = final_answer(t)
+    t = (text or "").strip()
+    view, err = roles.parse(role, t)
+    out = {"json_only": t.startswith("{") and t.endswith("}"), "parsed": view is not None, "parse_error": err}
+    if view is None:
+        return out | {"role_ok": False}
     if role == "planner":
-        ok = 1 <= len(steps) <= 6 and fa is None
-        return {"role_ok": ok, "n_steps": len(steps), "leaked_answer": fa is not None}
+        obj = roles.extract_json_object(t) or {}
+        leaked = "answer" in obj
+        return out | {"role_ok": bool(view["subtasks"]) and not leaked, "n_subtasks": len(view["subtasks"]),
+                      "leaked_answer": leaked}
     if role == "executor":
-        return {"role_ok": fa is not None, "has_final": fa is not None}
-    v = re.search(r"verdict\s*:\s*\**\s*(correct|incorrect)", t, re.IGNORECASE)
-    return {"role_ok": bool(v) and fa is not None, "verdict": v.group(1).upper() if v else None,
-            "has_final": fa is not None}
+        return out | {"role_ok": bool(view["answer"].strip())}
+    return out | {"role_ok": True, "decision": view["decision"]}
+
+
+def verifier_effect(candidate_correct: bool, final_correct: bool, decision: str | None) -> str:
+    """How verification changed the outcome relative to the executor's candidate."""
+    if decision == "reject":
+        return "rejected_correct" if candidate_correct else "rejected_wrong"
+    if candidate_correct:
+        return "kept_correct" if final_correct else "broke"
+    return "fixed" if final_correct else "kept_wrong"
 
 
 def load_references(path: Path) -> dict[str, dict]:
