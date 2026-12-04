@@ -6,6 +6,12 @@
    "sha256": "8821c5937f2b1d0fef7c56a4e922c5d04f0b34794be8d4c348936b4324d27608",
    "stage": "pilot"
   },
+  "GT_events.json": {
+   "runs": 3,
+   "server": "S-obs",
+   "sha256": "e0cc18f4b4f679b2ab4876c091357e5aa9914f7a3febe3ed24b0e3676da0b74f",
+   "stage": "diag"
+  },
   "GT_obs.json": {
    "runs": 7,
    "server": "S-obs",
@@ -22,6 +28,7 @@
  "order": [
   "GT_orig",
   "GT_obs",
+  "GT_events",
   "B01_pilot"
  ]
 }

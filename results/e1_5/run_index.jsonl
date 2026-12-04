@@ -4,3 +4,10 @@
 {"name": "GTorig_WLA_c24_s101", "manifest": "GT_orig", "stage": "diag", "server": "S-orig", "wall_s": 175.54, "end_et": "2026-12-04T18:35:05-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "GTorig_WLA_c24_s102", "manifest": "GT_orig", "stage": "diag", "server": "S-orig", "wall_s": 175.6, "end_et": "2026-12-04T18:38:02-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "GTorig_WLA_c24_s103", "manifest": "GT_orig", "stage": "diag", "server": "S-orig", "wall_s": 175.66, "end_et": "2026-12-04T18:41:00-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTobs_WLA_c16_s101", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 57.1, "end_et": "2026-12-04T18:43:07-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTobs_WLA_c16_s102", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 57.26, "end_et": "2026-12-04T18:44:10-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTobs_WLA_c16_s103", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 57.36, "end_et": "2026-12-04T18:45:13-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTobs_WLA_c24_s101", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 176.11, "end_et": "2026-12-04T18:48:15-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTobs_WLA_c24_s102", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 176.15, "end_et": "2026-12-04T18:51:19-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTobs_WLA_c24_s103", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 176.29, "end_et": "2026-12-04T18:54:23-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTobs_probe_WLC_c1_s110", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 17.52, "end_et": "2026-12-04T18:54:47-05:00", "client": "gpu-node-1 (localhost)"}

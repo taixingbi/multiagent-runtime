@@ -9,6 +9,10 @@ The payload is msgpack of EventBatch [ts, events, dp_rank], array-like. Each eve
 Decoding is generic (no vllm import). Output rows (JSONL):
   {"seq", "recv_t", "ts", "ev": [["S", hashes, parent, token_ids] | ["R", hashes] | ["C"]]}
 Block hashes may be bytes (hex-encoded here) or ints. Sequence gaps (dropped events) are counted, never hidden.
+
+Socket roles: vLLM 0.17.1 *binds* only when the endpoint contains "*" or "::" and otherwise *connects*
+(kv_events.py:371-381). The server is configured with tcp://127.0.0.1:5557 (loopback only), so its PUB connects and
+this SUB must bind (E15-D12). Each run's stream must begin with the AllBlocksCleared of its own cache reset.
 """
 
 from __future__ import annotations
@@ -43,8 +47,9 @@ def decode_batch(payload: bytes) -> tuple[float, list]:
 
 
 class KVEventSubscriber:
-    def __init__(self, out: Path, endpoint: str = "tcp://127.0.0.1:5557"):
-        self.out, self.endpoint = out, endpoint
+    def __init__(self, out: Path, endpoint: str = "tcp://127.0.0.1:5557", bind: bool = True):
+        self.out, self.endpoint, self.bind = out, endpoint, bind
+        self.first_tag = None
         self._stop = threading.Event()
         self._t = threading.Thread(target=self._loop, daemon=True)
         self.n_batches = self.n_events = self.gaps = self.missing = 0
@@ -58,7 +63,7 @@ class KVEventSubscriber:
         sock = ctx.socket(zmq.SUB)
         sock.setsockopt(zmq.SUBSCRIBE, b"")
         sock.setsockopt(zmq.RCVHWM, 0)
-        sock.connect(self.endpoint)
+        (sock.bind if self.bind else sock.connect)(self.endpoint)
         poller = zmq.Poller()
         poller.register(sock, zmq.POLLIN)
         with self.out.open("a") as f:
@@ -74,15 +79,17 @@ class KVEventSubscriber:
                 self.first_seq = seq if self.first_seq is None else self.first_seq
                 self.last_seq = seq
                 self.n_batches += 1
+                if self.first_tag is None and ev:
+                    self.first_tag = ev[0][0]
                 for e in ev:
                     self.n_events += len(e[1]) if e[0] in ("S", "R") else 1
                     self.counts[e[0]] += len(e[1]) if e[0] in ("S", "R") else 1
                 f.write(json.dumps({"seq": seq, "recv_t": time.time(), "ts": ts, "ev": ev}) + "\n")
         sock.close(0)
 
-    def start(self, settle_s: float = 0.5) -> None:
+    def start(self, settle_s: float = 1.0) -> None:
         self._t.start()
-        time.sleep(settle_s)  # ZMQ slow-joiner: let the SUB connect before measured traffic starts
+        time.sleep(settle_s)  # the server's PUB reconnects every 100 ms; let it attach before the cache reset
 
     def stop(self, linger_s: float = 1.0) -> dict:
         time.sleep(linger_s)  # let the last batches of the run arrive
@@ -90,4 +97,5 @@ class KVEventSubscriber:
         self._t.join(timeout=5)
         return {"batches": self.n_batches, "seq_first": self.first_seq, "seq_last": self.last_seq,
                 "seq_gaps": self.gaps, "seq_missing": self.missing, "blocks_stored": self.counts["S"],
-                "blocks_removed": self.counts["R"], "cleared": self.counts["C"], "unknown": self.counts["?"]}
+                "blocks_removed": self.counts["R"], "cleared": self.counts["C"], "unknown": self.counts["?"],
+                "first_event": self.first_tag}

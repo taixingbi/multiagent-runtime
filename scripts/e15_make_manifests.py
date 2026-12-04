@@ -41,6 +41,11 @@ def manifests() -> dict[str, dict]:
                  kv_events=True))
     m["GT_obs"] = {"block": "B01", "stage": "diag", "server": "S-obs", "runs": obs}
 
+    # G-T event checks after E15-D12 (subscriber binds): probe + one run at each pressure level, new seeds
+    m["GT_events"] = {"block": "B01", "stage": "diag", "server": "S-obs", "runs": [
+        r("GTev_probe_WLC_c1_s111", stage="diag", workload="WL-C", concurrency=1, n=4, seed=111, kv_events=True),
+        r("GTev_WLA_c16_s104", stage="diag", workload="WL-A", concurrency=16, seed=104, kv_events=True),
+        r("GTev_WLA_c24_s105", stage="diag", workload="WL-A", concurrency=24, seed=105, kv_events=True)]}
     pilot, s = [], 200
     for c in (8, 12, 16, 18, 20, 22, 24, 28, 32):
         s += 1
@@ -63,7 +68,7 @@ def manifests() -> dict[str, dict]:
     return m
 
 
-ORDER = ["GT_orig", "GT_obs", "B01_pilot"]
+ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot"]
 
 
 def dump(man: dict) -> str:

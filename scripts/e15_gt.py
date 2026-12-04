@@ -48,15 +48,19 @@ def main() -> None:
     overhead_ok = (all(abs(v["thr_rel"]) <= 0.03 and abs(v["ttft_p50_rel"]) <= 0.03 for v in by_c.values())
                    and all(p["cached_equal"] for p in per)
                    and all(abs((p["preempt_on"] or 0) - (p["preempt_off"] or 0)) <= 1 for p in per))
-    obs = [r for n, r in rows.items() if n.startswith("GTobs_")]
+    obs = [r for n, r in rows.items() if n.startswith("GTev_")]  # event checks: E15-D12 runs (GTobs_ had 0 events)
     probe = next((r for r in obs if "probe" in r["run"]), None)
     cons = {"probe_removed": probe and probe.get("ev_removed"),
             "peak_le_pool": all(r.get("ev_peak_le_pool") for r in obs),
             "removed_unknown_hash": sum(r.get("ev_removed_unknown_hash") or 0 for r in obs)}
-    cons_ok = cons["probe_removed"] == 0 and cons["peak_le_pool"] and cons["removed_unknown_hash"] == 0
+    cons["first_event_cleared"] = all((r.get("kv_events_meta") or {}).get("first_event") == "C" for r in obs)
+    cons["stored_nonzero"] = all((r.get("ev_stored") or 0) > 0 for r in obs)
+    cons_ok = (cons["probe_removed"] == 0 and cons["peak_le_pool"] and cons["removed_unknown_hash"] == 0
+               and cons["first_event_cleared"] and cons["stored_nonzero"] and len(obs) >= 3)
     gaps = {r["run"]: (r.get("kv_events_meta") or {}).get("seq_gaps") for r in obs}
     loss_ok = all(g == 0 for g in gaps.values())
-    res_ = {r["run"]: (r.get("kv_lifetime_n"), r.get("kv_idle_before_evict_n")) for r in obs}
+    res_ = {r["run"]: (r.get("kv_lifetime_n"), r.get("kv_idle_before_evict_n")) for n, r in rows.items()
+            if n.startswith(("GTobs_", "GTev_"))}
     res_ok = any((a or 0) > 0 for a, _ in res_.values())
     rep = {"pairs": per, "by_concurrency": by_c, "overhead_pass": overhead_ok, "consistency": cons,
            "consistency_pass": cons_ok, "seq_gaps": gaps, "loss_pass": loss_ok, "residency_counts": res_,

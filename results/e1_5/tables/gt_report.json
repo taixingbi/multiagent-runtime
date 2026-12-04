@@ -1,0 +1,130 @@
+{
+ "pairs": [
+  {
+   "run": "WLA_c16_s101",
+   "thr_rel": -0.013875802198924706,
+   "ss_rel": -0.01081898252227791,
+   "ttft_p50_rel": 0.013399477738437273,
+   "cached_equal": true,
+   "cached_off": 308704,
+   "cached_on": 308704,
+   "preempt_off": 0.0,
+   "preempt_on": 0.0
+  },
+  {
+   "run": "WLA_c16_s102",
+   "thr_rel": -0.003968736365545311,
+   "ss_rel": -0.00263153839646214,
+   "ttft_p50_rel": 0.0020621806858964115,
+   "cached_equal": true,
+   "cached_off": 308816,
+   "cached_on": 308816,
+   "preempt_off": 0.0,
+   "preempt_on": 0.0
+  },
+  {
+   "run": "WLA_c16_s103",
+   "thr_rel": -0.0011115803073036556,
+   "ss_rel": -0.001587171757276393,
+   "ttft_p50_rel": 0.0009651972877913104,
+   "cached_equal": true,
+   "cached_off": 308912,
+   "cached_on": 308912,
+   "preempt_off": 0.0,
+   "preempt_on": 0.0
+  },
+  {
+   "run": "WLA_c24_s101",
+   "thr_rel": -0.0032306318584018,
+   "ss_rel": -0.003896476614021552,
+   "ttft_p50_rel": 0.003692059740942885,
+   "cached_equal": true,
+   "cached_off": 16816,
+   "cached_on": 16816,
+   "preempt_off": 24.0,
+   "preempt_on": 24.0
+  },
+  {
+   "run": "WLA_c24_s102",
+   "thr_rel": -0.003148369272800905,
+   "ss_rel": -0.004085133214067643,
+   "ttft_p50_rel": 0.004486109239338412,
+   "cached_equal": true,
+   "cached_off": 16816,
+   "cached_on": 16816,
+   "preempt_off": 21.0,
+   "preempt_on": 21.0
+  },
+  {
+   "run": "WLA_c24_s103",
+   "thr_rel": -0.0035315088807458365,
+   "ss_rel": -0.004369502269029136,
+   "ttft_p50_rel": 0.004936848625251514,
+   "cached_equal": true,
+   "cached_off": 16816,
+   "cached_on": 16816,
+   "preempt_off": 21.0,
+   "preempt_on": 21.0
+  }
+ ],
+ "by_concurrency": {
+  "c16": {
+   "thr_rel": -0.006318706290591224,
+   "ttft_p50_rel": 0.005475618570708332
+  },
+  "c24": {
+   "thr_rel": -0.003303503337316181,
+   "ttft_p50_rel": 0.004371672535177604
+  }
+ },
+ "overhead_pass": true,
+ "consistency": {
+  "probe_removed": null,
+  "peak_le_pool": false,
+  "removed_unknown_hash": 0
+ },
+ "consistency_pass": false,
+ "seq_gaps": {
+  "GTobs_WLA_c16_s101": 0,
+  "GTobs_WLA_c16_s102": 0,
+  "GTobs_WLA_c16_s103": 0,
+  "GTobs_WLA_c24_s101": 0,
+  "GTobs_WLA_c24_s102": 0,
+  "GTobs_WLA_c24_s103": 0,
+  "GTobs_probe_WLC_c1_s110": 0
+ },
+ "loss_pass": true,
+ "residency_counts": {
+  "GTobs_WLA_c16_s101": [
+   86.0,
+   86.0
+  ],
+  "GTobs_WLA_c16_s102": [
+   71.0,
+   71.0
+  ],
+  "GTobs_WLA_c16_s103": [
+   68.0,
+   68.0
+  ],
+  "GTobs_WLA_c24_s101": [
+   418.0,
+   418.0
+  ],
+  "GTobs_WLA_c24_s102": [
+   415.0,
+   415.0
+  ],
+  "GTobs_WLA_c24_s103": [
+   432.0,
+   432.0
+  ],
+  "GTobs_probe_WLC_c1_s110": [
+   0.0,
+   0.0
+  ]
+ },
+ "residency_present": true,
+ "mean_thr_rel": -0.004811104813953702,
+ "G_T_pass": false
+}

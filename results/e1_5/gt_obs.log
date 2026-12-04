@@ -1,0 +1,8 @@
+{"manifest": "GT_obs", "server": "S-obs", "runs": 7, "pending": 7}
+{"name": "GTobs_WLA_c16_s101", "wall_s": 57.1, "kv_events": {"batches": 0, "seq_first": null, "seq_last": null, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 0, "blocks_removed": 0, "cleared": 0, "unknown": 0}} 
+{"name": "GTobs_WLA_c16_s102", "wall_s": 57.26, "kv_events": {"batches": 0, "seq_first": null, "seq_last": null, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 0, "blocks_removed": 0, "cleared": 0, "unknown": 0}} 
+{"name": "GTobs_WLA_c16_s103", "wall_s": 57.36, "kv_events": {"batches": 0, "seq_first": null, "seq_last": null, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 0, "blocks_removed": 0, "cleared": 0, "unknown": 0}} 
+{"name": "GTobs_WLA_c24_s101", "wall_s": 176.11, "kv_events": {"batches": 0, "seq_first": null, "seq_last": null, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 0, "blocks_removed": 0, "cleared": 0, "unknown": 0}} 
+{"name": "GTobs_WLA_c24_s102", "wall_s": 176.15, "kv_events": {"batches": 0, "seq_first": null, "seq_last": null, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 0, "blocks_removed": 0, "cleared": 0, "unknown": 0}} 
+{"name": "GTobs_WLA_c24_s103", "wall_s": 176.29, "kv_events": {"batches": 0, "seq_first": null, "seq_last": null, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 0, "blocks_removed": 0, "cleared": 0, "unknown": 0}} 
+{"name": "GTobs_probe_WLC_c1_s110", "wall_s": 17.52, "kv_events": {"batches": 0, "seq_first": null, "seq_last": null, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 0, "blocks_removed": 0, "cleared": 0, "unknown": 0}} 

@@ -1,0 +1,32 @@
+{
+ "block": "B01",
+ "runs": [
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 4,
+   "name": "GTev_probe_WLC_c1_s111",
+   "seed": 111,
+   "stage": "diag",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "GTev_WLA_c16_s104",
+   "seed": 104,
+   "stage": "diag",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "GTev_WLA_c24_s105",
+   "seed": 105,
+   "stage": "diag",
+   "workload": "WL-A"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "diag"
+}
