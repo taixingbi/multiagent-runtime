@@ -1,0 +1,13 @@
+{
+ "files": {
+  "B00.json": {
+   "runs": 36,
+   "server": "S-obs",
+   "sha256": "de19bbf751f7f312e72203d45e1b6ef7b7bd0f930931e8a7f30ea002665e3829",
+   "stage": "pilot"
+  }
+ },
+ "order": [
+  "B00"
+ ]
+}

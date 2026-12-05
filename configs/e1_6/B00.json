@@ -1,0 +1,362 @@
+{
+ "block": "B00",
+ "note": "frozen at P1 start (E16-D07): isolated x 12 shapes x 2 seeds; lambda0 pilot native vs fixed L=16",
+ "runs": [
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_W0_s861",
+   "seed": 861,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_IN-S_s861",
+   "seed": 861,
+   "shape": "IN-S",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_IN-L_s861",
+   "seed": 861,
+   "shape": "IN-L",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_OUT-M_s861",
+   "seed": 861,
+   "shape": "OUT-M",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_OUT-L_s861",
+   "seed": 861,
+   "shape": "OUT-L",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_EQ-P_s861",
+   "seed": 861,
+   "shape": "EQ-P",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_EQ-D_s861",
+   "seed": 861,
+   "shape": "EQ-D",
+   "stage": "pilot"
+  },
+  {
+   "iso": 20,
+   "kv_events": true,
+   "name": "B00_iso_OUT-U_s861",
+   "seed": 861,
+   "shape": "OUT-U",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_SH-50_s861",
+   "seed": 861,
+   "shape": "SH-50",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_SH-90_s861",
+   "seed": 861,
+   "shape": "SH-90",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_NR_s861",
+   "seed": 861,
+   "shape": "NR",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_SHORT_s861",
+   "seed": 861,
+   "shape": "SHORT",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_W0_s862",
+   "seed": 862,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_IN-S_s862",
+   "seed": 862,
+   "shape": "IN-S",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_IN-L_s862",
+   "seed": 862,
+   "shape": "IN-L",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_OUT-M_s862",
+   "seed": 862,
+   "shape": "OUT-M",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_OUT-L_s862",
+   "seed": 862,
+   "shape": "OUT-L",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_EQ-P_s862",
+   "seed": 862,
+   "shape": "EQ-P",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_EQ-D_s862",
+   "seed": 862,
+   "shape": "EQ-D",
+   "stage": "pilot"
+  },
+  {
+   "iso": 20,
+   "kv_events": true,
+   "name": "B00_iso_OUT-U_s862",
+   "seed": 862,
+   "shape": "OUT-U",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_SH-50_s862",
+   "seed": 862,
+   "shape": "SH-50",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_SH-90_s862",
+   "seed": 862,
+   "shape": "SH-90",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_NR_s862",
+   "seed": 862,
+   "shape": "NR",
+   "stage": "pilot"
+  },
+  {
+   "iso": 10,
+   "kv_events": true,
+   "name": "B00_iso_SHORT_s862",
+   "seed": 862,
+   "shape": "SHORT",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_0.8_native_s801",
+   "obs": "black",
+   "policy": "native",
+   "rate": 0.8,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_0.8_fixed_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 0.8,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.0_native_s801",
+   "obs": "black",
+   "policy": "native",
+   "rate": 1.0,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.0_fixed_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 1.0,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.1_native_s801",
+   "obs": "black",
+   "policy": "native",
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.1_fixed_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.2_native_s801",
+   "obs": "black",
+   "policy": "native",
+   "rate": 1.2,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.2_fixed_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 1.2,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.3_native_s801",
+   "obs": "black",
+   "policy": "native",
+   "rate": 1.3,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.3_fixed_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 1.3,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.4_native_s801",
+   "obs": "black",
+   "policy": "native",
+   "rate": 1.4,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B00_rate_W0_1.4_fixed_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 1.4,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "pilot"
+}
