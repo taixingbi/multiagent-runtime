@@ -175,3 +175,4 @@ ready
 {"name": "B02_caphi_WLA_c36_r3_s474", "wall_s": 230.76, "kv_events": {"batches": 639, "seq_first": 7852, "seq_last": 8490, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 58345, "blocks_removed": 50958, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 {"name": "B02_caphi_WLA_c40_r3_s475", "wall_s": 295.79, "kv_events": {"batches": 725, "seq_first": 8491, "seq_last": 9215, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 76897, "blocks_removed": 69507, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 2026-12-05 01:15:30 ET done B02_caphi
+2026-12-05 01:15:30 ET segment complete: B02_len600 B02_out256 B02_cap050 B02_cap075 B02_caphi
