@@ -229,7 +229,8 @@ class WorkflowAware(Policy):
       does not fit; a workflow waiting longer than `age_s` is served first and blocks backfill (no starvation).
     * White mode only: if measured KV usage >= `kv_hi`, nothing is admitted (safety against estimate error).
 
-    Params: pool_tokens, eta (target fill, <= 1), age_s, kv_hi (white, optional)."""
+    Params: pool_tokens, eta (target fill, <= 1), age_s, kv_hi (white, optional); ablations (B06):
+    class_priority (default True; False = arrival order, with backfill), age_s=None disables aging."""
 
     name = "workflow_aware"
     needs = frozenset({"app"})
@@ -241,9 +242,11 @@ class WorkflowAware(Policy):
         if kv_hi is not None and obs.server and (obs.server.get("kv") or 0) >= kv_hi and obs.running:
             return [], []
         age = self.params.get("age_s", 30.0)
-        aged = [w for w in pending if obs.now - w.arrival >= age]
-        rest = [w for w in pending if obs.now - w.arrival < age]
-        order = aged + [w for w in rest if w.cls == "short"] + [w for w in rest if w.cls != "short"]
+        aged = [] if age is None else [w for w in pending if obs.now - w.arrival >= age]
+        rest = [w for w in pending if w not in aged]
+        if self.params.get("class_priority", True):
+            rest = [w for w in rest if w.cls == "short"] + [w for w in rest if w.cls != "short"]
+        order = aged + rest
         admit = []
         for w in order:
             f = est_tokens(w, obs)

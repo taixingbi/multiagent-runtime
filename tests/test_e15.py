@@ -231,3 +231,15 @@ def test_workflow_aware_priority_backfill_aging_and_leakage():
     assert pw.decide([w(2, "short", [700])], _obs(running, server={"kv": 0.95}))[0] == []
     with pytest.raises(LeakError):
         WorkflowAware("black", pool_tokens=1, eta=1.0)
+
+
+def test_workflow_aware_ablations():
+    from e15.policies import WorkflowAware
+
+    w = lambda i, cls, est, t=0.0: WfInfo(str(i), cls, t, est, 64)
+    pend = [w(1, "long", [3000], 0.0), w(2, "short", [700], 1.0)]
+    p = WorkflowAware("app", pool_tokens=10_000, eta=1.0, age_s=None, class_priority=False)
+    adm, _ = p.decide(pend, _obs([], now=100.0))
+    assert [x.wid for x in adm] == ["1", "2"]  # arrival order, no aging
+    p = WorkflowAware("app", pool_tokens=10_000, eta=1.0, age_s=None)
+    assert [x.wid for x in p.decide(pend, _obs([], now=100.0))[0]] == ["2", "1"]
