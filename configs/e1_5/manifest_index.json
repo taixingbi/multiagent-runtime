@@ -1,5 +1,11 @@
 {
  "files": {
+  "B01_confirm.json": {
+   "runs": 51,
+   "server": "S-obs",
+   "sha256": "04738d9faf1f5e4b1d8201d15bebf83215c92904853eb52e1abd22b71bc7b91f",
+   "stage": "confirm"
+  },
   "B01_pilot.json": {
    "runs": 24,
    "server": "S-obs",
@@ -29,6 +35,7 @@
   "GT_orig",
   "GT_obs",
   "GT_events",
-  "B01_pilot"
+  "B01_pilot",
+  "B01_confirm"
  ]
 }

@@ -65,10 +65,29 @@ def manifests() -> dict[str, dict]:
         pilot.append(r(f"B01p_iso_{tag}_c1_s{s}", stage="pilot", workload=wl, concurrency=1, n=8, seed=s,
                        kv_events=True, **extra))
     m["B01_pilot"] = {"block": "B01", "stage": "pilot", "server": "S-obs", "runs": pilot}
+    m["B01_confirm"] = {"block": "B01", "stage": "confirm", "server": "S-obs", "runs": b01_confirm(),
+                        "note": "frozen 2026-12-04 from the B01 pilot (E15-D14): 5 points bracketing each cliff, "
+                                "3 seeds, repetition-major order; plus E1-style single waves for H1b"}
     return m
 
 
-ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot"]
+def b01_confirm() -> list[dict]:
+    pts = {"WL-A": (16, 20, 22, 24, 28), "WL-B": (24, 32, 36, 40, 48), "WL-C": (24, 32, 36, 40, 48)}
+    runs, s = [], 300
+    for rep in range(3):
+        for wl, cs in pts.items():
+            for c in cs:
+                s += 1
+                runs.append(r(f"B01c_{wl.replace('-', '')}_c{c}_r{rep + 1}_s{s}", stage="confirm", workload=wl,
+                              concurrency=c, seed=s, kv_events=True))
+        for c in (24, 32):
+            s += 1
+            runs.append(r(f"B01c_WLA_wave_c{c}_n32_r{rep + 1}_s{s}", stage="confirm", workload="WL-A", concurrency=c,
+                          n=32, stagger=0, seed=s, kv_events=True))
+    return runs
+
+
+ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm"]
 
 
 def dump(man: dict) -> str:
