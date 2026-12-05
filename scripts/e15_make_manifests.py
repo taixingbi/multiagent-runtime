@@ -73,7 +73,57 @@ def manifests() -> dict[str, dict]:
     m["B04"] = b04()
     m["B05_rate"] = b05_rate()
     m["B05_tune"] = b05_tune()
+    m["B05_confirm"] = b05_confirm()
+    m["B06"] = b06()
     return m
+
+
+# best pilot-goodput value per policy and workload (B05_tune, E15-D24); ties broken by higher completion
+B05_BEST = {
+    "WL-A": {"fixed": 0, "token_budget": 0, "kv_threshold": 0, "aimd": 1, "workflow_aware": 0},
+    "WL-M": {"fixed": 0, "token_budget": 0, "kv_threshold": 0, "aimd": 1, "workflow_aware": 0},
+}
+B05_SEEDS = {"WL-A": (721, 722, 723), "WL-M": (731, 732, 733)}
+B05_POLS = ["native", "fixed", "token_budget", "kv_threshold", "aimd", "workflow_aware"]
+
+
+def b05_params(wl, pol):
+    return {} if pol == "native" else B05_GRID[pol][B05_BEST[wl][pol]]
+
+
+def b05_confirm() -> dict:
+    """6 policies x 2 workloads x 3 seeds, white mode, matched arrival trace per seed; seed-major, policy order
+    rotated per seed (drift does not align with policy)."""
+    runs = []
+    for k in range(3):
+        for wl in ("WL-A", "WL-M"):
+            seed = B05_SEEDS[wl][k]
+            for pol in B05_POLS[k * 2:] + B05_POLS[:k * 2]:
+                runs.append(ol(f"B05c_{wl.replace('-', '')}_{pol}_s{seed}", wl, pol, b05_params(wl, pol), seed,
+                               "confirm"))
+    return {"block": "B05", "stage": "confirm", "server": "S-obs", "runs": runs,
+            "note": "frozen 2026-12-05 (E15-D24) from B05_tune; acceptance criteria in gate_e15a.md"}
+
+
+def b06() -> dict:
+    """B06 observability (H4) and ablations, same seeds as B05_confirm (pairs with its white and native runs):
+    workflow_aware in app mode (no telemetry, no kv_hi); best black-capable footprint policy (token_budget, footprint
+    learned from responses); ablations of workflow_aware (white): no class priority, no aging."""
+    runs = []
+    for k in range(3):
+        for wl in ("WL-A", "WL-M"):
+            seed, tag = B05_SEEDS[wl][k], wl.replace("-", "")
+            wa = {kk: v for kk, v in b05_params(wl, "workflow_aware").items() if kk != "kv_hi"}
+            runs.append(ol(f"B06_{tag}_workflow_aware-app_s{seed}", wl, "workflow_aware", wa, seed, "confirm",
+                           obs="app"))
+            runs.append(ol(f"B06_{tag}_token_budget-black_s{seed}", wl, "token_budget",
+                           b05_params(wl, "token_budget"), seed, "confirm", obs="black"))
+            runs.append(ol(f"B06_{tag}_workflow_aware-noprio_s{seed}", wl, "workflow_aware",
+                           {**b05_params(wl, "workflow_aware"), "class_priority": False}, seed, "confirm"))
+            runs.append(ol(f"B06_{tag}_workflow_aware-noage_s{seed}", wl, "workflow_aware",
+                           {**b05_params(wl, "workflow_aware"), "age_s": None}, seed, "confirm"))
+    return {"block": "B06", "stage": "confirm", "server": "S-obs", "runs": runs,
+            "note": "frozen 2026-12-05 (E15-D24) with B05_confirm, before any confirmatory data"}
 
 
 POOL = 74592  # S-obs KV pool, tokens (4,662 blocks x 16)
@@ -201,7 +251,7 @@ def b01_confirm() -> list[dict]:
 
 
 ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm", "B02_len600", "B02_out256", "B02_cap050",
-         "B02_cap075", "B02_caphi", "B03", "B04", "B05_rate", "B05_tune"]
+         "B02_cap075", "B02_caphi", "B03", "B04", "B05_rate", "B05_tune", "B05_confirm", "B06"]
 
 
 def dump(man: dict) -> str:

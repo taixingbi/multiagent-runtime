@@ -1,0 +1,668 @@
+{
+ "block": "B05",
+ "note": "frozen 2026-12-05 (E15-D24) from B05_tune; acceptance criteria in gate_e15a.md",
+ "runs": [
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_native_s721",
+   "obs": "white",
+   "policy": "native",
+   "policy_args": {},
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 721,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_fixed_s721",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 721,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_token_budget_s721",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 721,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_kv_threshold_s721",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 721,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_aimd_s721",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 721,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_workflow_aware_s721",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 721,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_native_s731",
+   "obs": "white",
+   "policy": "native",
+   "policy_args": {},
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 731,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_fixed_s731",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 731,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_token_budget_s731",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 731,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_kv_threshold_s731",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 731,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_aimd_s731",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 731,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_workflow_aware_s731",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 731,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_token_budget_s722",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 722,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_kv_threshold_s722",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 722,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_aimd_s722",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 722,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_workflow_aware_s722",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 722,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_native_s722",
+   "obs": "white",
+   "policy": "native",
+   "policy_args": {},
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 722,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_fixed_s722",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 722,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_token_budget_s732",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 732,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_kv_threshold_s732",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 732,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_aimd_s732",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 732,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_workflow_aware_s732",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 732,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_native_s732",
+   "obs": "white",
+   "policy": "native",
+   "policy_args": {},
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 732,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_fixed_s732",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 732,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_aimd_s723",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 723,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_workflow_aware_s723",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 723,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_native_s723",
+   "obs": "white",
+   "policy": "native",
+   "policy_args": {},
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 723,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_fixed_s723",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 723,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_token_budget_s723",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 723,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLA_kv_threshold_s723",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 723,
+   "short_frac": 0.0,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_aimd_s733",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 733,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_workflow_aware_s733",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 733,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_native_s733",
+   "obs": "white",
+   "policy": "native",
+   "policy_args": {},
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 733,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_fixed_s733",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 733,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_token_budget_s733",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 733,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05c_WLM_kv_threshold_s733",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 733,
+   "short_frac": 0.5,
+   "stage": "confirm",
+   "workload": "WL-M"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "confirm"
+}

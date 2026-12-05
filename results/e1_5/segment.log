@@ -326,3 +326,4 @@ ready
 {"name": "B05t_WLM_workflow_aware_v0_s712", "wall_s": 298.64, "kv_events": {"batches": 2522, "seq_first": 101087, "seq_last": 103608, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 63423, "blocks_removed": 58808, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 361, "incomplete_pending": 0, "rejected": 0} 
 {"name": "B05t_WLM_workflow_aware_v1_s712", "wall_s": 296.23, "kv_events": {"batches": 2245, "seq_first": 103609, "seq_last": 105853, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 63421, "blocks_removed": 58806, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 361, "incomplete_pending": 0, "rejected": 0} 
 2026-12-05 06:19:06 ET done B05_tune
+2026-12-05 06:19:06 ET segment complete: B05_tune
