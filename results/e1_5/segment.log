@@ -97,3 +97,11 @@
 {"name": "B02_out256_WLC_out_tokens256_c36_r3_s429", "wall_s": 184.42, "kv_events": {"batches": 2279, "seq_first": 82615, "seq_last": 84893, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 37221, "blocks_removed": 32588, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 {"name": "B02_out256_WLC_out_tokens256_c40_r3_s430", "wall_s": 237.52, "kv_events": {"batches": 2519, "seq_first": 84894, "seq_last": 87412, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 52659, "blocks_removed": 48026, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 2026-12-04 23:40:29 ET done B02_out256
+2026-12-04 23:40:30 ET restart: S-obs -> S-cap-050
+running=0 waiting=0 external_occupant_procs=0
+15 MiB
+started
+ready
+(APIServer pid=39618) INFO 12-04 23:40:37 [utils.py:238] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct', 'enable_prompt_tokens_details': True, 'host': '0.0.0.0', 'model': 'Qwen/Qwen2.5-7B-Instruct', 'dtype': 'float16', 'max_model_len': 4096, 'gpu_memory_utilization': 0.8, 'num_gpu_blocks_override': 2331, 'enable_prefix_caching': True, 'kv_cache_metrics': True, 'kv_events_config': KVEve
+(EngineCore_DP0 pid=39721) INFO 12-04 23:40:50 [kv_cache_utils.py:1314] GPU KV cache size: 37,296 tokens
+2026-12-04 23:41:00 ET restarted into S-cap-050: (EngineCore_DP0 pid=39721) INFO 12-04 23:40:50 [kv_cache_utils.py:1314] GPU KV cache size: 37,296 tokens
