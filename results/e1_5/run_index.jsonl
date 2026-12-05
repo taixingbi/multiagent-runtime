@@ -266,3 +266,8 @@
 {"name": "B04_WLM_short100_c24_r3_s628", "manifest": "B04", "stage": "confirm", "server": "S-obs", "wall_s": 31.4, "end_et": "2026-12-05T03:51:23-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "B04_iso_WLA_long_c1_r3_s629", "manifest": "B04", "stage": "confirm", "server": "S-obs", "wall_s": 37.89, "end_et": "2026-12-05T03:52:06-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "B04_iso_WLM_short_c1_r3_s630", "manifest": "B04", "stage": "confirm", "server": "S-obs", "wall_s": 32.94, "end_et": "2026-12-05T03:52:43-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05r_WLA_rate0.6_native_s701", "manifest": "B05_rate", "stage": "pilot", "server": "S-obs", "wall_s": 244.83, "end_et": "2026-12-05T03:57:14-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05r_WLA_rate0.8_native_s702", "manifest": "B05_rate", "stage": "pilot", "server": "S-obs", "wall_s": 436.59, "end_et": "2026-12-05T04:04:42-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05r_WLA_rate1.0_native_s703", "manifest": "B05_rate", "stage": "pilot", "server": "S-obs", "wall_s": 520.97, "end_et": "2026-12-05T04:13:39-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05r_WLM_rate1.0_native_s704", "manifest": "B05_rate", "stage": "pilot", "server": "S-obs", "wall_s": 244.71, "end_et": "2026-12-05T04:18:04-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05r_WLM_rate1.4_native_s705", "manifest": "B05_rate", "stage": "pilot", "server": "S-obs", "wall_s": 408.35, "end_et": "2026-12-05T04:25:06-05:00", "client": "gpu-node-1 (localhost)"}

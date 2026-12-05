@@ -295,3 +295,10 @@ ready
 2026-12-05 03:52:45 ET done B04
 2026-12-05 03:52:45 ET segment complete: B04
 2026-12-05 03:53:06 ET start B05_rate (S-obs)
+{"manifest": "B05_rate", "server": "S-obs", "runs": 5, "pending": 5}
+{"name": "B05r_WLA_rate0.6_native_s701", "wall_s": 244.83, "kv_events": {"batches": 1727, "seq_first": 50232, "seq_last": 51958, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 35072, "blocks_removed": 30233, "cleared": 1, "unknown": 0, "first_event": "S"}, "offered": 138, "incomplete_pending": 0, "rejected": 0} 
+{"name": "B05r_WLA_rate0.8_native_s702", "wall_s": 436.59, "kv_events": {"batches": 1498, "seq_first": 51959, "seq_last": 53456, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 114473, "blocks_removed": 109832, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 180, "incomplete_pending": 0, "rejected": 0} 
+{"name": "B05r_WLA_rate1.0_native_s703", "wall_s": 520.97, "kv_events": {"batches": 1777, "seq_first": 53457, "seq_last": 55233, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 136606, "blocks_removed": 131965, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 214, "incomplete_pending": 0, "rejected": 0} 
+{"name": "B05r_WLM_rate1.0_native_s704", "wall_s": 244.71, "kv_events": {"batches": 2484, "seq_first": 55234, "seq_last": 57717, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 39408, "blocks_removed": 34811, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 235, "incomplete_pending": 0, "rejected": 0} 
+{"name": "B05r_WLM_rate1.4_native_s705", "wall_s": 408.35, "kv_events": {"batches": 1956, "seq_first": 57718, "seq_last": 59673, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 102421, "blocks_removed": 97792, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 331, "incomplete_pending": 0, "rejected": 0} 
+2026-12-05 04:25:25 ET done B05_rate

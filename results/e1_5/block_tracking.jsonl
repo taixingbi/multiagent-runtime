@@ -561,3 +561,13 @@
 {"et": "2026-12-05 03:52:45 ET", "event": "manifest_done", "manifest": "B04", "utc": "2026-12-05T08:52:45+00:00"}
 {"block": "B05", "et": "2026-12-05 03:53:07 ET", "event": "manifest_start", "manifest": "B05_rate", "pending": 5, "server": "S-obs", "utc": "2026-12-05T08:53:07+00:00"}
 {"attempt": 1, "block": "B05", "et": "2026-12-05 03:53:07 ET", "event": "run_start", "run": "B05r_WLA_rate0.6_native_s701", "utc": "2026-12-05T08:53:07+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 03:57:24 ET", "event": "run_done", "rc": 0, "run": "B05r_WLA_rate0.6_native_s701", "utc": "2026-12-05T08:57:24+00:00", "wall_s": 256.4}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 03:57:24 ET", "event": "run_start", "run": "B05r_WLA_rate0.8_native_s702", "utc": "2026-12-05T08:57:24+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 04:04:56 ET", "event": "run_done", "rc": 0, "run": "B05r_WLA_rate0.8_native_s702", "utc": "2026-12-05T09:04:56+00:00", "wall_s": 452.5}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 04:04:56 ET", "event": "run_start", "run": "B05r_WLA_rate1.0_native_s703", "utc": "2026-12-05T09:04:56+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 04:13:58 ET", "event": "run_done", "rc": 0, "run": "B05r_WLA_rate1.0_native_s703", "utc": "2026-12-05T09:13:58+00:00", "wall_s": 541.6}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 04:13:58 ET", "event": "run_start", "run": "B05r_WLM_rate1.0_native_s704", "utc": "2026-12-05T09:13:58+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 04:18:16 ET", "event": "run_done", "rc": 0, "run": "B05r_WLM_rate1.0_native_s704", "utc": "2026-12-05T09:18:16+00:00", "wall_s": 258.6}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 04:18:16 ET", "event": "run_start", "run": "B05r_WLM_rate1.4_native_s705", "utc": "2026-12-05T09:18:16+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-05 04:25:25 ET", "event": "run_done", "rc": 0, "run": "B05r_WLM_rate1.4_native_s705", "utc": "2026-12-05T09:25:25+00:00", "wall_s": 428.3}
+{"et": "2026-12-05 04:25:25 ET", "event": "manifest_done", "manifest": "B05_rate", "utc": "2026-12-05T09:25:25+00:00"}
