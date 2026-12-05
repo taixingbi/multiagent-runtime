@@ -1,0 +1,127 @@
+{
+ "block": "B02",
+ "runs": [
+  {
+   "concurrency": 6,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c6_r1_s431",
+   "seed": 431,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 8,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c8_r1_s432",
+   "seed": 432,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 10,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c10_r1_s433",
+   "seed": 433,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 12,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c12_r1_s434",
+   "seed": 434,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c16_r1_s435",
+   "seed": 435,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 6,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c6_r2_s436",
+   "seed": 436,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 8,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c8_r2_s437",
+   "seed": 437,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 10,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c10_r2_s438",
+   "seed": 438,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 12,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c12_r2_s439",
+   "seed": 439,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c16_r2_s440",
+   "seed": 440,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 6,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c6_r3_s441",
+   "seed": 441,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 8,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c8_r3_s442",
+   "seed": 442,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 10,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c10_r3_s443",
+   "seed": 443,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 12,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c12_r3_s444",
+   "seed": 444,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B02_cap050_WLA_c16_r3_s445",
+   "seed": 445,
+   "stage": "confirm",
+   "workload": "WL-A"
+  }
+ ],
+ "server": "S-cap-050",
+ "stage": "confirm"
+}

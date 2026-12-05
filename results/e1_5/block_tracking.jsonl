@@ -86,3 +86,5 @@
 {"attempt": 1, "block": "B01", "et": "2026-12-04 19:42:20 ET", "event": "run_start", "run": "B01p_iso_WLM_short_c1_s224", "utc": "2026-12-05T00:42:20+00:00"}
 {"attempt": 1, "block": "B01", "et": "2026-12-04 19:42:56 ET", "event": "run_done", "rc": 0, "run": "B01p_iso_WLM_short_c1_s224", "utc": "2026-12-05T00:42:56+00:00", "wall_s": 36.5}
 {"et": "2026-12-04 19:42:56 ET", "event": "manifest_done", "manifest": "B01_pilot", "utc": "2026-12-05T00:42:56+00:00"}
+{"block": "B01", "et": "2026-12-04 19:43:38 ET", "event": "manifest_start", "manifest": "B01_confirm", "pending": 51, "server": "S-obs", "utc": "2026-12-05T00:43:38+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 19:43:38 ET", "event": "run_start", "run": "B01c_WLA_c16_r1_s301", "utc": "2026-12-05T00:43:38+00:00"}

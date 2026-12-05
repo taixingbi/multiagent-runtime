@@ -6,7 +6,7 @@
   "B00-I"
  ],
  "next_block": "B01 (preflight S-orig -> GT_orig -> restart S-obs -> GT_obs -> G-T -> B01_pilot)",
- "gpu_held": false,
+ "gpu_held": true,
  "current_serving": "S-orig (pid 1835, original command, unchanged since E1 restore)",
  "rules": [
   "no push",
@@ -16,5 +16,10 @@
   "restore S-orig at end"
  ],
  "resume": "read docs/e1_5/progress.md and docs/e1_5/execution_plan.md; continue with next_block",
- "current": null
+ "current": {
+  "manifest": "B01_confirm",
+  "run": "B01c_WLA_c16_r1_s301",
+  "attempt": 1,
+  "since_et": "2026-12-04 19:43:38 ET"
+ }
 }

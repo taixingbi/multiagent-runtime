@@ -12,6 +12,36 @@
    "sha256": "8821c5937f2b1d0fef7c56a4e922c5d04f0b34794be8d4c348936b4324d27608",
    "stage": "pilot"
   },
+  "B02_cap050.json": {
+   "runs": 15,
+   "server": "S-cap-050",
+   "sha256": "36debb76ea3e35785df5c9e06c722a1807fda600460bb2b3c40790e8bb5e6192",
+   "stage": "confirm"
+  },
+  "B02_cap075.json": {
+   "runs": 15,
+   "server": "S-cap-075",
+   "sha256": "55b025563dbabee0f103cc056c9dda24c24e28bccab196ecac659eaf7e29119a",
+   "stage": "confirm"
+  },
+  "B02_caphi.json": {
+   "runs": 15,
+   "server": "S-cap-hi",
+   "sha256": "2b9624482e9bab05a88105349c7c5b273aaaceffddbddef829817018faf7d8f8",
+   "stage": "confirm"
+  },
+  "B02_len600.json": {
+   "runs": 15,
+   "server": "S-obs",
+   "sha256": "0f2f8cdd6143c15da1dc7516a846c57509de71a8af49bd8904b3336d00699051",
+   "stage": "confirm"
+  },
+  "B02_out256.json": {
+   "runs": 15,
+   "server": "S-obs",
+   "sha256": "c5f419b97fb7ea077e6d22e6422c909b89f7d465a5aad345e4ce41118e4dcf16",
+   "stage": "confirm"
+  },
   "GT_events.json": {
    "runs": 3,
    "server": "S-obs",
@@ -36,6 +66,11 @@
   "GT_obs",
   "GT_events",
   "B01_pilot",
-  "B01_confirm"
+  "B01_confirm",
+  "B02_len600",
+  "B02_out256",
+  "B02_cap050",
+  "B02_cap075",
+  "B02_caphi"
  ]
 }

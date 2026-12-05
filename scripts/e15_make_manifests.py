@@ -68,7 +68,32 @@ def manifests() -> dict[str, dict]:
     m["B01_confirm"] = {"block": "B01", "stage": "confirm", "server": "S-obs", "runs": b01_confirm(),
                         "note": "frozen 2026-12-04 from the B01 pilot (E15-D14): 5 points bracketing each cliff, "
                                 "3 seeds, repetition-major order; plus E1-style single waves for H1b"}
+    m.update(b02())
     return m
+
+
+def b02() -> dict[str, dict]:
+    """B02 root cause (E15-D15, predictions pre-registered before data). Capacity arms bracket the predicted cliff
+    c* = pool / F (WL-A F ~ 3,550 tokens); input/output-length arms run on S-obs (1.0x pool)."""
+    out, s = {}, 400
+
+    def arm(key, server, wl, cs, **kw):
+        nonlocal s
+        runs = []
+        for rep in range(3):
+            for c in cs:
+                s += 1
+                tag = "_".join(f"{k}{v}" for k, v in kw.items() if k in ("doc_words", "out_tokens"))
+                runs.append(r(f"B02_{key}_{wl.replace('-', '')}_{tag + '_' if tag else ''}c{c}_r{rep + 1}_s{s}",
+                              stage="confirm", workload=wl, concurrency=c, seed=s, kv_events=True, **kw))
+        out[f"B02_{key}"] = {"block": "B02", "stage": "confirm", "server": server, "runs": runs}
+
+    arm("len600", "S-obs", "WL-A", (40, 56, 64, 72, 88), doc_words=600)
+    arm("out256", "S-obs", "WL-C", (24, 28, 32, 36, 40), out_tokens=256)
+    arm("cap050", "S-cap-050", "WL-A", (6, 8, 10, 12, 16))
+    arm("cap075", "S-cap-075", "WL-A", (12, 14, 16, 18, 22))
+    arm("caphi", "S-cap-hi", "WL-A", (24, 28, 32, 36, 40))
+    return out
 
 
 def b01_confirm() -> list[dict]:
@@ -87,7 +112,8 @@ def b01_confirm() -> list[dict]:
     return runs
 
 
-ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm"]
+ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm", "B02_len600", "B02_out256", "B02_cap050",
+         "B02_cap075", "B02_caphi"]
 
 
 def dump(man: dict) -> str:

@@ -1,0 +1,142 @@
+{
+ "block": "B02",
+ "runs": [
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c24_r1_s416",
+   "out_tokens": 256,
+   "seed": 416,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 28,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c28_r1_s417",
+   "out_tokens": 256,
+   "seed": 417,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 32,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c32_r1_s418",
+   "out_tokens": 256,
+   "seed": 418,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 36,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c36_r1_s419",
+   "out_tokens": 256,
+   "seed": 419,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 40,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c40_r1_s420",
+   "out_tokens": 256,
+   "seed": 420,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c24_r2_s421",
+   "out_tokens": 256,
+   "seed": 421,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 28,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c28_r2_s422",
+   "out_tokens": 256,
+   "seed": 422,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 32,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c32_r2_s423",
+   "out_tokens": 256,
+   "seed": 423,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 36,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c36_r2_s424",
+   "out_tokens": 256,
+   "seed": 424,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 40,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c40_r2_s425",
+   "out_tokens": 256,
+   "seed": 425,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c24_r3_s426",
+   "out_tokens": 256,
+   "seed": 426,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 28,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c28_r3_s427",
+   "out_tokens": 256,
+   "seed": 427,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 32,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c32_r3_s428",
+   "out_tokens": 256,
+   "seed": 428,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 36,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c36_r3_s429",
+   "out_tokens": 256,
+   "seed": 429,
+   "stage": "confirm",
+   "workload": "WL-C"
+  },
+  {
+   "concurrency": 40,
+   "kv_events": true,
+   "name": "B02_out256_WLC_out_tokens256_c40_r3_s430",
+   "out_tokens": 256,
+   "seed": 430,
+   "stage": "confirm",
+   "workload": "WL-C"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "confirm"
+}

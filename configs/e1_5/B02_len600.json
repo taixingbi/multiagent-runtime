@@ -1,0 +1,142 @@
+{
+ "block": "B02",
+ "runs": [
+  {
+   "concurrency": 40,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c40_r1_s401",
+   "seed": 401,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 56,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c56_r1_s402",
+   "seed": 402,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 64,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c64_r1_s403",
+   "seed": 403,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 72,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c72_r1_s404",
+   "seed": 404,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 88,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c88_r1_s405",
+   "seed": 405,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 40,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c40_r2_s406",
+   "seed": 406,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 56,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c56_r2_s407",
+   "seed": 407,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 64,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c64_r2_s408",
+   "seed": 408,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 72,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c72_r2_s409",
+   "seed": 409,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 88,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c88_r2_s410",
+   "seed": 410,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 40,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c40_r3_s411",
+   "seed": 411,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 56,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c56_r3_s412",
+   "seed": 412,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 64,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c64_r3_s413",
+   "seed": 413,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 72,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c72_r3_s414",
+   "seed": 414,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 88,
+   "doc_words": 600,
+   "kv_events": true,
+   "name": "B02_len600_WLA_doc_words600_c88_r3_s415",
+   "seed": 415,
+   "stage": "confirm",
+   "workload": "WL-A"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "confirm"
+}
