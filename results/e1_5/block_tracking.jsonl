@@ -28,3 +28,11 @@
 {"attempt": 1, "block": "B01", "et": "2026-12-04 18:54:28 ET", "event": "run_start", "run": "GTobs_probe_WLC_c1_s110", "utc": "2026-12-04T23:54:28+00:00"}
 {"attempt": 1, "block": "B01", "et": "2026-12-04 18:54:49 ET", "event": "run_done", "rc": 0, "run": "GTobs_probe_WLC_c1_s110", "utc": "2026-12-04T23:54:49+00:00", "wall_s": 20.8}
 {"et": "2026-12-04 18:54:49 ET", "event": "manifest_done", "manifest": "GT_obs", "utc": "2026-12-04T23:54:49+00:00"}
+{"block": "B01", "et": "2026-12-04 18:55:44 ET", "event": "manifest_start", "manifest": "GT_events", "pending": 3, "server": "S-obs", "utc": "2026-12-04T23:55:44+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:55:44 ET", "event": "run_start", "run": "GTev_probe_WLC_c1_s111", "utc": "2026-12-04T23:55:44+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:56:05 ET", "event": "run_done", "rc": 0, "run": "GTev_probe_WLC_c1_s111", "utc": "2026-12-04T23:56:05+00:00", "wall_s": 20.9}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:56:05 ET", "event": "run_start", "run": "GTev_WLA_c16_s104", "utc": "2026-12-04T23:56:05+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:57:08 ET", "event": "run_done", "rc": 0, "run": "GTev_WLA_c16_s104", "utc": "2026-12-04T23:57:08+00:00", "wall_s": 63.7}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 18:57:08 ET", "event": "run_start", "run": "GTev_WLA_c24_s105", "utc": "2026-12-04T23:57:08+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 19:00:13 ET", "event": "run_done", "rc": 0, "run": "GTev_WLA_c24_s105", "utc": "2026-12-05T00:00:13+00:00", "wall_s": 184.2}
+{"et": "2026-12-04 19:00:13 ET", "event": "manifest_done", "manifest": "GT_events", "utc": "2026-12-05T00:00:13+00:00"}

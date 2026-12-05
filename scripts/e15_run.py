@@ -126,7 +126,7 @@ def main() -> None:
                 f.write(json.dumps({"request_id": m["request_id"], "tokens": ctl.tokenize(m["messages"])}) + "\n")
         meta["tokenize_s"] = round(time.time() - t_tok, 2)
     cc = next((x for x in ctl.metrics_text().splitlines() if x.startswith("vllm:cache_config_info{")), "")
-    meta["cache_config_info"] = cc[:400]
+    meta["cache_config_info"] = cc
     (out / "metrics_delta.json").write_text(json.dumps({"before": m0, "after": m1, "delta": delta(m0, m1)}, indent=1))
     meta |= {"start_et": datetime.fromtimestamp(t0, ET).isoformat(timespec="seconds"),
              "end_et": datetime.fromtimestamp(t1, ET).isoformat(timespec="seconds"), "t0": t0, "t1": t1,

@@ -1,0 +1,4 @@
+{"manifest": "GT_events", "server": "S-obs", "runs": 3, "pending": 3}
+{"name": "GTev_probe_WLC_c1_s111", "wall_s": 17.4, "kv_events": {"batches": 60, "seq_first": 3266, "seq_last": 3325, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 633, "blocks_removed": 0, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "GTev_WLA_c16_s104", "wall_s": 57.21, "kv_events": {"batches": 451, "seq_first": 3326, "seq_last": 3776, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 12130, "blocks_removed": 7517, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "GTev_WLA_c24_s105", "wall_s": 176.05, "kv_events": {"batches": 605, "seq_first": 3777, "seq_last": 4381, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 46183, "blocks_removed": 41541, "cleared": 1, "unknown": 0, "first_event": "C"}} 

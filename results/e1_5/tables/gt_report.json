@@ -79,22 +79,32 @@
  },
  "overhead_pass": true,
  "consistency": {
-  "probe_removed": null,
-  "peak_le_pool": false,
-  "removed_unknown_hash": 0
+  "probe_removed": 0,
+  "peak_le_pool": true,
+  "removed_unknown_hash": 0,
+  "first_event_cleared": true,
+  "stored_nonzero": true
  },
- "consistency_pass": false,
+ "consistency_pass": true,
  "seq_gaps": {
-  "GTobs_WLA_c16_s101": 0,
-  "GTobs_WLA_c16_s102": 0,
-  "GTobs_WLA_c16_s103": 0,
-  "GTobs_WLA_c24_s101": 0,
-  "GTobs_WLA_c24_s102": 0,
-  "GTobs_WLA_c24_s103": 0,
-  "GTobs_probe_WLC_c1_s110": 0
+  "GTev_WLA_c16_s104": 0,
+  "GTev_WLA_c24_s105": 0,
+  "GTev_probe_WLC_c1_s111": 0
  },
  "loss_pass": true,
  "residency_counts": {
+  "GTev_WLA_c16_s104": [
+   88.0,
+   88.0
+  ],
+  "GTev_WLA_c24_s105": [
+   419.0,
+   419.0
+  ],
+  "GTev_probe_WLC_c1_s111": [
+   0.0,
+   0.0
+  ],
   "GTobs_WLA_c16_s101": [
    86.0,
    86.0
@@ -126,5 +136,5 @@
  },
  "residency_present": true,
  "mean_thr_rel": -0.004811104813953702,
- "G_T_pass": false
+ "G_T_pass": true
 }

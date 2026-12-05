@@ -185,6 +185,10 @@ def summarize(run: Path) -> dict:
     cc = meta.get("cache_config_info", "")
     if 'num_gpu_blocks="' in cc:
         pool = int(cc.split('num_gpu_blocks="')[1].split('"')[0])
+    elif len(cc) == 400 and meta["name"].startswith(("GT", "B01p_")):
+        # runs before the meta fix stored a truncated cache_config_info; S-orig/S-obs pool is 4,662 blocks
+        # (vLLM log "GPU KV cache size: 74,592 tokens" at 18:41:30 ET, unchanged from E1)
+        pool = 4662
     row = {"run": meta["name"], "stage": meta["stage"], "workload": meta["workload"], "loop": a["loop"],
            "concurrency": a["concurrency"], "n_workflows": len(wfs), "completed": len(comp),
            "stagger": a["stagger"], "gap_s": a["gap"], "doc_words": meta["doc_words"], "out_tokens": a["out_tokens"],

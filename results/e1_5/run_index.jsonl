@@ -11,3 +11,6 @@
 {"name": "GTobs_WLA_c24_s102", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 176.15, "end_et": "2026-12-04T18:51:19-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "GTobs_WLA_c24_s103", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 176.29, "end_et": "2026-12-04T18:54:23-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "GTobs_probe_WLC_c1_s110", "manifest": "GT_obs", "stage": "diag", "server": "S-obs", "wall_s": 17.52, "end_et": "2026-12-04T18:54:47-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTev_probe_WLC_c1_s111", "manifest": "GT_events", "stage": "diag", "server": "S-obs", "wall_s": 17.4, "end_et": "2026-12-04T18:56:03-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTev_WLA_c16_s104", "manifest": "GT_events", "stage": "diag", "server": "S-obs", "wall_s": 57.21, "end_et": "2026-12-04T18:57:04-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "GTev_WLA_c24_s105", "manifest": "GT_events", "stage": "diag", "server": "S-obs", "wall_s": 176.05, "end_et": "2026-12-04T19:00:06-05:00", "client": "gpu-node-1 (localhost)"}
