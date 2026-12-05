@@ -191,3 +191,35 @@
 {"attempt": 1, "block": "B01", "et": "2026-12-04 22:20:53 ET", "event": "run_start", "run": "B01c_WLA_wave_c32_n32_r3_s351", "utc": "2026-12-05T03:20:53+00:00"}
 {"attempt": 1, "block": "B01", "et": "2026-12-04 22:22:17 ET", "event": "run_done", "rc": 0, "run": "B01c_WLA_wave_c32_n32_r3_s351", "utc": "2026-12-05T03:22:17+00:00", "wall_s": 84.3}
 {"et": "2026-12-04 22:22:17 ET", "event": "manifest_done", "manifest": "B01_confirm", "utc": "2026-12-05T03:22:17+00:00"}
+{"block": "B02", "et": "2026-12-04 22:24:47 ET", "event": "manifest_start", "manifest": "B02_len600", "pending": 15, "server": "S-obs", "utc": "2026-12-05T03:24:47+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:24:47 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c40_r1_s401", "utc": "2026-12-05T03:24:47+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:25:53 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c40_r1_s401", "utc": "2026-12-05T03:25:53+00:00", "wall_s": 65.5}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:25:53 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c56_r1_s402", "utc": "2026-12-05T03:25:53+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:27:22 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c56_r1_s402", "utc": "2026-12-05T03:27:22+00:00", "wall_s": 89.3}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:27:22 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c64_r1_s403", "utc": "2026-12-05T03:27:22+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:29:32 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c64_r1_s403", "utc": "2026-12-05T03:29:32+00:00", "wall_s": 129.9}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:29:32 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c72_r1_s404", "utc": "2026-12-05T03:29:32+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:32:37 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c72_r1_s404", "utc": "2026-12-05T03:32:37+00:00", "wall_s": 184.7}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:32:37 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c88_r1_s405", "utc": "2026-12-05T03:32:37+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:36:44 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c88_r1_s405", "utc": "2026-12-05T03:36:44+00:00", "wall_s": 246.9}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:36:44 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c40_r2_s406", "utc": "2026-12-05T03:36:44+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:37:55 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c40_r2_s406", "utc": "2026-12-05T03:37:55+00:00", "wall_s": 71.0}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:37:55 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c56_r2_s407", "utc": "2026-12-05T03:37:55+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:39:24 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c56_r2_s407", "utc": "2026-12-05T03:39:24+00:00", "wall_s": 89.8}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:39:24 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c64_r2_s408", "utc": "2026-12-05T03:39:24+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:41:17 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c64_r2_s408", "utc": "2026-12-05T03:41:17+00:00", "wall_s": 113.0}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:41:17 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c72_r2_s409", "utc": "2026-12-05T03:41:17+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:44:20 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c72_r2_s409", "utc": "2026-12-05T03:44:20+00:00", "wall_s": 182.4}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:44:20 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c88_r2_s410", "utc": "2026-12-05T03:44:20+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:48:09 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c88_r2_s410", "utc": "2026-12-05T03:48:09+00:00", "wall_s": 228.7}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:48:09 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c40_r3_s411", "utc": "2026-12-05T03:48:09+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:49:13 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c40_r3_s411", "utc": "2026-12-05T03:49:13+00:00", "wall_s": 64.9}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:49:13 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c56_r3_s412", "utc": "2026-12-05T03:49:13+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:50:42 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c56_r3_s412", "utc": "2026-12-05T03:50:42+00:00", "wall_s": 88.2}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:50:42 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c64_r3_s413", "utc": "2026-12-05T03:50:42+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:52:35 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c64_r3_s413", "utc": "2026-12-05T03:52:35+00:00", "wall_s": 113.3}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:52:35 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c72_r3_s414", "utc": "2026-12-05T03:52:35+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:55:49 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c72_r3_s414", "utc": "2026-12-05T03:55:49+00:00", "wall_s": 193.7}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:55:49 ET", "event": "run_start", "run": "B02_len600_WLA_doc_words600_c88_r3_s415", "utc": "2026-12-05T03:55:49+00:00"}
+{"attempt": 1, "block": "B02", "et": "2026-12-04 22:59:36 ET", "event": "run_done", "rc": 0, "run": "B02_len600_WLA_doc_words600_c88_r3_s415", "utc": "2026-12-05T03:59:36+00:00", "wall_s": 227.2}
+{"et": "2026-12-04 22:59:36 ET", "event": "manifest_done", "manifest": "B02_len600", "utc": "2026-12-05T03:59:36+00:00"}

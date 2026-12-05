@@ -61,3 +61,21 @@
  },
  "pass": false
 }
+2026-12-04 22:24:46 ET start B02_len600 (S-obs)
+{"manifest": "B02_len600", "server": "S-obs", "runs": 15, "pending": 15}
+{"name": "B02_len600_WLA_doc_words600_c40_r1_s401", "wall_s": 57.09, "kv_events": {"batches": 599, "seq_first": 45036, "seq_last": 45634, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 13440, "blocks_removed": 8893, "cleared": 1, "unknown": 0, "first_event": "R"}} 
+{"name": "B02_len600_WLA_doc_words600_c56_r1_s402", "wall_s": 78.59, "kv_events": {"batches": 598, "seq_first": 45635, "seq_last": 46232, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 18520, "blocks_removed": 13925, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c64_r1_s403", "wall_s": 102.22, "kv_events": {"batches": 636, "seq_first": 46233, "seq_last": 46868, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 24923, "blocks_removed": 20317, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c72_r1_s404", "wall_s": 169.4, "kv_events": {"batches": 668, "seq_first": 46869, "seq_last": 47536, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 45286, "blocks_removed": 40680, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c88_r1_s405", "wall_s": 212.79, "kv_events": {"batches": 816, "seq_first": 47537, "seq_last": 48352, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 57178, "blocks_removed": 52572, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c40_r2_s406", "wall_s": 57.32, "kv_events": {"batches": 585, "seq_first": 48353, "seq_last": 48937, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 13220, "blocks_removed": 8677, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c56_r2_s407", "wall_s": 78.74, "kv_events": {"batches": 614, "seq_first": 48938, "seq_last": 49551, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 18503, "blocks_removed": 13905, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c64_r2_s408", "wall_s": 101.82, "kv_events": {"batches": 639, "seq_first": 49552, "seq_last": 50190, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 24815, "blocks_removed": 20210, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c72_r2_s409", "wall_s": 169.42, "kv_events": {"batches": 676, "seq_first": 50191, "seq_last": 50866, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 45301, "blocks_removed": 40693, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c88_r2_s410", "wall_s": 212.73, "kv_events": {"batches": 816, "seq_first": 50867, "seq_last": 51682, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 57092, "blocks_removed": 52485, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c40_r3_s411", "wall_s": 57.39, "kv_events": {"batches": 597, "seq_first": 51683, "seq_last": 52279, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 13215, "blocks_removed": 8668, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c56_r3_s412", "wall_s": 78.74, "kv_events": {"batches": 604, "seq_first": 52280, "seq_last": 52883, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 18519, "blocks_removed": 13922, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c64_r3_s413", "wall_s": 101.92, "kv_events": {"batches": 644, "seq_first": 52884, "seq_last": 53527, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 24864, "blocks_removed": 20253, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c72_r3_s414", "wall_s": 171.14, "kv_events": {"batches": 670, "seq_first": 53528, "seq_last": 54197, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 45881, "blocks_removed": 41271, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+{"name": "B02_len600_WLA_doc_words600_c88_r3_s415", "wall_s": 213.0, "kv_events": {"batches": 815, "seq_first": 54198, "seq_last": 55012, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 57324, "blocks_removed": 52718, "cleared": 1, "unknown": 0, "first_event": "C"}} 
+2026-12-04 22:59:36 ET done B02_len600
