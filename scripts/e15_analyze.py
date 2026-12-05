@@ -115,7 +115,7 @@ def events(run: Path, pool_blocks: int | None) -> dict:
             "ev_removed_unknown_hash": removed_while_absent}
 
 
-def parent_eviction_join(run: Path) -> dict:
+def parent_eviction_join(run: Path, detail: list | None = None) -> dict:
     """For each dependent request: the parent's cached prefix blocks it could reuse (by token-chain hash), and
     whether any of them was BlockRemoved (a) between parent end and child submission, (b) while the child waited
     (child submission .. child first token). Directly measured from events + ledger + token ids (tier D)."""
@@ -161,10 +161,15 @@ def parent_eviction_join(run: Path) -> dict:
         ts = [t for h in shared for t in removed_at.get(h, ())]
         if any(pe <= t < cs for t in ts):
             before += 1
+            outcome = "before"
         elif any(cs <= t < cf for t in ts):
             queued += 1
+            outcome = "queued"
         else:
             intact += 1
+            outcome = "intact"
+        if detail is not None:  # per-request records for the H2a predictor (scripts/e15_h2a.py)
+            detail.append({"rid": rid, "parent": p, "outcome": outcome, "shared_blocks": len(shared)})
     return {"dep_joined": n, "dep_evicted_before_submit": before, "dep_evicted_while_queued": queued,
             "dep_prefix_intact": intact}
 
