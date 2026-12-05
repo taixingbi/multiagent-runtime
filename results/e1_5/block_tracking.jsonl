@@ -689,3 +689,51 @@
 {"et": "2026-12-05 09:43:53 ET", "event": "manifest_done", "manifest": "B05_confirm", "utc": "2026-12-05T14:43:53+00:00"}
 {"block": "B06", "et": "2026-12-05 09:44:42 ET", "event": "manifest_start", "manifest": "B06", "pending": 24, "server": "S-obs", "utc": "2026-12-05T14:44:42+00:00"}
 {"attempt": 1, "block": "B06", "et": "2026-12-05 09:44:42 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-app_s721", "utc": "2026-12-05T14:44:42+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 09:49:02 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-app_s721", "utc": "2026-12-05T14:49:02+00:00", "wall_s": 259.3}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 09:49:02 ET", "event": "run_start", "run": "B06_WLA_token_budget-black_s721", "utc": "2026-12-05T14:49:02+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 09:53:27 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_token_budget-black_s721", "utc": "2026-12-05T14:53:27+00:00", "wall_s": 265.1}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 09:53:27 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-noprio_s721", "utc": "2026-12-05T14:53:27+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 09:57:45 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-noprio_s721", "utc": "2026-12-05T14:57:45+00:00", "wall_s": 258.6}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 09:57:45 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-noage_s721", "utc": "2026-12-05T14:57:45+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:02:01 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-noage_s721", "utc": "2026-12-05T15:02:01+00:00", "wall_s": 256.0}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:02:01 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-app_s731", "utc": "2026-12-05T15:02:01+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:07:20 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-app_s731", "utc": "2026-12-05T15:07:20+00:00", "wall_s": 318.7}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:07:20 ET", "event": "run_start", "run": "B06_WLM_token_budget-black_s731", "utc": "2026-12-05T15:07:20+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:12:40 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_token_budget-black_s731", "utc": "2026-12-05T15:12:40+00:00", "wall_s": 320.0}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:12:40 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-noprio_s731", "utc": "2026-12-05T15:12:40+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:17:59 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-noprio_s731", "utc": "2026-12-05T15:17:59+00:00", "wall_s": 319.0}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:17:59 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-noage_s731", "utc": "2026-12-05T15:17:59+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:23:22 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-noage_s731", "utc": "2026-12-05T15:23:22+00:00", "wall_s": 322.9}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:23:22 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-app_s722", "utc": "2026-12-05T15:23:22+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:28:10 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-app_s722", "utc": "2026-12-05T15:28:10+00:00", "wall_s": 287.8}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:28:10 ET", "event": "run_start", "run": "B06_WLA_token_budget-black_s722", "utc": "2026-12-05T15:28:10+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:32:55 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_token_budget-black_s722", "utc": "2026-12-05T15:32:55+00:00", "wall_s": 285.6}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:32:55 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-noprio_s722", "utc": "2026-12-05T15:32:55+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:37:41 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-noprio_s722", "utc": "2026-12-05T15:37:41+00:00", "wall_s": 285.6}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:37:41 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-noage_s722", "utc": "2026-12-05T15:37:41+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:42:28 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-noage_s722", "utc": "2026-12-05T15:42:28+00:00", "wall_s": 286.7}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:42:28 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-app_s732", "utc": "2026-12-05T15:42:28+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:47:26 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-app_s732", "utc": "2026-12-05T15:47:26+00:00", "wall_s": 298.8}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:47:26 ET", "event": "run_start", "run": "B06_WLM_token_budget-black_s732", "utc": "2026-12-05T15:47:26+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:52:18 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_token_budget-black_s732", "utc": "2026-12-05T15:52:18+00:00", "wall_s": 292.0}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:52:18 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-noprio_s732", "utc": "2026-12-05T15:52:18+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:57:13 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-noprio_s732", "utc": "2026-12-05T15:57:13+00:00", "wall_s": 294.5}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 10:57:13 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-noage_s732", "utc": "2026-12-05T15:57:13+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:02:08 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-noage_s732", "utc": "2026-12-05T16:02:08+00:00", "wall_s": 295.5}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:02:08 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-app_s723", "utc": "2026-12-05T16:02:08+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:06:31 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-app_s723", "utc": "2026-12-05T16:06:31+00:00", "wall_s": 262.7}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:06:31 ET", "event": "run_start", "run": "B06_WLA_token_budget-black_s723", "utc": "2026-12-05T16:06:31+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:10:53 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_token_budget-black_s723", "utc": "2026-12-05T16:10:53+00:00", "wall_s": 262.3}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:10:53 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-noprio_s723", "utc": "2026-12-05T16:10:53+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:15:17 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-noprio_s723", "utc": "2026-12-05T16:15:17+00:00", "wall_s": 263.7}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:15:17 ET", "event": "run_start", "run": "B06_WLA_workflow_aware-noage_s723", "utc": "2026-12-05T16:15:17+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:19:40 ET", "event": "run_done", "rc": 0, "run": "B06_WLA_workflow_aware-noage_s723", "utc": "2026-12-05T16:19:40+00:00", "wall_s": 262.8}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:19:40 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-app_s733", "utc": "2026-12-05T16:19:40+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:24:16 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-app_s733", "utc": "2026-12-05T16:24:16+00:00", "wall_s": 275.6}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:24:16 ET", "event": "run_start", "run": "B06_WLM_token_budget-black_s733", "utc": "2026-12-05T16:24:16+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:28:47 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_token_budget-black_s733", "utc": "2026-12-05T16:28:47+00:00", "wall_s": 271.5}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:28:47 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-noprio_s733", "utc": "2026-12-05T16:28:47+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:33:16 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-noprio_s733", "utc": "2026-12-05T16:33:16+00:00", "wall_s": 269.3}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:33:16 ET", "event": "run_start", "run": "B06_WLM_workflow_aware-noage_s733", "utc": "2026-12-05T16:33:16+00:00"}
+{"attempt": 1, "block": "B06", "et": "2026-12-05 11:37:46 ET", "event": "run_done", "rc": 0, "run": "B06_WLM_workflow_aware-noage_s733", "utc": "2026-12-05T16:37:46+00:00", "wall_s": 269.6}
+{"et": "2026-12-05 11:37:46 ET", "event": "manifest_done", "manifest": "B06", "utc": "2026-12-05T16:37:46+00:00"}

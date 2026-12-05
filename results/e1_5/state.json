@@ -8,7 +8,7 @@
   "B02"
  ],
  "next_block": "B03 (72 runs, S-obs) -> B04 -> G-E1.5A -> B05 -> B06 -> R -> B07",
- "gpu_held": true,
+ "gpu_held": false,
  "current_serving": "S-cap-hi (B02 end; B03 segment restarts to S-obs)",
  "rules": [
   "no push",
@@ -18,10 +18,5 @@
   "restore S-orig at end"
  ],
  "resume": "read docs/e1_5/progress.md and docs/e1_5/execution_plan.md; continue with next_block",
- "current": {
-  "manifest": "B06",
-  "run": "B06_WLA_workflow_aware-app_s721",
-  "attempt": 1,
-  "since_et": "2026-12-05 09:44:42 ET"
- }
+ "current": null
 }
