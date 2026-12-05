@@ -5,7 +5,7 @@
   {
    "label": "external: MultiAgentFailBench P16.1 node-1 lane",
    "released_when_file_contains": {
-    "path": "/Users/h/Documents/paper/platform1-multiAgentFailBench/multiagentfailbench/results/tables/p16_1/queue_n1.jsonl",
+    "path": "/Users/h/Desktop/paper/platform1-multiAgentFailBench/multiagentfailbench/results/tables/p16_1/queue_n1.jsonl",
     "text": "\"queue\":\"done\""
    },
    "blocking_failed_marker": "\"queue\":\"failed\"",

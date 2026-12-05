@@ -1,0 +1,63 @@
+2026-12-04 22:23:36 ET PREFLIGHT FAILED for B02_len600 (S-obs)
+{
+ "utc": "2026-12-05T03:23:33+00:00",
+ "mode": "S-obs",
+ "P1_idle": {
+  "pass": false,
+  "external_occupants": [
+   {
+    "occupant": "external: MultiAgentFailBench P16.1 node-1 lane",
+    "marker_released": false,
+    "marker_failed": false,
+    "local_processes": 0
+   }
+  ],
+  "running_waiting_samples": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "P2_serving": {
+  "pass": true,
+  "pid": "15095",
+  "n_vllm_procs": 1,
+  "gpu_compute_pids": [
+   "15153"
+  ],
+  "expected_mode": "S-obs",
+  "detected_mode": "S-obs",
+  "args_match": true,
+  "version": "0.17.1",
+  "models": [
+   "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "dev_mode": "VLLM_SERVER_DEV_MODE=1",
+  "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading"
+ },
+ "P3_scope": {
+  "pass": true,
+  "endpoint_is_node1": true,
+  "aws_code_hits": []
+ },
+ "P4_manifests": {
+  "pass": true,
+  "sha_mismatch": [],
+  "regeneration_drift": [],
+  "manifests": 10,
+  "runs": 166
+ },
+ "P5_repo": {
+  "pass": false,
+  "tests": "  Caused by: No such file or directory (os error 2)",
+  "git_clean": true,
+  "free_gib_local": 29.1,
+  "free_gib_node1": 504.5
+ },
+ "P6_lengths": {
+  "pass": false,
+  "skipped": "P1-P5 not all passing"
+ },
+ "pass": false
+}
