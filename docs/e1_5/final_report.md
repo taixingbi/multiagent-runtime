@@ -1,6 +1,6 @@
 # E1.5 Final Report: KV-Capacity Cliffs, Retention and Admission for Sequential Multi-Agent Workflows
 
-Platform 3, single GPU (gpu-node-1, Qwen2.5-7B-Instruct, vLLM 0.17.1, APC on). Executed 2026-12-04 18:10 ET – 2026-12-05 <END> ET under `approvals/execution/e1_5_authorization.md`. Protocol: `docs/e1_5/protocol.md`. Decisions: `docs/e1_5/decisions.md` (E15-D01 … D<LAST>). Every finding carries an evidence tier: **M** measured, **D** derived from M by a stated formula, **I** inferred.
+Platform 3, single GPU (gpu-node-1, Qwen2.5-7B-Instruct, vLLM 0.17.1, APC on). Executed 2026-12-04 18:10 ET – 2026-12-05 11:50 ET under `approvals/execution/e1_5_authorization.md`. Protocol: `docs/e1_5/protocol.md`. Decisions: `docs/e1_5/decisions.md` (E15-D01 … D28). Every finding carries an evidence tier: **M** measured, **D** derived from M by a stated formula, **I** inferred.
 
 ## Summary
 
@@ -13,7 +13,7 @@ Platform 3, single GPU (gpu-node-1, Qwen2.5-7B-Instruct, vLLM 0.17.1, APC on). E
 | Does dependency delay cut retention (H2)? | **Rejected as stated.** 0 of 2,808 parent prefixes evicted across 0–10 s delays at every pressure | D | fig03; E15-D20 |
 | Does workflow information predict eviction (H2a)? | **Supported.** Leave-one-run-out AUC 0.761 → 0.919 (+0.158; threshold 0.05) | D | §3 |
 | Does a workflow-aware admission controller beat the best baseline (H3)? | **No.** It is below the best tuned baseline on goodput for both workloads. The frozen OR-criterion passes on WL-M only through short-class p95, while goodput drops | M/D | fig04; E15-D26 |
-| How much of the gain survives without telemetry (H4)? | <B06> | M/D | §6 |
+| How much of the gain survives without telemetry (H4)? | **Partly supported.** Without telemetry, the app-aware policy keeps 100% of its WL-A gain over native, but a pure black-box token budget also keeps 98%. Telemetry added nothing to these controllers, so "black-box retains less" is not supported | M/D | §6; E15-D27 |
 
 **Main take-away.** The KV cliff is real, predictable from first principles (pool size / per-workflow footprint), and caused by the recompute of evicted parent prefixes. But under a latency SLO, the binding constraint is decode contention, which arrives *before* the KV cliff. An admission controller that budgets precisely up to KV capacity, as the workflow-aware policy does (and MARS/Basin-style controllers do), therefore loses to simpler controls that hold concurrency below the cliff (a fixed limit, or AIMD on TTFT).
 
@@ -115,7 +115,38 @@ Platform 3, single GPU (gpu-node-1, Qwen2.5-7B-Instruct, vLLM 0.17.1, APC on). E
 
 ## 6. Observability (B06, H4) and ablations
 
-<B06>
+- **Setup.** 24 runs (0 failed) on the B05_confirm seeds, paired with the white-mode and native runs from B05_confirm (`scripts/e15_b06.py`, `results/e1_5/tables/b06.json`).
+  - **App mode** (`workflow_aware-app`): the workflow-aware policy without server telemetry, so without the KV safety valve. Its footprints come from the history profile.
+  - **Black mode** (`token_budget-black`): a token budget that sees only responses. `GuardedClient` blocks every server metric, and footprints are learned from returned token counts.
+  - **Ablations:** workflow_aware without short-class priority (`-noprio`) and without aging (`-noage`), both in white mode.
+- **Retention** is (variant − native) / (white reference − native) on seed-mean goodput. H4 requires ≥ 70% for the app-aware policy, and less for pure black-box.
+
+| Workload | Variant | Goodput (wf/s) | White reference | Retention of gain over native |
+|---|---|---|---|---|
+| WL-A | workflow_aware, app mode | 0.364 | 0.364 | **1.00** (identical on all 3 seeds) |
+| WL-A | token budget, black mode | 0.361 | 0.365 | **0.98** (diff −0.004 [−0.008, 0.000]) |
+| WL-M | workflow_aware, app mode | 0.042 | 0.040 | ill-conditioned (gain over native only +0.014; per seed 2.0 / −1.0 / 0.8) |
+| WL-M | token budget, black mode | 0.044 | 0.046 | ill-conditioned (diff −0.001 [−0.004, 0.004]) |
+
+- **H4 partly supported (tier D).**
+  - The app-aware policy keeps all of its gain on WL-A.
+  - The prediction that pure black-box keeps *less* fails: the black-box token budget keeps 98%.
+  - On WL-M every variant is within 0.002 wf/s of its reference, with CIs spanning 0.
+  - **Tier I reading:** telemetry was never what these controllers relied on. At η = 0.85 the white-mode KV valve (kv_hi = 0.95) never changed a decision; app and white runs are identical on WL-A. Footprints learned from responses are as good as server-side KV numbers. This agrees with §5: the binding constraint is decode contention, which neither KV signal measures.
+- **Ablations (vs white workflow_aware, paired over 3 seeds).**
+
+| Workload | Ablation | Goodput difference | Short-class p95 change |
+|---|---|---|---|
+| WL-A | no class priority | +0.001 [−0.004, 0.008] | — |
+| WL-A | no aging | −0.001 [−0.008, 0.008] | — |
+| WL-M | no class priority | +0.006 [0.000, 0.017] | +2.1% [+0.3%, +3.4%] |
+| WL-M | no aging | +0.007 [0.000, 0.017] | **−36.9% [−69.1%, −2.5%]** |
+
+  - Neither component adds goodput.
+  - Short-first priority is worth only about 2% of short p95.
+  - Aging is harmful under this overload. Queueing delay exceeds age_s = 20 s, so aging promotes long workflows ahead of short ones (the FIFO degradation in E15-D24). Removing it is the only variant that improves anything, and only short p95.
+  - Every class completes 100% in every variant, so no class is starved.
+- **Limitation.** The black mode here is simulated by blocking telemetry in the client. It says nothing about any managed service (protocol §9).
 
 ## 7. Statistics
 
@@ -129,6 +160,8 @@ Platform 3, single GPU (gpu-node-1, Qwen2.5-7B-Instruct, vLLM 0.17.1, APC on). E
   - H2 rejected as stated.
   - H1b not supported.
   - H3 not supported in practice. The WL-M technical pass is disclosed.
+  - H4 only partly supported: pure black-box retains as much as app-aware, because telemetry was not what the controllers relied on.
+  - The aging component of the workflow-aware policy is harmful under overload (B06 ablation).
 - **Model and system scope.** One model, one GPU, one vLLM version, synthetic documents. The prompts are the MAFB v1 templates, and every stage has a fixed 64-token output except where B02 varies it.
 - **Closed-loop delay test.** The B03 closed-loop design cannot separate dependency delay from load when arrivals continue during gaps.
 - **Rules and criteria written or exposed after data.**
@@ -157,9 +190,25 @@ Platform 3, single GPU (gpu-node-1, Qwen2.5-7B-Instruct, vLLM 0.17.1, APC on). E
   - `scripts/e15_b02_onsets.py`: onsets;
   - `scripts/e15_h2a.py`: the H2a predictor;
   - `scripts/e15_openloop.py`: goodput and paired comparisons;
+  - `scripts/e15_b06.py`: H4 retention and ablations;
   - `scripts/e15_figures.py`: figures and their CSV tables.
 - **Serving modes:** `src/e15/serving.py`. Runner: `scripts/e15_run_block.py`. Orchestrator: `scripts/e15_segment.sh`.
 
 ## 11. Gate G-E1.5
 
-<GATE>
+**Verdict: PASS (2026-12-05 11:50 ET).** Hypothesis outcomes are reported as results, negative ones included (protocol §11); they do not decide the gate.
+
+| Criterion | Status | Evidence |
+|---|---|---|
+| Every frozen block complete | **Yes.** B00–B06, R and B07 done. 353 runs: 288 confirmatory, 49 pilot, 16 diagnostic; 0 failed, 0 retries after the B01 resume | `progress.md`, `run_index.jsonl`, `block_tracking.jsonl` |
+| Telemetry validated before use | **Yes.** G-T: observability overhead ≤ 1.4% on throughput; 0 KV-event sequence gaps in every run | `telemetry_validation.md`, E15-D12/D13 |
+| Every confirmatory manifest frozen before its data | **Yes**, with sha256. Post-data rules (onset definitions) and the weak OR criterion are disclosed | `configs/e1_5/manifest_index.json`, §8 |
+| E1 read-only | **Yes.** No file under `results/e1/` or `docs/e1_*.md` changed since the first E1.5 commit (`9ed29bf`). Shared files changed: `pyproject.toml`/`uv.lock` (analysis dependencies), `.gitignore`, `README.md`, and the occupancy-marker path (E15-D16, D25) | `git diff 9ed29bf~1 HEAD` |
+| Single GPU, scope respected | **Yes.** gpu-node-1 only; no gpu-node-2, AWS or Bedrock; no vLLM source, driver, OS or network change; no E2 work; nothing pushed | preflight P3 in every block |
+| Original serving restored | **Yes.** Original command relaunched 11:39 ET; preflight S-orig PASS P1–P6, args_match true; GPU released | E15-D28, `results/e1_5/preflight/R_restore_S-orig.json` |
+| Tests pass, tree clean | **Yes.** 31 passed (restore preflight P5) | — |
+| Progress, timing and decisions complete | **Yes.** Per-block start/end, ETA vs actual, GPU minutes; decisions E15-D01 … D28 | `progress.md`, `decisions.md` |
+
+- **Totals.** Clock time 2026-12-04 18:10 → 2026-12-05 11:50 ET: 17 h 40 min. GPU run time: 14.9 h (sum of run wall times).
+- **Deviations:** listed in §8. None changes a verdict.
+- **Not done (outside the authorization):** no push, no E2 design or runs. Whether to proceed to E2 is the owner's decision.
