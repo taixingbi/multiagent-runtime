@@ -259,3 +259,4 @@ ready
 {"name": "B03_WLI_high_c20_gap0_r3_s571", "wall_s": 146.3, "kv_events": {"batches": 541, "seq_first": 37062, "seq_last": 37602, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 38354, "blocks_removed": 33712, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 {"name": "B03_WLI_high_c20_gap5_r3_s572", "wall_s": 171.65, "kv_events": {"batches": 608, "seq_first": 37603, "seq_last": 38210, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 38373, "blocks_removed": 33732, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 2026-12-05 03:28:12 ET done B03
+2026-12-05 03:28:12 ET segment complete: B03
