@@ -69,7 +69,28 @@ def manifests() -> dict[str, dict]:
                         "note": "frozen 2026-12-04 from the B01 pilot (E15-D14): 5 points bracketing each cliff, "
                                 "3 seeds, repetition-major order; plus E1-style single waves for H1b"}
     m.update(b02())
+    m["B03"] = b03()
     return m
+
+
+def b03() -> dict:
+    """B03 dependency delay (H2, E15-D18). WL-A on S-obs; pressure from B01_confirm (onset c* = 21):
+    low c=8 (peak KV < 0.5), med c=16 (peak KV ~0.76, no evictions), high c=20 (just below the cliff, no evictions at
+    gap 0). Delay = sleep between a parent's end and its child's submission. WL-I: matched independent requests."""
+    runs, s = [], 500
+    press = {"low": 8, "med": 16, "high": 20}
+    for rep in range(3):
+        for p, c in press.items():
+            for g in (0, 0.5, 1, 2, 5, 10):
+                s += 1
+                runs.append(r(f"B03_WLA_{p}_c{c}_gap{g}_r{rep + 1}_s{s}", stage="confirm", workload="WL-A",
+                              concurrency=c, gap=g, seed=s, kv_events=True))
+            for g in (0, 5):
+                s += 1
+                runs.append(r(f"B03_WLI_{p}_c{c}_gap{g}_r{rep + 1}_s{s}", stage="confirm", workload="WL-I",
+                              concurrency=c, gap=g, seed=s, kv_events=True))
+    return {"block": "B03", "stage": "confirm", "server": "S-obs", "runs": runs,
+            "note": "frozen 2026-12-05 (E15-D18): pressure levels from B01_confirm; repetition-major order"}
 
 
 def b02() -> dict[str, dict]:
@@ -113,7 +134,7 @@ def b01_confirm() -> list[dict]:
 
 
 ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm", "B02_len600", "B02_out256", "B02_cap050",
-         "B02_cap075", "B02_caphi"]
+         "B02_cap075", "B02_caphi", "B03"]
 
 
 def dump(man: dict) -> str:

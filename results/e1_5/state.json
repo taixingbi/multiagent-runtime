@@ -1,14 +1,15 @@
 {
  "experiment": "E1.5",
- "updated_et": "2026-12-04 22:30 ET",
+ "updated_et": "2026-12-05 01:40 ET",
  "blocks_done": [
   "B00",
   "B00-I",
-  "B01"
+  "B01",
+  "B02"
  ],
- "next_block": "B02 (segment: B02_len600 B02_out256 [S-obs] -> B02_cap050 -> B02_cap075 -> B02_caphi; then back to S-obs for B03)",
+ "next_block": "B03 (72 runs, S-obs) -> B04 -> G-E1.5A -> B05 -> B06 -> R -> B07",
  "gpu_held": false,
- "current_serving": "S-obs",
+ "current_serving": "S-cap-hi (B02 end; B03 segment restarts to S-obs)",
  "rules": [
   "no push",
   "no E2",
