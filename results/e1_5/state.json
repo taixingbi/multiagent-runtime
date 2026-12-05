@@ -1,6 +1,6 @@
 {
  "experiment": "E1.5",
- "updated_et": "2026-12-05 01:40 ET",
+ "updated_et": "2026-12-05 01:17 ET",
  "blocks_done": [
   "B00",
   "B00-I",
@@ -8,7 +8,7 @@
   "B02"
  ],
  "next_block": "B03 (72 runs, S-obs) -> B04 -> G-E1.5A -> B05 -> B06 -> R -> B07",
- "gpu_held": false,
+ "gpu_held": true,
  "current_serving": "S-cap-hi (B02 end; B03 segment restarts to S-obs)",
  "rules": [
   "no push",
@@ -18,5 +18,10 @@
   "restore S-orig at end"
  ],
  "resume": "read docs/e1_5/progress.md and docs/e1_5/execution_plan.md; continue with next_block",
- "current": null
+ "current": {
+  "manifest": "B03",
+  "run": "B03_WLA_low_c8_gap0_r1_s501",
+  "attempt": 1,
+  "since_et": "2026-12-05 01:18:10 ET"
+ }
 }

@@ -351,3 +351,5 @@
 {"attempt": 1, "block": "B02", "et": "2026-12-05 01:10:22 ET", "event": "run_start", "run": "B02_caphi_WLA_c40_r3_s475", "utc": "2026-12-05T06:10:22+00:00"}
 {"attempt": 1, "block": "B02", "et": "2026-12-05 01:15:30 ET", "event": "run_done", "rc": 0, "run": "B02_caphi_WLA_c40_r3_s475", "utc": "2026-12-05T06:15:30+00:00", "wall_s": 308.1}
 {"et": "2026-12-05 01:15:30 ET", "event": "manifest_done", "manifest": "B02_caphi", "utc": "2026-12-05T06:15:30+00:00"}
+{"block": "B03", "et": "2026-12-05 01:18:10 ET", "event": "manifest_start", "manifest": "B03", "pending": 72, "server": "S-obs", "utc": "2026-12-05T06:18:10+00:00"}
+{"attempt": 1, "block": "B03", "et": "2026-12-05 01:18:10 ET", "event": "run_start", "run": "B03_WLA_low_c8_gap0_r1_s501", "utc": "2026-12-05T06:18:10+00:00"}

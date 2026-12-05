@@ -184,3 +184,4 @@ ready
 (APIServer pid=51925) INFO 12-05 01:17:35 [utils.py:238] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct', 'enable_prompt_tokens_details': True, 'host': '0.0.0.0', 'model': 'Qwen/Qwen2.5-7B-Instruct', 'dtype': 'float16', 'max_model_len': 4096, 'gpu_memory_utilization': 0.8, 'enable_prefix_caching': True, 'kv_cache_metrics': True, 'kv_events_config': KVEventsConfig(enable_kv_cache_events=
 (EngineCore_DP0 pid=52037) INFO 12-05 01:17:47 [kv_cache_utils.py:1314] GPU KV cache size: 74,592 tokens
 2026-12-05 01:17:58 ET restarted into S-obs: (EngineCore_DP0 pid=52037) INFO 12-05 01:17:47 [kv_cache_utils.py:1314] GPU KV cache size: 74,592 tokens
+2026-12-05 01:18:08 ET start B03 (S-obs)
