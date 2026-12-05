@@ -176,3 +176,11 @@ ready
 {"name": "B02_caphi_WLA_c40_r3_s475", "wall_s": 295.79, "kv_events": {"batches": 725, "seq_first": 8491, "seq_last": 9215, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 76897, "blocks_removed": 69507, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 2026-12-05 01:15:30 ET done B02_caphi
 2026-12-05 01:15:30 ET segment complete: B02_len600 B02_out256 B02_cap050 B02_cap075 B02_caphi
+2026-12-05 01:17:27 ET restart: S-cap-hi -> S-obs
+running=0 waiting=0 external_occupant_procs=0
+15 MiB
+started
+ready
+(APIServer pid=51925) INFO 12-05 01:17:35 [utils.py:238] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct', 'enable_prompt_tokens_details': True, 'host': '0.0.0.0', 'model': 'Qwen/Qwen2.5-7B-Instruct', 'dtype': 'float16', 'max_model_len': 4096, 'gpu_memory_utilization': 0.8, 'enable_prefix_caching': True, 'kv_cache_metrics': True, 'kv_events_config': KVEventsConfig(enable_kv_cache_events=
+(EngineCore_DP0 pid=52037) INFO 12-05 01:17:47 [kv_cache_utils.py:1314] GPU KV cache size: 74,592 tokens
+2026-12-05 01:17:58 ET restarted into S-obs: (EngineCore_DP0 pid=52037) INFO 12-05 01:17:47 [kv_cache_utils.py:1314] GPU KV cache size: 74,592 tokens
