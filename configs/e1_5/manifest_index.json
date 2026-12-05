@@ -48,6 +48,12 @@
    "sha256": "96baa9ab122941331e959427305af2941a8b76ff36ecce16b919ba5993da500c",
    "stage": "confirm"
   },
+  "B04.json": {
+   "runs": 30,
+   "server": "S-obs",
+   "sha256": "e354b7932cec23275baca95f7f30d28e61f798c12069d231222b334a4d4d88b8",
+   "stage": "confirm"
+  },
   "GT_events.json": {
    "runs": 3,
    "server": "S-obs",
@@ -78,6 +84,7 @@
   "B02_cap050",
   "B02_cap075",
   "B02_caphi",
-  "B03"
+  "B03",
+  "B04"
  ]
 }

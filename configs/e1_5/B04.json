@@ -1,0 +1,281 @@
+{
+ "block": "B04",
+ "note": "frozen 2026-12-05 (E15-D19) before any B03 or B04 data was analysed; repetition-major order",
+ "runs": [
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short25_c16_r1_s601",
+   "seed": 601,
+   "short_slots": 4,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short50_c16_r1_s602",
+   "seed": 602,
+   "short_slots": 8,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short75_c16_r1_s603",
+   "seed": 603,
+   "short_slots": 12,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short100_c16_r1_s604",
+   "seed": 604,
+   "short_slots": 16,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short25_c24_r1_s605",
+   "seed": 605,
+   "short_slots": 6,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short50_c24_r1_s606",
+   "seed": 606,
+   "short_slots": 12,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short75_c24_r1_s607",
+   "seed": 607,
+   "short_slots": 18,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short100_c24_r1_s608",
+   "seed": 608,
+   "short_slots": 24,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 8,
+   "name": "B04_iso_WLA_long_c1_r1_s609",
+   "seed": 609,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 8,
+   "name": "B04_iso_WLM_short_c1_r1_s610",
+   "seed": 610,
+   "short_slots": 1,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short25_c16_r2_s611",
+   "seed": 611,
+   "short_slots": 4,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short50_c16_r2_s612",
+   "seed": 612,
+   "short_slots": 8,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short75_c16_r2_s613",
+   "seed": 613,
+   "short_slots": 12,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short100_c16_r2_s614",
+   "seed": 614,
+   "short_slots": 16,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short25_c24_r2_s615",
+   "seed": 615,
+   "short_slots": 6,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short50_c24_r2_s616",
+   "seed": 616,
+   "short_slots": 12,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short75_c24_r2_s617",
+   "seed": 617,
+   "short_slots": 18,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short100_c24_r2_s618",
+   "seed": 618,
+   "short_slots": 24,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 8,
+   "name": "B04_iso_WLA_long_c1_r2_s619",
+   "seed": 619,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 8,
+   "name": "B04_iso_WLM_short_c1_r2_s620",
+   "seed": 620,
+   "short_slots": 1,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short25_c16_r3_s621",
+   "seed": 621,
+   "short_slots": 4,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short50_c16_r3_s622",
+   "seed": 622,
+   "short_slots": 8,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short75_c16_r3_s623",
+   "seed": 623,
+   "short_slots": 12,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 16,
+   "kv_events": true,
+   "name": "B04_WLM_short100_c16_r3_s624",
+   "seed": 624,
+   "short_slots": 16,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short25_c24_r3_s625",
+   "seed": 625,
+   "short_slots": 6,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short50_c24_r3_s626",
+   "seed": 626,
+   "short_slots": 12,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short75_c24_r3_s627",
+   "seed": 627,
+   "short_slots": 18,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 24,
+   "kv_events": true,
+   "name": "B04_WLM_short100_c24_r3_s628",
+   "seed": 628,
+   "short_slots": 24,
+   "stage": "confirm",
+   "workload": "WL-M"
+  },
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 8,
+   "name": "B04_iso_WLA_long_c1_r3_s629",
+   "seed": 629,
+   "stage": "confirm",
+   "workload": "WL-A"
+  },
+  {
+   "concurrency": 1,
+   "kv_events": true,
+   "n": 8,
+   "name": "B04_iso_WLM_short_c1_r3_s630",
+   "seed": 630,
+   "short_slots": 1,
+   "stage": "confirm",
+   "workload": "WL-M"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "confirm"
+}

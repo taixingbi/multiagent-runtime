@@ -70,7 +70,27 @@ def manifests() -> dict[str, dict]:
                                 "3 seeds, repetition-major order; plus E1-style single waves for H1b"}
     m.update(b02())
     m["B03"] = b03()
+    m["B04"] = b04()
     return m
+
+
+def b04() -> dict:
+    """B04 class interference (E15-D19). WL-M on S-obs: short-class share {25, 50, 75, 100}% of client slots x load
+    c in {16, 24} x 3 seeds (0% short = WL-A, already in B01_confirm at c = 16 and 24); isolated c = 1 references for
+    each class x 3 (SLO basis, protocol 4)."""
+    runs, s = [], 600
+    for rep in range(3):
+        for c in (16, 24):
+            for pct in (25, 50, 75, 100):
+                s += 1
+                runs.append(r(f"B04_WLM_short{pct}_c{c}_r{rep + 1}_s{s}", stage="confirm", workload="WL-M",
+                              concurrency=c, short_slots=c * pct // 100, seed=s, kv_events=True))
+        for wl, extra, tag in (("WL-A", {}, "WLA_long"), ("WL-M", {"short_slots": 1}, "WLM_short")):
+            s += 1
+            runs.append(r(f"B04_iso_{tag}_c1_r{rep + 1}_s{s}", stage="confirm", workload=wl, concurrency=1, n=8,
+                          seed=s, kv_events=True, **extra))
+    return {"block": "B04", "stage": "confirm", "server": "S-obs", "runs": runs,
+            "note": "frozen 2026-12-05 (E15-D19) before any B03 or B04 data was analysed; repetition-major order"}
 
 
 def b03() -> dict:
@@ -134,7 +154,7 @@ def b01_confirm() -> list[dict]:
 
 
 ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm", "B02_len600", "B02_out256", "B02_cap050",
-         "B02_cap075", "B02_caphi", "B03"]
+         "B02_cap075", "B02_caphi", "B03", "B04"]
 
 
 def dump(man: dict) -> str:
