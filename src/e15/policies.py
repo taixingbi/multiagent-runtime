@@ -217,10 +217,48 @@ class AdaptiveAIMD(Policy):
         return pending[: max(0, room)], []
 
 
-POLICIES = {p.name: p for p in (Native, FixedLimit, TokenBudget, KVThreshold, AdaptiveAIMD)}
+class WorkflowAware(Policy):
+    """Policy 6, designed at G-E1.5A from validated findings (E15-D21):
+
+    * H1 (B02, supported): the cliff begins when the summed resident footprint of in-flight workflows exceeds the KV
+      pool; a workflow's footprint is its final (verifier) prompt + output, because each child prompt extends its
+      parent's cached prefix. So admission is a footprint budget against a known pool: `pool_tokens` comes from
+      history (earlier runs), never from the current server, so the policy runs in app mode.
+    * H2 (B03, rejected): dependency delay by itself does not evict parents, so no delay term is used.
+    * Class awareness (B04): short workflows are admitted ahead of long ones and may backfill around a long head that
+      does not fit; a workflow waiting longer than `age_s` is served first and blocks backfill (no starvation).
+    * White mode only: if measured KV usage >= `kv_hi`, nothing is admitted (safety against estimate error).
+
+    Params: pool_tokens, eta (target fill, <= 1), age_s, kv_hi (white, optional)."""
+
+    name = "workflow_aware"
+    needs = frozenset({"app"})
+
+    def decide(self, pending, obs):
+        cap = self.params["eta"] * self.params["pool_tokens"]
+        used = sum(est_tokens(w, obs) for w in obs.running)
+        kv_hi = self.params.get("kv_hi")
+        if kv_hi is not None and obs.server and (obs.server.get("kv") or 0) >= kv_hi and obs.running:
+            return [], []
+        age = self.params.get("age_s", 30.0)
+        aged = [w for w in pending if obs.now - w.arrival >= age]
+        rest = [w for w in pending if obs.now - w.arrival < age]
+        order = aged + [w for w in rest if w.cls == "short"] + [w for w in rest if w.cls != "short"]
+        admit = []
+        for w in order:
+            f = est_tokens(w, obs)
+            if used + f <= cap or (not obs.running and not admit):
+                admit.append(w)
+                used += f
+            elif w in aged:
+                break  # reserve room for the aged head: no backfill past it
+        return admit, []
+
+
+POLICIES = {p.name: p for p in (Native, FixedLimit, TokenBudget, KVThreshold, AdaptiveAIMD, WorkflowAware)}
 
 
 def make_policy(name: str, mode: str, params: dict) -> Policy:
     if name not in POLICIES:
-        raise KeyError(f"unknown policy {name}; workflow-aware policy is added after G-E1.5A")
+        raise KeyError(f"unknown policy {name}")
     return POLICIES[name](mode, **params)

@@ -125,7 +125,7 @@ def test_black_mode_has_no_app_estimates(tmp_path):
 
 
 def _obs(running, **kw):
-    return Observation("white", time.time(), kw.pop("client", ClientStats()), running, **kw)
+    return Observation("white", kw.pop("now", time.time()), kw.pop("client", ClientStats()), running, **kw)
 
 
 def test_token_budget_and_threshold_and_aimd():
@@ -142,7 +142,7 @@ def test_token_budget_and_threshold_and_aimd():
     ai.on_request_end(None, 0, 100, _obs([]))
     assert ai.limit == pytest.approx(4.25)
     with pytest.raises(KeyError):
-        make_policy("workflow_aware", "white", {})
+        make_policy("no_such_policy", "white", {})
 
 
 def test_client_stats_learns_footprint_by_class():
@@ -209,3 +209,25 @@ def test_steady_state_window():
     wfs = [{"arrival": float(i), "t_end": float(i) + 10, "status": "completed"} for i in range(30)]
     s = an.steady_state(wfs, c=5)
     assert s["ss_window_s"] == 29 - 14 and s["ss_completions"] == 15  # ends 15..29 fall in (14, 29]
+
+
+def test_workflow_aware_priority_backfill_aging_and_leakage():
+    from e15.policies import WorkflowAware
+
+    w = lambda i, cls, est, t=0.0: WfInfo(str(i), cls, t, est, 64)
+    p = WorkflowAware("app", pool_tokens=10_000, eta=1.0, age_s=30)
+    running = [w(0, "long", [4000])]
+    # long head does not fit (4,064 + 6,064 > 10k); a later short backfills
+    adm, _ = p.decide([w(1, "long", [6000], 5.0), w(2, "short", [700], 6.0)], _obs(running, now=10.0))
+    assert [x.wid for x in adm] == ["2"]
+    # once the long head is aged it is served first and blocks backfill
+    adm, _ = p.decide([w(1, "long", [6000], 0.0), w(2, "short", [700], 6.0)], _obs(running, now=31.0))
+    assert adm == []
+    # progress guarantee when idle
+    adm, _ = p.decide([w(1, "long", [20000])], _obs([], now=1.0))
+    assert [x.wid for x in adm] == ["1"]
+    # white safety valve
+    pw = WorkflowAware("white", pool_tokens=10_000, eta=1.0, kv_hi=0.9)
+    assert pw.decide([w(2, "short", [700])], _obs(running, server={"kv": 0.95}))[0] == []
+    with pytest.raises(LeakError):
+        WorkflowAware("black", pool_tokens=1, eta=1.0)
