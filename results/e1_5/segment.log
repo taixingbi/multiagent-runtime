@@ -456,3 +456,4 @@ ready
 {"name": "B06_WLM_workflow_aware-noprio_s733", "wall_s": 251.53, "kv_events": {"batches": 2175, "seq_first": 233061, "seq_last": 235235, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 53972, "blocks_removed": 49365, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 332, "incomplete_pending": 0, "rejected": 0} 
 {"name": "B06_WLM_workflow_aware-noage_s733", "wall_s": 252.52, "kv_events": {"batches": 2181, "seq_first": 235236, "seq_last": 237416, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 53971, "blocks_removed": 49366, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 332, "incomplete_pending": 0, "rejected": 0} 
 2026-12-05 11:37:46 ET done B06
+2026-12-05 11:37:46 ET segment complete: B06
