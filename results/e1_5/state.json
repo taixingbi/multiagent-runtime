@@ -1,13 +1,14 @@
 {
  "experiment": "E1.5",
- "updated_et": "2026-12-04 18:26 ET",
+ "updated_et": "2026-12-04 22:30 ET",
  "blocks_done": [
   "B00",
-  "B00-I"
+  "B00-I",
+  "B01"
  ],
- "next_block": "B01 (preflight S-orig -> GT_orig -> restart S-obs -> GT_obs -> G-T -> B01_pilot)",
+ "next_block": "B02 (segment: B02_len600 B02_out256 [S-obs] -> B02_cap050 -> B02_cap075 -> B02_caphi; then back to S-obs for B03)",
  "gpu_held": false,
- "current_serving": "S-orig (pid 1835, original command, unchanged since E1 restore)",
+ "current_serving": "S-obs",
  "rules": [
   "no push",
   "no E2",
