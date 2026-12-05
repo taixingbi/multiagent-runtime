@@ -72,7 +72,38 @@ def manifests() -> dict[str, dict]:
     m["B03"] = b03()
     m["B04"] = b04()
     m["B05_rate"] = b05_rate()
+    m["B05_tune"] = b05_tune()
     return m
+
+
+POOL = 74592  # S-obs KV pool, tokens (4,662 blocks x 16)
+B05_WL = {"WL-A": {"rate": 0.8, "short_frac": 0.0}, "WL-M": {"rate": 1.4, "short_frac": 0.5}}  # E15-D23
+B05_GRID = {  # frozen in docs/e1_5/gate_e15a.md before any tuning data: 2 values per tunable policy
+    "fixed": [{"limit": 16}, {"limit": 20}],
+    "token_budget": [{"budget": round(0.85 * POOL)}, {"budget": POOL}],
+    "kv_threshold": [{"theta": 0.80}, {"theta": 0.90}],
+    "aimd": [{"ttft_target_ms": 1000, "start": 8}, {"ttft_target_ms": 2000, "start": 8}],
+    "workflow_aware": [{"pool_tokens": POOL, "eta": 0.85, "age_s": 20, "kv_hi": 0.95},
+                       {"pool_tokens": POOL, "eta": 1.0, "age_s": 20, "kv_hi": 0.95}],
+}
+
+
+def ol(name, wl, policy, params, seed, stage, obs="white"):
+    return r(name, stage=stage, workload=wl, loop="open", duration=240, drain_cap=120, policy=policy,
+             policy_args=params, obs=obs, profile="configs/e1_5/profile_hist.json", seed=seed, kv_events=True,
+             **B05_WL[wl])
+
+
+def b05_tune() -> dict:
+    """Equal tuning budget (E15-D22/D23): each tunable policy x 2 values x 2 workloads on one pilot seed per workload
+    (same arrival trace for every policy)."""
+    runs = []
+    for wl, seed in (("WL-A", 711), ("WL-M", 712)):
+        for pol, vals in B05_GRID.items():
+            for i, v in enumerate(vals):
+                runs.append(ol(f"B05t_{wl.replace('-', '')}_{pol}_v{i}_s{seed}", wl, pol, v, seed, "pilot"))
+    return {"block": "B05", "stage": "pilot", "server": "S-obs", "runs": runs,
+            "note": "tuning, frozen 2026-12-05 (E15-D23); best value per policy and workload by pilot goodput"}
 
 
 def b05_rate() -> dict:
@@ -170,7 +201,7 @@ def b01_confirm() -> list[dict]:
 
 
 ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm", "B02_len600", "B02_out256", "B02_cap050",
-         "B02_cap075", "B02_caphi", "B03", "B04", "B05_rate"]
+         "B02_cap075", "B02_caphi", "B03", "B04", "B05_rate", "B05_tune"]
 
 
 def dump(man: dict) -> str:
@@ -184,7 +215,10 @@ def main() -> None:
     idx_p = OUT / "manifest_index.json"
     idx = json.loads(idx_p.read_text()) if idx_p.exists() else {"order": [], "files": {}}
     names = [x["name"] for k in ORDER for x in ms[k]["runs"]]
-    seeds = [x["seed"] for k in ORDER for x in ms[k]["runs"] if not k.startswith("GT_")]
+    # open-loop policy comparisons share a seed on purpose (matched arrival trace, protocol 3); count each such
+    # seed once, and still require it to be distinct from every other run's seed
+    closed = [x["seed"] for k in ORDER for x in ms[k]["runs"] if not k.startswith("GT_") and x.get("loop") != "open"]
+    seeds = closed + sorted({x["seed"] for k in ORDER for x in ms[k]["runs"] if x.get("loop") == "open"})
     assert len(names) == len(set(names)) and len(seeds) == len(set(seeds))
     for k in ORDER:
         body = dump(ms[k])

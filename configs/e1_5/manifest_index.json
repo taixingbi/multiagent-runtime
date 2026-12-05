@@ -60,6 +60,12 @@
    "sha256": "cbc9f0f2f27152fbb7f1c97db5b696e00216809303e1a927aef7689a8133aa43",
    "stage": "pilot"
   },
+  "B05_tune.json": {
+   "runs": 20,
+   "server": "S-obs",
+   "sha256": "5469182c760f4eca475756335c7a2245f2ceb87c7bd1a5d5ef7dfdc763b3dbf1",
+   "stage": "pilot"
+  },
   "GT_events.json": {
    "runs": 3,
    "server": "S-obs",
@@ -92,6 +98,7 @@
   "B02_caphi",
   "B03",
   "B04",
-  "B05_rate"
+  "B05_rate",
+  "B05_tune"
  ]
 }

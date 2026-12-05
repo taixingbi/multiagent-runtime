@@ -302,3 +302,4 @@ ready
 {"name": "B05r_WLM_rate1.0_native_s704", "wall_s": 244.71, "kv_events": {"batches": 2484, "seq_first": 55234, "seq_last": 57717, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 39408, "blocks_removed": 34811, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 235, "incomplete_pending": 0, "rejected": 0} 
 {"name": "B05r_WLM_rate1.4_native_s705", "wall_s": 408.35, "kv_events": {"batches": 1956, "seq_first": 57718, "seq_last": 59673, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 102421, "blocks_removed": 97792, "cleared": 1, "unknown": 0, "first_event": "C"}, "offered": 331, "incomplete_pending": 0, "rejected": 0} 
 2026-12-05 04:25:25 ET done B05_rate
+2026-12-05 04:25:25 ET segment complete: B05_rate

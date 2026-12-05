@@ -1,0 +1,384 @@
+{
+ "block": "B05",
+ "note": "tuning, frozen 2026-12-05 (E15-D23); best value per policy and workload by pilot goodput",
+ "runs": [
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_fixed_v0_s711",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_fixed_v1_s711",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 20
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_token_budget_v0_s711",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_token_budget_v1_s711",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_kv_threshold_v0_s711",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_kv_threshold_v1_s711",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.9
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_aimd_v0_s711",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 1000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_aimd_v1_s711",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_workflow_aware_v0_s711",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLA_workflow_aware_v1_s711",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 1.0,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 711,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_fixed_v0_s712",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_fixed_v1_s712",
+   "obs": "white",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 20
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_token_budget_v0_s712",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 63403
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_token_budget_v1_s712",
+   "obs": "white",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_kv_threshold_v0_s712",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.8
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_kv_threshold_v1_s712",
+   "obs": "white",
+   "policy": "kv_threshold",
+   "policy_args": {
+    "theta": 0.9
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_aimd_v0_s712",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 1000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_aimd_v1_s712",
+   "obs": "white",
+   "policy": "aimd",
+   "policy_args": {
+    "start": 8,
+    "ttft_target_ms": 2000
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_workflow_aware_v0_s712",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 0.85,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05t_WLM_workflow_aware_v1_s712",
+   "obs": "white",
+   "policy": "workflow_aware",
+   "policy_args": {
+    "age_s": 20,
+    "eta": 1.0,
+    "kv_hi": 0.95,
+    "pool_tokens": 74592
+   },
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 712,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "pilot"
+}
