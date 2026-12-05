@@ -293,3 +293,4 @@ ready
 {"name": "B04_iso_WLA_long_c1_r3_s629", "wall_s": 37.89, "kv_events": {"batches": 112, "seq_first": 50000, "seq_last": 50111, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 2017, "blocks_removed": 0, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 {"name": "B04_iso_WLM_short_c1_r3_s630", "wall_s": 32.94, "kv_events": {"batches": 120, "seq_first": 50112, "seq_last": 50231, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 697, "blocks_removed": 0, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 2026-12-05 03:52:45 ET done B04
+2026-12-05 03:52:45 ET segment complete: B04
