@@ -149,3 +149,11 @@ ready
 {"name": "B02_cap075_WLA_c18_r3_s459", "wall_s": 133.41, "kv_events": {"batches": 544, "seq_first": 6716, "seq_last": 7259, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 34658, "blocks_removed": 31175, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 {"name": "B02_cap075_WLA_c22_r3_s460", "wall_s": 161.87, "kv_events": {"batches": 677, "seq_first": 7260, "seq_last": 7936, "seq_gaps": 0, "seq_missing": 0, "blocks_stored": 42330, "blocks_removed": 38850, "cleared": 1, "unknown": 0, "first_event": "C"}} 
 2026-12-05 00:31:30 ET done B02_cap075
+2026-12-05 00:31:31 ET restart: S-cap-075 -> S-cap-hi
+running=0 waiting=0 external_occupant_procs=0
+15 MiB
+started
+ready
+(APIServer pid=47711) INFO 12-05 00:31:39 [utils.py:238] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct', 'enable_prompt_tokens_details': True, 'host': '0.0.0.0', 'model': 'Qwen/Qwen2.5-7B-Instruct', 'dtype': 'float16', 'max_model_len': 4096, 'enable_prefix_caching': True, 'kv_cache_metrics': True, 'kv_events_config': KVEventsConfig(enable_kv_cache_events=True, publisher='zmq', endpoint
+(EngineCore_DP0 pid=47812) INFO 12-05 00:31:50 [kv_cache_utils.py:1314] GPU KV cache size: 118,720 tokens
+2026-12-05 00:32:02 ET restarted into S-cap-hi: (EngineCore_DP0 pid=47812) INFO 12-05 00:31:50 [kv_cache_utils.py:1314] GPU KV cache size: 118,720 tokens
