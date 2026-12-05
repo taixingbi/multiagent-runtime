@@ -1,0 +1,9 @@
+# E1.6 Decisions Log
+
+| ID | Time (ET) | Decision | Basis |
+|---|---|---|---|
+| E16-D01 | 2026-12-05 15:30 | **E1.6 P0 opened (CPU only).** It runs under the owner's E1.6 brief. Rules: E1 and E1.5 are immutable; no E2, AWS, Bedrock, RL, new topologies or push; GPU work needs explicit approval. Stops at the G-E1.6-P0 gate | owner brief |
+| E16-D02 | 2026-12-05 16:30 | **Evidence verdict.** The suspected limitation exists, with a narrower mechanism than suspected. The E1.5 budget is a KV-footprint sum. It holds KV pressure constant across shapes (peak ≈ 0.80 on WL-A and WL-M) but not admitted concurrency (≈ 16 vs 31–35 workflows), and so not decode pressure. No E1/E1.5 experiment tested transfer or within-run shift. E1.5 calibration used a 2-point KV-anchored grid, one pilot seed per workload, same shape | `evidence_review.md` |
+| E16-D03 | 2026-12-05 16:30 | **W0 = 1,200-word documents with 64-token outputs**, not WL-A. With 2,400 words the verifier prompt is already 3,579 of 4,096 tokens, so input could not be shifted upward. The 4k limit is kept (serving config fixed) | `workload_definitions.md` §1–2 |
+| E16-D04 | 2026-12-05 16:30 | **App estimator uses declared, pre-submission knowledge** (own prompt length, declared caps, structure, document ids) instead of E1.5's static class profile. This separates budget generalization from profile staleness; staleness becomes an optional ablation (C4-stale). The adaptive law adds a client ITL signal, because decode contention was E1.5's binding constraint and TTFT-only AIMD cannot see it | `controller_design.md` §2–3 |
+| E16-D05 | 2026-12-05 16:30 | **Adaptive controllers form a 2 × 2 factorial** (app knowledge × KV telemetry) with one law. C3k (black + KV) is added beyond the brief's list so the marginal value of telemetry is identifiable with and without app knowledge | `controller_design.md` §1 |
