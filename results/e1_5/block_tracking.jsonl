@@ -36,3 +36,5 @@
 {"attempt": 1, "block": "B01", "et": "2026-12-04 18:57:08 ET", "event": "run_start", "run": "GTev_WLA_c24_s105", "utc": "2026-12-04T23:57:08+00:00"}
 {"attempt": 1, "block": "B01", "et": "2026-12-04 19:00:13 ET", "event": "run_done", "rc": 0, "run": "GTev_WLA_c24_s105", "utc": "2026-12-05T00:00:13+00:00", "wall_s": 184.2}
 {"et": "2026-12-04 19:00:13 ET", "event": "manifest_done", "manifest": "GT_events", "utc": "2026-12-05T00:00:13+00:00"}
+{"block": "B01", "et": "2026-12-04 19:00:50 ET", "event": "manifest_start", "manifest": "B01_pilot", "pending": 24, "server": "S-obs", "utc": "2026-12-05T00:00:50+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-04 19:00:50 ET", "event": "run_start", "run": "B01p_WLA_c8_s201", "utc": "2026-12-05T00:00:50+00:00"}
