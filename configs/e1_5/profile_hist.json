@@ -1,0 +1,48 @@
+{
+ "long": [
+  3386,
+  3434,
+  3579
+ ],
+ "short": [
+  704,
+  752,
+  896
+ ],
+ "_source": {
+  "long": {
+   "runs": [
+    "B01c_WLA_c16_r1_s301",
+    "B01c_WLA_c16_r2_s318",
+    "B01c_WLA_c16_r3_s335",
+    "B01c_WLA_c20_r1_s302",
+    "B01c_WLA_c20_r2_s319",
+    "B01c_WLA_c20_r3_s336",
+    "B01c_WLA_c22_r1_s303",
+    "B01c_WLA_c22_r2_s320",
+    "B01c_WLA_c22_r3_s337",
+    "B01c_WLA_c24_r1_s304",
+    "B01c_WLA_c24_r2_s321",
+    "B01c_WLA_c24_r3_s338",
+    "B01c_WLA_c28_r1_s305",
+    "B01c_WLA_c28_r2_s322",
+    "B01c_WLA_c28_r3_s339"
+   ],
+   "n_requests": {
+    "planner": 990,
+    "executor": 990,
+    "verifier": 990
+   }
+  },
+  "short": {
+   "runs": [
+    "B01p_iso_WLM_short_c1_s224"
+   ],
+   "n_requests": {
+    "planner": 8,
+    "executor": 8,
+    "verifier": 8
+   }
+  }
+ }
+}

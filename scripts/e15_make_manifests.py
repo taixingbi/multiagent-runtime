@@ -71,7 +71,23 @@ def manifests() -> dict[str, dict]:
     m.update(b02())
     m["B03"] = b03()
     m["B04"] = b04()
+    m["B05_rate"] = b05_rate()
     return m
+
+
+def b05_rate() -> dict:
+    """B05 rate pilot (E15-D21): open loop, native admission, to choose the offered rate per workload (pilot seeds,
+    disjoint from confirmatory seeds). WL-A sustained capacity is ~0.85 wf/s below the cliff (B01_confirm)."""
+    runs, s = [], 700
+    for wl, sf, rates in (("WL-A", 0.0, (0.6, 0.8, 1.0)), ("WL-M", 0.5, (1.0, 1.4))):
+        for lam in rates:
+            s += 1
+            tag = wl.replace("-", "")
+            runs.append(r(f"B05r_{tag}_rate{lam}_native_s{s}", stage="pilot", workload=wl, loop="open", rate=lam,
+                          duration=240, drain_cap=120, short_frac=sf, policy="native", obs="white",
+                          profile="configs/e1_5/profile_hist.json", seed=s, kv_events=True))
+    return {"block": "B05", "stage": "pilot", "server": "S-obs", "runs": runs,
+            "note": "rate pilot, native only; frozen 2026-12-05 (E15-D21)"}
 
 
 def b04() -> dict:
@@ -154,7 +170,7 @@ def b01_confirm() -> list[dict]:
 
 
 ORDER = ["GT_orig", "GT_obs", "GT_events", "B01_pilot", "B01_confirm", "B02_len600", "B02_out256", "B02_cap050",
-         "B02_cap075", "B02_caphi", "B03", "B04"]
+         "B02_cap075", "B02_caphi", "B03", "B04", "B05_rate"]
 
 
 def dump(man: dict) -> str:

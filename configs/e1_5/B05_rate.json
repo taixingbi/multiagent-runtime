@@ -1,0 +1,83 @@
+{
+ "block": "B05",
+ "note": "rate pilot, native only; frozen 2026-12-05 (E15-D21)",
+ "runs": [
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05r_WLA_rate0.6_native_s701",
+   "obs": "white",
+   "policy": "native",
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.6,
+   "seed": 701,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05r_WLA_rate0.8_native_s702",
+   "obs": "white",
+   "policy": "native",
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 0.8,
+   "seed": 702,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05r_WLA_rate1.0_native_s703",
+   "obs": "white",
+   "policy": "native",
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.0,
+   "seed": 703,
+   "short_frac": 0.0,
+   "stage": "pilot",
+   "workload": "WL-A"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05r_WLM_rate1.0_native_s704",
+   "obs": "white",
+   "policy": "native",
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.0,
+   "seed": 704,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "loop": "open",
+   "name": "B05r_WLM_rate1.4_native_s705",
+   "obs": "white",
+   "policy": "native",
+   "profile": "configs/e1_5/profile_hist.json",
+   "rate": 1.4,
+   "seed": 705,
+   "short_frac": 0.5,
+   "stage": "pilot",
+   "workload": "WL-M"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "pilot"
+}
