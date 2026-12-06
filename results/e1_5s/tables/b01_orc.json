@@ -1,0 +1,532 @@
+{
+ "frozen_C2_budget": 50192,
+ "best": {
+  "IN-S": {
+   "budget": 75288
+  },
+  "IN-L": {
+   "budget": 50192
+  },
+  "OUT-M": {
+   "budget": 75288
+  },
+  "OUT-L": {
+   "budget": 75288
+  },
+  "EQ-P": {
+   "budget": 25096
+  },
+  "EQ-D": {
+   "budget": 75288
+  },
+  "OUT-U": {
+   "budget": 75288
+  },
+  "SH-50": {
+   "budget": 50192
+  },
+  "SH-90": {
+   "budget": 50192
+  },
+  "NR": {
+   "budget": 25096
+  },
+  "MIX-50": {
+   "budget": 37644
+  },
+  "R-0.6": {
+   "budget": 50192
+  },
+  "R-1.3": {
+   "budget": 37644
+  },
+  "B-3": {
+   "budget": 50192
+  },
+  "B-5": {
+   "budget": 37644
+  }
+ },
+ "table": [
+  {
+   "workload": "INS",
+   "budget": 25096,
+   "goodput": 0.225,
+   "attainment": 0.11920529801324503,
+   "inflight_mean": 17.182795698924732,
+   "kv_peak": 0.2769791890152328
+  },
+  {
+   "workload": "INS",
+   "budget": 37644,
+   "goodput": 1.0833333333333333,
+   "attainment": 0.5739514348785872,
+   "inflight_mean": 25.310606060606062,
+   "kv_peak": 0.43080883930487024
+  },
+  {
+   "workload": "INS",
+   "budget": 50192,
+   "goodput": 1.1541666666666666,
+   "attainment": 0.6114790286975718,
+   "inflight_mean": 27.22107969151671,
+   "kv_peak": 0.5653293284702854
+  },
+  {
+   "workload": "INS",
+   "budget": 75288,
+   "goodput": 1.1916666666666667,
+   "attainment": 0.6313465783664459,
+   "inflight_mean": 27.844559585492227,
+   "kv_peak": 0.7659300579274834
+  },
+  {
+   "workload": "INL",
+   "budget": 25096,
+   "goodput": 0.15416666666666667,
+   "attainment": 0.22699386503067484,
+   "inflight_mean": 5.556818181818182,
+   "kv_peak": 0.2799828363012229
+  },
+  {
+   "workload": "INL",
+   "budget": 37644,
+   "goodput": 0.65,
+   "attainment": 0.9570552147239264,
+   "inflight_mean": 7.129166666666666,
+   "kv_peak": 0.4655653293284703
+  },
+  {
+   "workload": "INL",
+   "budget": 50192,
+   "goodput": 0.675,
+   "attainment": 0.9938650306748467,
+   "inflight_mean": 7.333333333333333,
+   "kv_peak": 0.6063076593005793
+  },
+  {
+   "workload": "INL",
+   "budget": 75288,
+   "goodput": 0.65,
+   "attainment": 0.9570552147239264,
+   "inflight_mean": 7.653846153846154,
+   "kv_peak": 0.8961596223986269
+  },
+  {
+   "workload": "OUTM",
+   "budget": 25096,
+   "goodput": 0.1125,
+   "attainment": 0.11203319502074689,
+   "inflight_mean": 8.67123287671233,
+   "kv_peak": 0.29714653507830935
+  },
+  {
+   "workload": "OUTM",
+   "budget": 37644,
+   "goodput": 0.17083333333333334,
+   "attainment": 0.17012448132780084,
+   "inflight_mean": 13.610169491525424,
+   "kv_peak": 0.44861617678609744
+  },
+  {
+   "workload": "OUTM",
+   "budget": 50192,
+   "goodput": 0.23333333333333334,
+   "attainment": 0.23236514522821577,
+   "inflight_mean": 18.510121457489877,
+   "kv_peak": 0.5848530358292212
+  },
+  {
+   "workload": "OUTM",
+   "budget": 75288,
+   "goodput": 0.25,
+   "attainment": 0.24896265560165975,
+   "inflight_mean": 28.123595505617978,
+   "kv_peak": 0.861832224844454
+  },
+  {
+   "workload": "OUTL",
+   "budget": 25096,
+   "goodput": 0.0875,
+   "attainment": 0.10344827586206896,
+   "inflight_mean": 6.829268292682927,
+   "kv_peak": 0.2960738039047415
+  },
+  {
+   "workload": "OUTL",
+   "budget": 37644,
+   "goodput": 0.12916666666666668,
+   "attainment": 0.15270935960591134,
+   "inflight_mean": 10.596153846153847,
+   "kv_peak": 0.4655653293284703
+  },
+  {
+   "workload": "OUTL",
+   "budget": 50192,
+   "goodput": 0.18333333333333332,
+   "attainment": 0.21674876847290642,
+   "inflight_mean": 14.173708920187794,
+   "kv_peak": 0.5897875992276336
+  },
+  {
+   "workload": "OUTL",
+   "budget": 75288,
+   "goodput": 0.2708333333333333,
+   "attainment": 0.32019704433497537,
+   "inflight_mean": 21.302222222222223,
+   "kv_peak": 0.8661231495387256
+  },
+  {
+   "workload": "EQP",
+   "budget": 25096,
+   "goodput": 0.6583333333333333,
+   "attainment": 0.9294117647058824,
+   "inflight_mean": 2.4979253112033195,
+   "kv_peak": 0.31903025101909466
+  },
+  {
+   "workload": "EQP",
+   "budget": 37644,
+   "goodput": 0.5875,
+   "attainment": 0.8294117647058824,
+   "inflight_mean": 2.6708333333333334,
+   "kv_peak": 0.4095687620682257
+  },
+  {
+   "workload": "EQP",
+   "budget": 50192,
+   "goodput": 0.5875,
+   "attainment": 0.8294117647058824,
+   "inflight_mean": 2.7,
+   "kv_peak": 0.49903454194378893
+  },
+  {
+   "workload": "EQP",
+   "budget": 75288,
+   "goodput": 0.5875,
+   "attainment": 0.8294117647058824,
+   "inflight_mean": 2.691666666666667,
+   "kv_peak": 0.49903454194378893
+  },
+  {
+   "workload": "EQD",
+   "budget": 25096,
+   "goodput": 0.13333333333333333,
+   "attainment": 0.10702341137123746,
+   "inflight_mean": 10.355140186915888,
+   "kv_peak": 0.30529929199742545
+  },
+  {
+   "workload": "EQD",
+   "budget": 37644,
+   "goodput": 0.2,
+   "attainment": 0.1605351170568562,
+   "inflight_mean": 15.728070175438596,
+   "kv_peak": 0.44453979832653934
+  },
+  {
+   "workload": "EQD",
+   "budget": 50192,
+   "goodput": 0.2708333333333333,
+   "attainment": 0.21739130434782608,
+   "inflight_mean": 21.040485829959515,
+   "kv_peak": 0.5646856897661445
+  },
+  {
+   "workload": "EQD",
+   "budget": 75288,
+   "goodput": 0.4,
+   "attainment": 0.3210702341137124,
+   "inflight_mean": 32.08846153846154,
+   "kv_peak": 0.8006865479510834
+  },
+  {
+   "workload": "OUTU",
+   "budget": 25096,
+   "goodput": 0.10833333333333334,
+   "attainment": 0.10116731517509728,
+   "inflight_mean": 6.635944700460829,
+   "kv_peak": 0.21282986483587218
+  },
+  {
+   "workload": "OUTU",
+   "budget": 37644,
+   "goodput": 0.1625,
+   "attainment": 0.1517509727626459,
+   "inflight_mean": 10.21304347826087,
+   "kv_peak": 0.3293284702853465
+  },
+  {
+   "workload": "OUTU",
+   "budget": 50192,
+   "goodput": 0.2375,
+   "attainment": 0.22178988326848248,
+   "inflight_mean": 13.478070175438596,
+   "kv_peak": 0.41879425016090965
+  },
+  {
+   "workload": "OUTU",
+   "budget": 75288,
+   "goodput": 0.43333333333333335,
+   "attainment": 0.4046692607003891,
+   "inflight_mean": 21.04,
+   "kv_peak": 0.6457841664878781
+  },
+  {
+   "workload": "SH50",
+   "budget": 25096,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 7.544169611307421,
+   "kv_peak": 0.2812701137095044
+  },
+  {
+   "workload": "SH50",
+   "budget": 37644,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 7.560283687943262,
+   "kv_peak": 0.281484659944218
+  },
+  {
+   "workload": "SH50",
+   "budget": 50192,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 7.528169014084507,
+   "kv_peak": 0.2735464492598155
+  },
+  {
+   "workload": "SH50",
+   "budget": 75288,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 7.5583038869257955,
+   "kv_peak": 0.2735464492598155
+  },
+  {
+   "workload": "SH90",
+   "budget": 25096,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 6.179577464788732,
+   "kv_peak": 0.1119931345204892
+  },
+  {
+   "workload": "SH90",
+   "budget": 37644,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 6.165492957746479,
+   "kv_peak": 0.1119931345204892
+  },
+  {
+   "workload": "SH90",
+   "budget": 50192,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 6.151408450704225,
+   "kv_peak": 0.1119931345204892
+  },
+  {
+   "workload": "SH90",
+   "budget": 75288,
+   "goodput": 1.1166666666666667,
+   "attainment": 1.0,
+   "inflight_mean": 6.151943462897527,
+   "kv_peak": 0.1119931345204892
+  },
+  {
+   "workload": "NR",
+   "budget": 25096,
+   "goodput": 0.05,
+   "attainment": 0.042704626334519574,
+   "inflight_mean": 11.522088353413654,
+   "kv_peak": 0.3125938639776872
+  },
+  {
+   "workload": "NR",
+   "budget": 37644,
+   "goodput": 0.0125,
+   "attainment": 0.010676156583629894,
+   "inflight_mean": 17.520912547528518,
+   "kv_peak": 0.46105985839948505
+  },
+  {
+   "workload": "NR",
+   "budget": 50192,
+   "goodput": 0.0,
+   "attainment": 0.0,
+   "inflight_mean": 23.496,
+   "kv_peak": 0.6206822570263892
+  },
+  {
+   "workload": "NR",
+   "budget": 75288,
+   "goodput": 0.0,
+   "attainment": 0.0,
+   "inflight_mean": 35.462151394422314,
+   "kv_peak": 0.9210469856254022
+  },
+  {
+   "workload": "MIX50",
+   "budget": 25096,
+   "goodput": 0.20833333333333334,
+   "attainment": 0.12531328320802004,
+   "inflight_mean": 14.28391167192429,
+   "kv_peak": 0.29564471143531434
+  },
+  {
+   "workload": "MIX50",
+   "budget": 37644,
+   "goodput": 1.0708333333333333,
+   "attainment": 0.6441102756892231,
+   "inflight_mean": 20.69069069069069,
+   "kv_peak": 0.44432525209182583
+  },
+  {
+   "workload": "MIX50",
+   "budget": 50192,
+   "goodput": 0.8041666666666667,
+   "attainment": 0.48370927318295737,
+   "inflight_mean": 24.51453488372093,
+   "kv_peak": 0.5775584638489595
+  },
+  {
+   "workload": "MIX50",
+   "budget": 75288,
+   "goodput": 0.8375,
+   "attainment": 0.5037593984962406,
+   "inflight_mean": 25.10674157303371,
+   "kv_peak": 0.7693627976829007
+  },
+  {
+   "workload": "R06",
+   "budget": 25096,
+   "goodput": 0.7291666666666666,
+   "attainment": 1.0,
+   "inflight_mean": 4.766393442622951,
+   "kv_peak": 0.2872774082814846
+  },
+  {
+   "workload": "R06",
+   "budget": 37644,
+   "goodput": 0.7291666666666666,
+   "attainment": 1.0,
+   "inflight_mean": 4.778688524590164,
+   "kv_peak": 0.3278266466423514
+  },
+  {
+   "workload": "R06",
+   "budget": 50192,
+   "goodput": 0.7291666666666666,
+   "attainment": 1.0,
+   "inflight_mean": 4.782786885245901,
+   "kv_peak": 0.3278266466423514
+  },
+  {
+   "workload": "R06",
+   "budget": 75288,
+   "goodput": 0.7291666666666666,
+   "attainment": 1.0,
+   "inflight_mean": 4.790983606557377,
+   "kv_peak": 0.3278266466423514
+  },
+  {
+   "workload": "R13",
+   "budget": 25096,
+   "goodput": 0.1,
+   "attainment": 0.06557377049180328,
+   "inflight_mean": 10.384375,
+   "kv_peak": 0.2909246942716155
+  },
+  {
+   "workload": "R13",
+   "budget": 37644,
+   "goodput": 0.1,
+   "attainment": 0.06557377049180328,
+   "inflight_mean": 16.32,
+   "kv_peak": 0.4383179575198455
+  },
+  {
+   "workload": "R13",
+   "budget": 50192,
+   "goodput": 0.08333333333333333,
+   "attainment": 0.0546448087431694,
+   "inflight_mean": 22.3044776119403,
+   "kv_peak": 0.5930057927483372
+  },
+  {
+   "workload": "R13",
+   "budget": 75288,
+   "goodput": 0.0,
+   "attainment": 0.0,
+   "inflight_mean": 34.24844720496895,
+   "kv_peak": 0.8974468998069084
+  },
+  {
+   "workload": "B3",
+   "budget": 25096,
+   "goodput": 0.07916666666666666,
+   "attainment": 0.06620209059233449,
+   "inflight_mean": 10.346534653465346,
+   "kv_peak": 0.29864835872130446
+  },
+  {
+   "workload": "B3",
+   "budget": 37644,
+   "goodput": 0.2875,
+   "attainment": 0.24041811846689895,
+   "inflight_mean": 15.0625,
+   "kv_peak": 0.46256168204248016
+  },
+  {
+   "workload": "B3",
+   "budget": 50192,
+   "goodput": 0.30833333333333335,
+   "attainment": 0.2578397212543554,
+   "inflight_mean": 17.871794871794872,
+   "kv_peak": 0.6168204248015448
+  },
+  {
+   "workload": "B3",
+   "budget": 75288,
+   "goodput": 0.15,
+   "attainment": 0.1254355400696864,
+   "inflight_mean": 23.379746835443036,
+   "kv_peak": 0.9311306586569406
+  },
+  {
+   "workload": "B5",
+   "budget": 25096,
+   "goodput": 0.04583333333333333,
+   "attainment": 0.03942652329749104,
+   "inflight_mean": 10.346534653465346,
+   "kv_peak": 0.2992919974254452
+  },
+  {
+   "workload": "B5",
+   "budget": 37644,
+   "goodput": 0.24166666666666667,
+   "attainment": 0.2078853046594982,
+   "inflight_mean": 14.963576158940397,
+   "kv_peak": 0.4602016734606308
+  },
+  {
+   "workload": "B5",
+   "budget": 50192,
+   "goodput": 0.18333333333333332,
+   "attainment": 0.15770609318996415,
+   "inflight_mean": 18.750819672131147,
+   "kv_peak": 0.6230422656082386
+  },
+  {
+   "workload": "B5",
+   "budget": 75288,
+   "goodput": 0.12083333333333333,
+   "attainment": 0.1039426523297491,
+   "inflight_mean": 23.606349206349208,
+   "kv_peak": 0.9369234069942073
+  }
+ ]
+}

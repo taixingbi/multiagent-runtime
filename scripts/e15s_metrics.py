@@ -30,10 +30,15 @@ def load_slo() -> dict:
     return json.loads((TAB / "b00.json").read_text())["slo"]
 
 
+SLO_SHAPE = {"MIX-50": "W0"}
+
+
 def slo_of(wf: dict, shape_name: str, slo: dict) -> float:
     if wf["cls"] == "short":
         return slo["SHORT"]["slo_s"]
-    s = slo[shape_name]
+    # A workflow's SLO is that of its own shape (workload_definitions §8). MIX-50's long class is exactly W0
+    # (Shape(short_frac=0.5) with default long-class fields), so it uses W0's isolated SLO (E16-D13).
+    s = slo[SLO_SHAPE.get(shape_name, shape_name)]
     if "fit" in s:  # hidden output lengths: per-workflow SLO from realized tokens
         a, b = s["fit"]
         return s["mult"] * (a + b * sum(wf["real_out"]))

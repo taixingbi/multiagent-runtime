@@ -1,13 +1,14 @@
 {
  "experiment": "E1.5s (formerly E1.6; supplementary study of E1.5)",
- "updated_et": "2026-12-05 21:52 ET",
+ "updated_et": "2026-12-06 03:04 ET",
  "blocks_done": [
   "P0",
   "B00-I",
   "B00",
-  "B01_cal"
+  "B01_cal",
+  "B01_orc"
  ],
- "next_block": "B01_orc (60 runs, S-obs) -> B01 -> G-E1.5s-P1 report (stop for owner)",
+ "next_block": "B01 (237 runs, S-obs) -> G-E1.5s-P1 report (stop for owner)",
  "gpu_held": false,
  "current_serving": "S-obs",
  "rules": [

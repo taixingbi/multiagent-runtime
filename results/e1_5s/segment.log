@@ -148,3 +148,4 @@ cannot delete non-empty directory: src/e16
 {"name": "B01orc_B5_B1.0x_s821", "wall_s": 235.23, "trace_sha": "31655a639c800ee4", "offered": 279, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
 {"name": "B01orc_B5_B1.5x_s821", "wall_s": 235.25, "trace_sha": "31655a639c800ee4", "offered": 279, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
 2026-12-06 03:03:01 ET done B01_orc
+2026-12-06 03:03:14 ET segment complete: B01_orc

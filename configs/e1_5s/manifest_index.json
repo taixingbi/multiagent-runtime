@@ -6,6 +6,12 @@
    "sha256": "de19bbf751f7f312e72203d45e1b6ef7b7bd0f930931e8a7f30ea002665e3829",
    "stage": "pilot"
   },
+  "B01.json": {
+   "runs": 237,
+   "server": "S-obs",
+   "sha256": "8cd609a27c14183f8b5192d7a2104193c28b61b01f29cf35babe0af1650a6656",
+   "stage": "confirm"
+  },
   "B01_cal.json": {
    "runs": 34,
    "server": "S-obs",
@@ -22,6 +28,7 @@
  "order": [
   "B00",
   "B01_cal",
-  "B01_orc"
+  "B01_orc",
+  "B01"
  ]
 }

@@ -184,3 +184,19 @@ def test_downstream_manifests_from_tables(tmp_path, monkeypatch):
     assert seeds == {831, 832, 833}
     for wid in ("W0", "INL"):  # matched traces: every controller of one workload and seed has identical arrivals
         assert len({(r["shape"], r["rate"], str(r.get("burst"))) for r in b01 if r["name"].split("_")[1] == wid}) == 1
+
+
+def test_every_evaluated_shape_resolves_to_an_isolated_slo():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import e15s_make_manifests as mk
+    import e15s_metrics as M
+
+    for wl, (shape, _, _) in mk.WORKLOADS.items():
+        target = M.SLO_SHAPE.get(shape, shape)
+        assert target in mk.ISO_SHAPES, (wl, shape)
+        if target != shape:  # an alias must be the same long-class shape (only the short fraction differs)
+            assert dataclasses.replace(W.SHAPES[shape], short_frac=0.0) == W.SHAPES[target], (shape, target)
+    assert "SHORT" in mk.ISO_SHAPES
