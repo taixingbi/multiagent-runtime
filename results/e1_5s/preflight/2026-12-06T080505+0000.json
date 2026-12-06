@@ -1,0 +1,135 @@
+{
+ "utc": "2026-12-06T08:04:37+00:00",
+ "mode": "S-obs",
+ "P1_idle": {
+  "pass": true,
+  "external_occupants": [
+   {
+    "occupant": "external: MultiAgentFailBench P16.1 node-1 lane",
+    "marker_released": true,
+    "marker_failed": false,
+    "local_processes": 0
+   }
+  ],
+  "running_waiting_samples": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "P2_serving": {
+  "pass": true,
+  "pid": "95333",
+  "n_vllm_procs": 1,
+  "gpu_compute_pids": [
+   "95442"
+  ],
+  "expected_mode": "S-obs",
+  "detected_mode": "S-obs",
+  "args_match": true,
+  "version": "0.17.1",
+  "models": [
+   "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "dev_mode": "VLLM_SERVER_DEV_MODE=1",
+  "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading"
+ },
+ "P3_scope": {
+  "pass": true,
+  "endpoint_is_node1": true,
+  "aws_code_hits": []
+ },
+ "P4_manifests": {
+  "pass": true,
+  "sha_mismatch": [],
+  "regeneration_drift": [],
+  "manifests": 4,
+  "runs": 367
+ },
+ "P5_repo": {
+  "pass": true,
+  "tests": "47 passed in 20.42s",
+  "git_clean": true,
+  "free_gib_local": 21.4,
+  "free_gib_node1": 497.4
+ },
+ "P6_lengths": {
+  "pass": true,
+  "worst": {
+   "W0": {
+    "prompt": 2029,
+    "cap": 64,
+    "fits": true
+   },
+   "IN-S": {
+    "prompt": 1264,
+    "cap": 64,
+    "fits": true
+   },
+   "IN-L": {
+    "prompt": 3525,
+    "cap": 64,
+    "fits": true
+   },
+   "OUT-M": {
+    "prompt": 2413,
+    "cap": 256,
+    "fits": true
+   },
+   "OUT-L": {
+    "prompt": 2925,
+    "cap": 512,
+    "fits": true
+   },
+   "EQ-P": {
+    "prompt": 3429,
+    "cap": 16,
+    "fits": true
+   },
+   "EQ-D": {
+    "prompt": 1904,
+    "cap": 384,
+    "fits": true
+   },
+   "OUT-U": {
+    "prompt": 2925,
+    "cap": 512,
+    "fits": true
+   },
+   "SH-50": {
+    "prompt": 2127,
+    "cap": 64,
+    "fits": true
+   },
+   "SH-90": {
+    "prompt": 2137,
+    "cap": 64,
+    "fits": true
+   },
+   "NR": {
+    "prompt": 2037,
+    "cap": 64,
+    "fits": true
+   },
+   "MIX-50": {
+    "prompt": 2029,
+    "cap": 64,
+    "fits": true
+   },
+   "SHORT": {
+    "prompt": 886,
+    "cap": 64,
+    "fits": true
+   },
+   "W-DEV": {
+    "prompt": 2915,
+    "cap": 128,
+    "fits": true
+   }
+  },
+  "long_request_status": "ok",
+  "long_request_error": null
+ },
+ "pass": true
+}
