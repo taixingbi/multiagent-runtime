@@ -154,3 +154,33 @@ def test_isolated_runs_back_to_back(tmp_path):
     wfs = rows(tmp_path / "workflows.jsonl")
     assert [w["i"] for w in wfs] == [0, 1, 2, 3] and all(w["admit_wait_s"] == 0 for w in wfs)
     assert all(w["doc_words"] == 300 for w in wfs)
+
+
+def test_downstream_manifests_from_tables(tmp_path, monkeypatch):
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import e16_make_manifests as mk
+
+    v = {"W0": 5600, "IN-S": 3400, "IN-L": 10200, "OUT-M": 6300, "OUT-L": 7300, "EQ-P": 10000, "EQ-D": 5500,
+         "OUT-U": 5800, "SH-50": 5700, "SH-90": 5700, "NR": 5700, "SHORT": 2200}
+    (tmp_path / "b00.json").write_text(json.dumps({"lambda0": 1.1, "F_W0": 2090,
+                                                   "slo": {k: {"V_total": x} for k, x in v.items()}}))
+    monkeypatch.setattr(mk, "TAB", tmp_path)
+    assert [len(m["runs"]) for m in mk.manifests().values()] == [36, 34]
+    (tmp_path / "b01_cal.json").write_text(json.dumps({"best": {"fixed": {"limit": 14}, "aimd": {"ttft_target_ms": 2000},
+                                                                "token_budget": {"budget": 25080}}}))
+    (tmp_path / "b01_orc.json").write_text(json.dumps({"best": {w: {"budget": 1} for w in mk.WORKLOADS if w != "W0"}}))
+    m = mk.manifests()
+    assert [len(x["runs"]) for x in m.values()] == [36, 34, 60, 237]
+    names = [r["name"] for x in m.values() for r in x["runs"]]
+    assert len(names) == len(set(names))
+    b01 = m["B01"]["runs"]
+    rate = {r["name"].split("_")[1]: r["rate"] for r in b01}
+    assert rate["W0"] == 1.1 and rate["R13"] == 1.43 and rate["EQD"] == round(1.1 * 5600 / 5500, 4)
+    assert rate["MIX50"] == round(1.1 * 5600 / 3900, 4)
+    seeds = {r["seed"] for r in b01}
+    assert seeds == {831, 832, 833}
+    for wid in ("W0", "INL"):  # matched traces: every controller of one workload and seed has identical arrivals
+        assert len({(r["shape"], r["rate"], str(r.get("burst"))) for r in b01 if r["name"].split("_")[1] == wid}) == 1

@@ -1,11 +1,21 @@
 {
  "experiment": "E1.6",
  "updated_et": "2026-12-05 17:19 ET",
- "blocks_done": ["P0", "B00-I"],
+ "blocks_done": [
+  "P0",
+  "B00-I"
+ ],
  "next_block": "B00 (36 runs, S-obs) -> B01_cal -> B01_orc -> B01 -> G-E1.6-P1 report (stop for owner)",
  "gpu_held": false,
  "current_serving": "S-orig (E1.5 restore); B00 segment restarts into S-obs",
- "rules": ["no push", "no E2", "E1 and E1.5 immutable", "one GPU gpu-node-1 only", "restore S-orig at end",
-           "no AWS/Bedrock/RL/new topologies", "stop at G-E1.6-P1"],
+ "rules": [
+  "no push",
+  "no E2",
+  "E1 and E1.5 immutable",
+  "one GPU gpu-node-1 only",
+  "restore S-orig at end",
+  "no AWS/Bedrock/RL/new topologies",
+  "stop at G-E1.6-P1"
+ ],
  "current": null
 }

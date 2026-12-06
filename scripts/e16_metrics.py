@@ -77,7 +77,9 @@ def run_metrics(run: Path, slo: dict | None = None) -> dict:
             "itl_p50": q([r["itl_p50_ms"] for r in ok if r.get("itl_p50_ms")], .5),
             "itl_p90": q([r["itl_p50_ms"] for r in ok if r.get("itl_p50_ms")], .9),
             "cached_frac": sum(r["cached_tokens"] or 0 for r in ok) / max(1, sum(r["input_tokens"] or 0 for r in ok)),
-            "failed_requests": len(led) - len(ok)}
+            "failed_requests": len(led) - len(ok),
+            "uncached_prefill_tok_s": sum((r["input_tokens"] or 0) - (r["cached_tokens"] or 0) for r in ok) / period,
+            "decode_tok_s": sum(r["output_tokens"] or 0 for r in ok) / period}
     st = jl(run / "sched_trace.jsonl")
     mid = [x for x in st if 60 <= x["t"] - t0 <= period]
     out |= {"inflight_mean": sum(x["running"] for x in mid) / len(mid) if mid else None,

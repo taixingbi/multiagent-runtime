@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from e16_metrics import ROOT, TAB, jl, q, run_metrics  # noqa: E402
+from e16_metrics import ROOT, TAB, jl, q, run_metrics
 
 MULT = 4.0
 

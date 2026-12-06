@@ -6,3 +6,42 @@ ready
 (APIServer pid=95333) INFO 12-05 17:20:22 [utils.py:238] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct', 'enable_prompt_tokens_details': True, 'host': '0.0.0.0', 'model': 'Qwen/Qwen2.5-7B-Instruct', 'dtype': 'float16', 'max_model_len': 4096, 'gpu_memory_utilization': 0.8, 'enable_prefix_caching': True, 'kv_cache_metrics': True, 'kv_events_config': KVEventsConfig(enable_kv_cache_events=
 (EngineCore_DP0 pid=95442) INFO 12-05 17:20:33 [kv_cache_utils.py:1314] GPU KV cache size: 74,592 tokens
 2026-12-05 17:20:45 ET restarted into S-obs: (EngineCore_DP0 pid=95442) INFO 12-05 17:20:33 [kv_cache_utils.py:1314] GPU KV cache size: 74,592 tokens
+2026-12-05 17:21:13 ET start B00 (S-obs)
+{"manifest": "B00", "server": "S-obs", "runs": 36, "pending": 36}
+{"name": "B00_iso_W0_s861", "wall_s": 43.42, "trace_sha": "bb070f4feb59e562", "offered": 10} 
+{"name": "B00_iso_IN-S_s861", "wall_s": 41.9, "trace_sha": "378cf281a8dd7698", "offered": 10} 
+{"name": "B00_iso_IN-L_s861", "wall_s": 47.55, "trace_sha": "cfce9a11c655b94b", "offered": 10} 
+{"name": "B00_iso_OUT-M_s861", "wall_s": 160.65, "trace_sha": "9be155a18011e7f1", "offered": 10} 
+{"name": "B00_iso_OUT-L_s861", "wall_s": 316.94, "trace_sha": "3c7f4b57a1ada301", "offered": 10} 
+{"name": "B00_iso_EQ-P_s861", "wall_s": 17.88, "trace_sha": "6354a54b03979747", "offered": 10} 
+{"name": "B00_iso_EQ-D_s861", "wall_s": 236.06, "trace_sha": "bb3c399f5115a978", "offered": 10} 
+{"name": "B00_iso_OUT-U_s861", "wall_s": 210.25, "trace_sha": "263790aa81e1ba2c", "offered": 20} 
+{"name": "B00_iso_SH-50_s861", "wall_s": 42.53, "trace_sha": "1190a0584fbbff93", "offered": 10} 
+{"name": "B00_iso_SH-90_s861", "wall_s": 41.71, "trace_sha": "852d7f97f34c6b4c", "offered": 10} 
+{"name": "B00_iso_NR_s861", "wall_s": 50.11, "trace_sha": "d5542cd4ff18abc1", "offered": 10} 
+{"name": "B00_iso_SHORT_s861", "wall_s": 41.16, "trace_sha": "08ed5077f825edb6", "offered": 10} 
+{"name": "B00_iso_W0_s862", "wall_s": 43.78, "trace_sha": "cb6bd824667da054", "offered": 10} 
+{"name": "B00_iso_IN-S_s862", "wall_s": 42.09, "trace_sha": "2b0ad9bc4f4809e5", "offered": 10} 
+{"name": "B00_iso_IN-L_s862", "wall_s": 47.6, "trace_sha": "8a950d149ed09ec9", "offered": 10} 
+{"name": "B00_iso_OUT-M_s862", "wall_s": 160.69, "trace_sha": "6de56984d42483dd", "offered": 10} 
+{"name": "B00_iso_OUT-L_s862", "wall_s": 317.38, "trace_sha": "61e92d1d62d5bdc6", "offered": 10} 
+{"name": "B00_iso_EQ-P_s862", "wall_s": 17.88, "trace_sha": "225c55f24a7ac6ab", "offered": 10} 
+{"name": "B00_iso_EQ-D_s862", "wall_s": 235.94, "trace_sha": "ef10db019cef45e0", "offered": 10} 
+{"name": "B00_iso_OUT-U_s862", "wall_s": 203.85, "trace_sha": "ae0d380932f67729", "offered": 20} 
+{"name": "B00_iso_SH-50_s862", "wall_s": 42.55, "trace_sha": "e2b00c98baf7d1c0", "offered": 10} 
+{"name": "B00_iso_SH-90_s862", "wall_s": 41.66, "trace_sha": "caf2c4c8ea560735", "offered": 10} 
+{"name": "B00_iso_NR_s862", "wall_s": 49.96, "trace_sha": "b616c2543d652a1a", "offered": 10} 
+{"name": "B00_iso_SHORT_s862", "wall_s": 41.13, "trace_sha": "288999bb3ad74bba", "offered": 10} 
+{"name": "B00_rate_W0_0.8_native_s801", "wall_s": 244.44, "trace_sha": "728fd1a515f57c2d", "offered": 173, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_0.8_fixed_s801", "wall_s": 244.44, "trace_sha": "728fd1a515f57c2d", "offered": 173, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_1.0_native_s801", "wall_s": 246.78, "trace_sha": "d08cd17056aaf68b", "offered": 230, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_1.0_fixed_s801", "wall_s": 248.58, "trace_sha": "d08cd17056aaf68b", "offered": 230, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_1.1_native_s801", "wall_s": 249.96, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_1.1_fixed_s801", "wall_s": 257.55, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B00_rate_W0_1.2_native_s801", "wall_s": 286.08, "trace_sha": "e9b5904d0781b34f", "offered": 285, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_1.2_fixed_s801", "wall_s": 260.66, "trace_sha": "e9b5904d0781b34f", "offered": 285, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_1.3_native_s801", "wall_s": 313.79, "trace_sha": "818fc20ab5168a22", "offered": 308, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B00_rate_W0_1.3_fixed_s801", "wall_s": 268.56, "trace_sha": "818fc20ab5168a22", "offered": 308, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B00_rate_W0_1.4_native_s801", "wall_s": 343.67, "trace_sha": "520f91f4e6684697", "offered": 330, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B00_rate_W0_1.4_fixed_s801", "wall_s": 278.45, "trace_sha": "520f91f4e6684697", "offered": 330, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+2026-12-05 19:01:35 ET done B00

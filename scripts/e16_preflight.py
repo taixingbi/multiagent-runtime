@@ -25,10 +25,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-import e15_preflight as e15pf  # noqa: E402  (P2 serving check)
-import preflight as e1pf  # noqa: E402
+import e15_preflight as e15pf
+import preflight as e1pf
 
-from e15 import serving  # noqa: E402
+from e15 import serving
 
 MAX_MODEL_LEN = 4096
 
