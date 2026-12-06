@@ -46,3 +46,40 @@ ready
 {"name": "B00_rate_W0_1.4_fixed_s801", "wall_s": 278.45, "trace_sha": "520f91f4e6684697", "offered": 330, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
 2026-12-05 19:01:35 ET done B00
 2026-12-05 19:01:38 ET segment complete: B00
+2026-12-05 19:03:30 ET start B01_cal (S-obs)
+{"manifest": "B01_cal", "server": "S-obs", "runs": 34, "pending": 34}
+{"name": "B01cal_W0_fixed_L8_s801", "wall_s": 283.77, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_fixed_L10_s801", "wall_s": 272.36, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_fixed_L12_s801", "wall_s": 265.16, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_fixed_L14_s801", "wall_s": 261.16, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_fixed_L16_s801", "wall_s": 257.35, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_fixed_L20_s801", "wall_s": 253.15, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B6F_s801", "wall_s": 355.18, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_token_budget_B8F_s801", "wall_s": 297.78, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B10F_s801", "wall_s": 277.36, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B12F_s801", "wall_s": 268.56, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B14F_s801", "wall_s": 261.77, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B16F_s801", "wall_s": 258.16, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_token_budget_B20F_s801", "wall_s": 253.76, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B24F_s801", "wall_s": 251.75, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_aimd_T1000_s801", "wall_s": 264.16, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_aimd_T2000_s801", "wall_s": 249.35, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_aimd_T4000_s801", "wall_s": 249.15, "trace_sha": "d88e95d43e2fd5ac", "offered": 264, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B10F_s802", "wall_s": 288.29, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.008} 
+{"name": "B01cal_W0_token_budget_B12F_s802", "wall_s": 269.67, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B14F_s802", "wall_s": 257.07, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B16F_s802", "wall_s": 249.26, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_token_budget_B20F_s802", "wall_s": 246.46, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_token_budget_B24F_s802", "wall_s": 246.06, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_aimd_T1000_s802", "wall_s": 288.88, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_aimd_T2000_s802", "wall_s": 245.87, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_aimd_T4000_s802", "wall_s": 245.87, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_fixed_L8_s802", "wall_s": 300.28, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_fixed_L10_s802", "wall_s": 277.69, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_fixed_L12_s802", "wall_s": 261.86, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_fixed_L14_s802", "wall_s": 253.26, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_fixed_L16_s802", "wall_s": 248.66, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01cal_W0_fixed_L20_s802", "wall_s": 246.26, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_token_budget_B6F_s802", "wall_s": 364.87, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 9, "max_arrival_lag_s": 0.0} 
+{"name": "B01cal_W0_token_budget_B8F_s802", "wall_s": 320.1, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+2026-12-05 21:50:13 ET done B01_cal

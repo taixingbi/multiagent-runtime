@@ -72,3 +72,73 @@
 {"attempt": 1, "block": "B00", "et": "2026-12-05 18:56:38 ET", "event": "run_start", "run": "B00_rate_W0_1.4_fixed_s801", "utc": "2026-12-05T23:56:38+00:00"}
 {"attempt": 1, "block": "B00", "et": "2026-12-05 19:01:35 ET", "event": "run_done", "rc": 0, "run": "B00_rate_W0_1.4_fixed_s801", "utc": "2026-12-06T00:01:35+00:00", "wall_s": 296.6}
 {"et": "2026-12-05 19:01:35 ET", "event": "manifest_done", "manifest": "B00", "utc": "2026-12-06T00:01:35+00:00"}
+{"block": "B01", "et": "2026-12-05 19:03:32 ET", "event": "manifest_start", "manifest": "B01_cal", "pending": 34, "server": "S-obs", "utc": "2026-12-06T00:03:32+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:03:32 ET", "event": "run_start", "run": "B01cal_W0_fixed_L8_s801", "utc": "2026-12-06T00:03:32+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:08:34 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L8_s801", "utc": "2026-12-06T00:08:34+00:00", "wall_s": 302.0}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:08:34 ET", "event": "run_start", "run": "B01cal_W0_fixed_L10_s801", "utc": "2026-12-06T00:08:34+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:13:21 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L10_s801", "utc": "2026-12-06T00:13:21+00:00", "wall_s": 287.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:13:21 ET", "event": "run_start", "run": "B01cal_W0_fixed_L12_s801", "utc": "2026-12-06T00:13:21+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:18:02 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L12_s801", "utc": "2026-12-06T00:18:02+00:00", "wall_s": 280.9}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:18:02 ET", "event": "run_start", "run": "B01cal_W0_fixed_L14_s801", "utc": "2026-12-06T00:18:02+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:22:38 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L14_s801", "utc": "2026-12-06T00:22:38+00:00", "wall_s": 275.6}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:22:38 ET", "event": "run_start", "run": "B01cal_W0_fixed_L16_s801", "utc": "2026-12-06T00:22:38+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:27:10 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L16_s801", "utc": "2026-12-06T00:27:10+00:00", "wall_s": 272.2}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:27:10 ET", "event": "run_start", "run": "B01cal_W0_fixed_L20_s801", "utc": "2026-12-06T00:27:10+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:31:46 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L20_s801", "utc": "2026-12-06T00:31:46+00:00", "wall_s": 275.5}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:31:46 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B6F_s801", "utc": "2026-12-06T00:31:46+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:37:56 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B6F_s801", "utc": "2026-12-06T00:37:56+00:00", "wall_s": 370.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:37:56 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B8F_s801", "utc": "2026-12-06T00:37:56+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:43:09 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B8F_s801", "utc": "2026-12-06T00:43:09+00:00", "wall_s": 312.8}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:43:09 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B10F_s801", "utc": "2026-12-06T00:43:09+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:48:00 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B10F_s801", "utc": "2026-12-06T00:48:00+00:00", "wall_s": 291.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:48:00 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B12F_s801", "utc": "2026-12-06T00:48:00+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:52:43 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B12F_s801", "utc": "2026-12-06T00:52:43+00:00", "wall_s": 283.1}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:52:43 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B14F_s801", "utc": "2026-12-06T00:52:43+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:57:20 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B14F_s801", "utc": "2026-12-06T00:57:20+00:00", "wall_s": 277.0}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 19:57:20 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B16F_s801", "utc": "2026-12-06T00:57:20+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:02:05 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B16F_s801", "utc": "2026-12-06T01:02:05+00:00", "wall_s": 284.6}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:02:05 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B20F_s801", "utc": "2026-12-06T01:02:05+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:07:05 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B20F_s801", "utc": "2026-12-06T01:07:05+00:00", "wall_s": 300.2}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:07:05 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B24F_s801", "utc": "2026-12-06T01:07:05+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:11:57 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B24F_s801", "utc": "2026-12-06T01:11:57+00:00", "wall_s": 292.0}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:11:57 ET", "event": "run_start", "run": "B01cal_W0_aimd_T1000_s801", "utc": "2026-12-06T01:11:57+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:17:00 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_aimd_T1000_s801", "utc": "2026-12-06T01:17:00+00:00", "wall_s": 303.5}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:17:00 ET", "event": "run_start", "run": "B01cal_W0_aimd_T2000_s801", "utc": "2026-12-06T01:17:00+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:21:48 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_aimd_T2000_s801", "utc": "2026-12-06T01:21:48+00:00", "wall_s": 287.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:21:48 ET", "event": "run_start", "run": "B01cal_W0_aimd_T4000_s801", "utc": "2026-12-06T01:21:48+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:26:26 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_aimd_T4000_s801", "utc": "2026-12-06T01:26:26+00:00", "wall_s": 277.8}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:26:26 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B10F_s802", "utc": "2026-12-06T01:26:26+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:31:48 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B10F_s802", "utc": "2026-12-06T01:31:48+00:00", "wall_s": 322.5}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:31:48 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B12F_s802", "utc": "2026-12-06T01:31:48+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:36:38 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B12F_s802", "utc": "2026-12-06T01:36:38+00:00", "wall_s": 289.6}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:36:38 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B14F_s802", "utc": "2026-12-06T01:36:38+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:41:12 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B14F_s802", "utc": "2026-12-06T01:41:12+00:00", "wall_s": 274.1}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:41:12 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B16F_s802", "utc": "2026-12-06T01:41:12+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:45:39 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B16F_s802", "utc": "2026-12-06T01:45:39+00:00", "wall_s": 267.2}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:45:39 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B20F_s802", "utc": "2026-12-06T01:45:39+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:50:12 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B20F_s802", "utc": "2026-12-06T01:50:12+00:00", "wall_s": 272.6}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:50:12 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B24F_s802", "utc": "2026-12-06T01:50:12+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:55:04 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B24F_s802", "utc": "2026-12-06T01:55:04+00:00", "wall_s": 292.9}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 20:55:04 ET", "event": "run_start", "run": "B01cal_W0_aimd_T1000_s802", "utc": "2026-12-06T01:55:04+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:00:25 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_aimd_T1000_s802", "utc": "2026-12-06T02:00:25+00:00", "wall_s": 320.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:00:25 ET", "event": "run_start", "run": "B01cal_W0_aimd_T2000_s802", "utc": "2026-12-06T02:00:25+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:05:17 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_aimd_T2000_s802", "utc": "2026-12-06T02:05:17+00:00", "wall_s": 292.6}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:05:17 ET", "event": "run_start", "run": "B01cal_W0_aimd_T4000_s802", "utc": "2026-12-06T02:05:17+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:10:02 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_aimd_T4000_s802", "utc": "2026-12-06T02:10:02+00:00", "wall_s": 284.4}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:10:02 ET", "event": "run_start", "run": "B01cal_W0_fixed_L8_s802", "utc": "2026-12-06T02:10:02+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:15:18 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L8_s802", "utc": "2026-12-06T02:15:18+00:00", "wall_s": 316.4}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:15:18 ET", "event": "run_start", "run": "B01cal_W0_fixed_L10_s802", "utc": "2026-12-06T02:15:18+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:20:14 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L10_s802", "utc": "2026-12-06T02:20:14+00:00", "wall_s": 295.7}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:20:14 ET", "event": "run_start", "run": "B01cal_W0_fixed_L12_s802", "utc": "2026-12-06T02:20:14+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:24:54 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L12_s802", "utc": "2026-12-06T02:24:54+00:00", "wall_s": 280.3}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:24:54 ET", "event": "run_start", "run": "B01cal_W0_fixed_L14_s802", "utc": "2026-12-06T02:24:54+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:29:25 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L14_s802", "utc": "2026-12-06T02:29:25+00:00", "wall_s": 271.4}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:29:25 ET", "event": "run_start", "run": "B01cal_W0_fixed_L16_s802", "utc": "2026-12-06T02:29:25+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:33:51 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L16_s802", "utc": "2026-12-06T02:33:51+00:00", "wall_s": 265.4}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:33:51 ET", "event": "run_start", "run": "B01cal_W0_fixed_L20_s802", "utc": "2026-12-06T02:33:51+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:38:14 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_fixed_L20_s802", "utc": "2026-12-06T02:38:14+00:00", "wall_s": 263.0}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:38:14 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B6F_s802", "utc": "2026-12-06T02:38:14+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:44:36 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B6F_s802", "utc": "2026-12-06T02:44:36+00:00", "wall_s": 382.5}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:44:36 ET", "event": "run_start", "run": "B01cal_W0_token_budget_B8F_s802", "utc": "2026-12-06T02:44:36+00:00"}
+{"attempt": 1, "block": "B01", "et": "2026-12-05 21:50:13 ET", "event": "run_done", "rc": 0, "run": "B01cal_W0_token_budget_B8F_s802", "utc": "2026-12-06T02:50:13+00:00", "wall_s": 336.8}
+{"et": "2026-12-05 21:50:13 ET", "event": "manifest_done", "manifest": "B01_cal", "utc": "2026-12-06T02:50:13+00:00"}
