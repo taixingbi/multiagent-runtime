@@ -78,11 +78,11 @@ The unit is the run. Seeds are paired across controllers (matched traces). Inter
 ## 5. Integrity rules
 
 1. **Data separation.** Calibration, development, oracle, confirmatory, dynamic and KV-bound data use disjoint seeds (`workload_definitions.md` §7). Pilot and development runs are never pooled with confirmatory runs.
-2. **Freezing.** Controller parameters and manifests are frozen (sha256 in `configs/e1_6/manifest_index.json`) before confirmatory data. Fixed baselines are never re-tuned on evaluation workloads. Adaptive parameters are tuned on W0 only.
+2. **Freezing.** Controller parameters and manifests are frozen (sha256 in `configs/e1_5s/manifest_index.json`) before confirmatory data. Fixed baselines are never re-tuned on evaluation workloads. Adaptive parameters are tuned on W0 only.
 3. **Matched traces.** Each seed is an identical arrival and shape trace across controllers (trace hash recorded).
 4. **Telemetry validated before use** (G-T2, §7). A controller may use only signals that passed validation.
 5. **Interference and thermal.** A run is flagged if mean SM clock < 0.9 × the block median, GPU temperature > 83 °C, or an external process appears. Flagged runs are kept and reported. A flagged confirmatory run is repeated once with the same seed, and both runs are reported.
-6. **Preservation.** Failed runs, negative results and all raw data are kept. Deviations are logged in `docs/e1_6/decisions.md`.
+6. **Preservation.** Failed runs, negative results and all raw data are kept. Deviations are logged in `docs/e1_5s/decisions.md`.
 7. **Gates** depend on integrity criteria, never on positive findings.
 
 ## 6. Required instrumentation (B00-I, CPU only)
@@ -98,7 +98,7 @@ The unit is the run. Seeds are paired across controllers (matched traces). Inter
 | I7 | `ServerView` extension | Prefix-cache hit-ratio rate over the window; preemption delta |
 | I8 | Controller state logging | Per tick in `sched_trace.jsonl` |
 | I9 | Analysis scripts | Cohort metrics, recovery and transient loss, oscillation, regret, condition map, figures; all pure post-processing |
-| I10 | Manifest generator and segment runner | E1.5 pattern (`e16_make_manifests.py`, sha freeze, resumable runner, per-block preflight) |
+| I10 | Manifest generator and segment runner | E1.5 pattern (`e15s_make_manifests.py`, sha freeze, resumable runner, per-block preflight) |
 | I11 | Tests | Leakage (all four modes), no-future-information, identical-law equivalence, AIMD invariants, generator determinism (trace hashes), equal-volume rate computation |
 
 **Estimated effort:** one working session of CPU work, plus a mock-server dry run of every manifest.

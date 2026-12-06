@@ -5,4 +5,6 @@
 | P0 | DONE, approved 16:59 | 2026-12-05 ≈15:05 | 2026-12-05 15:30 | none | evidence review, literature (11 papers), protocol drafts; GPU idle on S-orig |
 | B00-I | DONE | 2026-12-05 16:59 | 2026-12-05 17:19 | none | instrumentation, tests, manifests; G-T2 CPU part (E16-D08) |
 | B00 | DONE (36/36 OK) | 2026-12-05 17:20 | 2026-12-05 19:01 | gpu-node-1, S-obs | λ0 = 1.1 (fallback rule), SLOs, matched rates, G-T2 live PASS (E16-D09) |
-| B01-cal | RUNNING | 2026-12-05 19:03 | ≈ 21:40 | gpu-node-1, S-obs | 34 runs on W0 at λ0: fixed L grid, AIMD grid, token-budget grid; seeds 801, 802 |
+| B01-cal | DONE (34/34 OK) | 2026-12-05 19:03 | 2026-12-05 21:50 | gpu-node-1, S-obs | C1 L=20, C2 B=50,192, C1b 2,000 ms (edge selection, E16-D11) |
+| Rename E1.6 → E1.5s | DONE | 2026-12-05 20:13 | 2026-12-05 21:52 | none | docs 20:13–20:17; code/configs/results at the block boundary 21:50–21:52 (E16-D10, D12) |
+| B01-orc | RUNNING | 2026-12-05 21:53 | ≈ 03:05 Dec 6 | gpu-node-1, S-obs | 60 runs: 15 workloads × O1 budgets {25,096, 37,644, 50,192, 75,288}, seed 821 |

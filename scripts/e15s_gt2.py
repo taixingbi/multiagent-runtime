@@ -4,7 +4,7 @@ For every run directory given (default: all E1.5 confirmatory runs, read-only), 
 vllm:prefix_cache_hits_total / vllm:prefix_cache_queries_total with sum(ledger cached_tokens) / sum(input_tokens).
 Pass: |difference| <= 0.02 in every run. Also reports the absolute token agreement of hits vs cached tokens.
 
-  uv run python scripts/e16_gt2.py [--glob 'results/e1_6/raw/*/B00_*'] [--out results/e1_6/tables/gt2_<tag>.json]
+  uv run python scripts/e15s_gt2.py [--glob 'results/e1_5s/raw/*/B00_*'] [--out results/e1_5s/tables/gt2_<tag>.json]
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ def check(run: Path) -> dict | None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--glob", default="results/e1_5/raw/confirm/*")
-    ap.add_argument("--out", default=str(ROOT / "results/e1_6/tables/gt2_e15.json"))
+    ap.add_argument("--out", default=str(ROOT / "results/e1_5s/tables/gt2_e15.json"))
     a = ap.parse_args()
     res = [x for p in sorted(glob.glob(str(ROOT / a.glob))) if (x := check(Path(p)))]
     worst = max(res, key=lambda x: abs(x["diff"]))

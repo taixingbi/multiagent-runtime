@@ -1,6 +1,6 @@
 # E1.5s Controller Design
 
-Status: **draft for G-E1.5s-P0 approval.** No code is written until approval. Implementation goes in `src/e16/` and reuses `src/e15/policies.py` (the `Observation`/`Policy` API, `LeakError`, `GuardedClient`). E1.5 code is not modified.
+Status: **draft for G-E1.5s-P0 approval.** No code is written until approval. Implementation goes in `src/e15s/` and reuses `src/e15/policies.py` (the `Observation`/`Policy` API, `LeakError`, `GuardedClient`). E1.5 code is not modified.
 
 ## 1. Controllers
 

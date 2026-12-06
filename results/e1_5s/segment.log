@@ -83,3 +83,4 @@ ready
 {"name": "B01cal_W0_token_budget_B6F_s802", "wall_s": 364.87, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 9, "max_arrival_lag_s": 0.0} 
 {"name": "B01cal_W0_token_budget_B8F_s802", "wall_s": 320.1, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
 2026-12-05 21:50:13 ET done B01_cal
+2026-12-05 21:50:21 ET segment complete: B01_cal

@@ -1,7 +1,7 @@
 """Pre-registered selections from pilot blocks (controller_design.md section 4). Pure post-processing.
 
-  uv run python scripts/e16_select.py cal   -> results/e1_6/tables/b01_cal.json   (C1 L, C2 B, C1b TTFT target)
-  uv run python scripts/e16_select.py orc   -> results/e1_6/tables/b01_orc.json   (O1 budget per workload)
+  uv run python scripts/e15s_select.py cal   -> results/e1_5s/tables/b01_cal.json   (C1 L, C2 B, C1b TTFT target)
+  uv run python scripts/e15s_select.py orc   -> results/e1_5s/tables/b01_orc.json   (O1 budget per workload)
 
 cal: per controller, the candidate with the highest mean goodput over calibration seeds 801-802; ties (equal to
      3 decimals) go to the smaller value. orc: per workload, the highest goodput on seed 821; ties go to the budget
@@ -16,14 +16,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from e16_metrics import ROOT, TAB, load_slo, run_metrics
+from e15s_metrics import ROOT, TAB, load_slo, run_metrics
 
-PILOT = ROOT / "results/e1_6/raw/pilot"
+PILOT = ROOT / "results/e1_5s/raw/pilot"
 KEY = {"fixed": "limit", "token_budget": "budget", "aimd": "ttft_target_ms"}
 
 
 def cal() -> None:
-    man = json.loads((ROOT / "configs/e1_6/B01_cal.json").read_text())
+    man = json.loads((ROOT / "configs/e1_5s/B01_cal.json").read_text())
     slo = load_slo()
     rows = [run_metrics(PILOT / x["name"], slo) | {"args": x["policy_args"]} for x in man["runs"]]
     by: dict = {}
@@ -49,7 +49,7 @@ def cal() -> None:
 
 
 def orc() -> None:
-    man = json.loads((ROOT / "configs/e1_6/B01_orc.json").read_text())
+    man = json.loads((ROOT / "configs/e1_5s/B01_orc.json").read_text())
     B = json.loads((TAB / "b01_cal.json").read_text())["best"]["token_budget"]["budget"]
     slo = load_slo()
     best, table = {}, []
@@ -60,7 +60,7 @@ def orc() -> None:
         by.setdefault(wid, []).append((x["policy_args"], m))
         table.append({"workload": wid, "budget": x["policy_args"]["budget"], "goodput": m["goodput"],
                       "attainment": m["attainment"], "inflight_mean": m["inflight_mean"], "kv_peak": m["kv_peak"]})
-    from e16_make_manifests import WORKLOADS, tag
+    from e15s_make_manifests import WORKLOADS, tag
 
     ids = {tag(w): w for w in WORKLOADS}
     for wtag, rs in by.items():

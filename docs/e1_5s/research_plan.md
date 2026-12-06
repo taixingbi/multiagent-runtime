@@ -1,6 +1,6 @@
 # E1.5s Research Plan: Token-Budget Generalization under Dynamic Workload Shift
 
-Platform 3, `multiagent-runtime`. A supplementary study of E1.5 (E1.5 complete, G-E1.5 PASS, 2026-12-05), not a separate major phase; E2 is not started. Formerly named E1.6; renamed 2026-12-05 (administrative only, see `naming.md`). Plan written 2026-12-05 (P0).
+Platform 3, `multiagent-runtime`. A supplementary study of E1.5 (E1.5 complete, G-E1.5 PASS, 2026-12-05), not a separate major phase; E2 is not started. Formerly named E1.5s; renamed 2026-12-05 (administrative only, see `naming.md`). Plan written 2026-12-05 (P0).
 
 ## Why E1.5s
 
@@ -66,9 +66,9 @@ Each gate depends on experimental integrity, not on positive findings.
 
 ## Deliverables
 
-All under `docs/e1_6/`:
+All under `docs/e1_5s/`:
 
 - written at P0: `research_plan.md`, `evidence_review.md`, `literature_review.md`, `novelty_analysis.md`, `experimental_protocol.md`, `workload_definitions.md`, `controller_design.md`;
 - living documents, started at P0: `gate_report.md`, `final_report.md` (skeleton), `decisions.md`, `progress.md`.
 
-Raw data will go to `results/e1_6/` and manifests to `configs/e1_6/`.
+Raw data will go to `results/e1_5s/` and manifests to `configs/e1_5s/`.

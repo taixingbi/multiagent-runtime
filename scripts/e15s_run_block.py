@@ -1,14 +1,14 @@
-"""Execute one frozen E1.6 manifest, resumably, on gpu-node-1 against localhost (E-D11).
+"""Execute one frozen E1.5s manifest, resumably, on gpu-node-1 against localhost (E-D11).
 
-  uv run python scripts/e16_run_block.py B00 [--mock] [--dry-run] [--only NAME]
+  uv run python scripts/e15s_run_block.py B00 [--mock] [--dry-run] [--only NAME]
 
-* Verifies the manifest's sha256 against configs/e1_6/manifest_index.json.
+* Verifies the manifest's sha256 against configs/e1_5s/manifest_index.json.
 * Verifies the live server's command matches the manifest's serving mode (src/e15/serving.py), and that no other
   GPU compute process exists; refuses otherwise.
 * Skips runs whose meta.json exists (resume); never overwrites. A failed run's partial directory is moved to
-  results/e1_6/raw/_failed/<name>_<utc> and the run is retried once; a second failure stops the manifest.
+  results/e1_5s/raw/_failed/<name>_<utc> and the run is retried once; a second failure stops the manifest.
 * Code is rsynced to ~/e16_runner/ on the node (separate from E1/E1.5 runners); each finished run is fetched back.
-* Tracking: results/e1_6/block_tracking.jsonl (UTC + ET), results/e1_6/run_index.jsonl, results/e1_6/state.json.
+* Tracking: results/e1_5s/block_tracking.jsonl (UTC + ET), results/e1_5s/run_index.jsonl, results/e1_5s/state.json.
 """
 
 from __future__ import annotations
@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from e15 import serving
 
-EXP = ROOT / "configs/e1_6"
-RES = ROOT / "results/e1_6"
+EXP = ROOT / "configs/e1_5s"
+RES = ROOT / "results/e1_5s"
 ET = ZoneInfo("America/New_York")
 NODE = "gpu-node-1"
 REMOTE_ROOT = "e16_runner/multiagent-runtime"
@@ -89,7 +89,7 @@ def set_current(cur: dict | None) -> None:
 
 
 def sync(git: str) -> None:
-    ssh(f"mkdir -p {REMOTE_ROOT}/results/e1_6/raw")
+    ssh(f"mkdir -p {REMOTE_ROOT}/results/e1_5s/raw")
     subprocess.run(["rsync", "-a", "--delete", "--exclude", "__pycache__", "src", "scripts", "configs",
                     f"{NODE}:{REMOTE_ROOT}/"], cwd=ROOT, check=True)
 
@@ -97,7 +97,7 @@ def sync(git: str) -> None:
 def run_remote(run: dict, stage: str, git: str) -> int:
     args = " ".join(f"'{x}'" for x in args_of(run))
     inner = (f"cd {REMOTE_ROOT} && E1_BASE_URL=http://localhost:8000 E1_NODE_LOCAL=1 E1_GIT={git} "
-             f"{REMOTE_PY} scripts/e16_run.py {args}")
+             f"{REMOTE_PY} scripts/e15s_run.py {args}")
     p = subprocess.run(["ssh", "-o", "BatchMode=yes", NODE, inner], text=True, capture_output=True, check=False)
     print((p.stdout or "").strip()[-400:], (p.stderr or "").strip()[-600:] if p.returncode else "")
     return p.returncode
@@ -106,7 +106,7 @@ def run_remote(run: dict, stage: str, git: str) -> int:
 def fetch(run: dict, stage: str) -> None:
     dst = RES / "raw" / stage
     dst.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["rsync", "-a", f"{NODE}:{REMOTE_ROOT}/results/e1_6/raw/{stage}/{run['name']}", str(dst)],
+    subprocess.run(["rsync", "-a", f"{NODE}:{REMOTE_ROOT}/results/e1_5s/raw/{stage}/{run['name']}", str(dst)],
                    check=False, capture_output=True)
 
 
@@ -125,11 +125,11 @@ def main() -> None:
     print(json.dumps({"manifest": a.key, "server": man["server"], "runs": len(runs), "pending": len(pending)}))
     if a.dry_run:
         for x in pending:
-            print("e16_run.py " + " ".join(args_of(x)))
+            print("e15s_run.py " + " ".join(args_of(x)))
         return
     if a.mock:
         for x in pending:
-            subprocess.run([sys.executable, str(ROOT / "scripts/e16_run.py"), *args_of(x), "--mock"], check=True)
+            subprocess.run([sys.executable, str(ROOT / "scripts/e15s_run.py"), *args_of(x), "--mock"], check=True)
         return
     mode, n_gpu = live_mode()
     if mode != man["server"] or n_gpu != 1:
@@ -160,7 +160,7 @@ def main() -> None:
             failed.parent.mkdir(parents=True, exist_ok=True)
             if (base / x["name"]).exists():
                 (base / x["name"]).rename(failed)
-            ssh(f"rm -rf {REMOTE_ROOT}/results/e1_6/raw/{stage}/{x['name']}", check=False)
+            ssh(f"rm -rf {REMOTE_ROOT}/results/e1_5s/raw/{stage}/{x['name']}", check=False)
             if attempt == 2:
                 set_current(None)
                 track({"event": "manifest_stopped", "manifest": a.key, "run": x["name"]})

@@ -1,12 +1,12 @@
-"""One E1.6 run (docs/e1_6/experimental_protocol.md).
+"""One E1.5s run (docs/e1_5s/experimental_protocol.md).
 
-  open loop : e16_run.py --stage confirm --name X --seed 831 --shape W0 --rate 0.9 --duration 240 [--burst '[60,9,5]']
+  open loop : e15s_run.py --stage confirm --name X --seed 831 --shape W0 --rate 0.9 --duration 240 [--burst '[60,9,5]']
               --policy token_budget --policy-args '{"budget": 30000}' --obs app [--drain-cap 120]
-  phased    : e16_run.py ... --schedule '[{"t0":0,"t1":180,"shape":"W0","rate":0.9}, ...]'
-  isolated  : e16_run.py --stage pilot --name X --seed 861 --shape OUT-U --iso 20
+  phased    : e15s_run.py ... --schedule '[{"t0":0,"t1":180,"shape":"W0","rate":0.9}, ...]'
+  isolated  : e15s_run.py --stage pilot --name X --seed 861 --shape OUT-U --iso 20
   common    : --kv-events, --no-reset, --mock
 
-Writes results/e1_6/raw/<stage>/<name>/ (mock: results/e1_6/_mock/<name>/): trace.jsonl, request_ledger.jsonl,
+Writes results/e1_5s/raw/<stage>/<name>/ (mock: results/e1_5s/_mock/<name>/): trace.jsonl, request_ledger.jsonl,
 request_manifest.jsonl, workflows.jsonl, sched_trace.jsonl, metrics_ts.jsonl, metrics_delta.json, gpu.csv,
 kv_events.jsonl, meta.json.
 """
@@ -30,9 +30,9 @@ from e1.client import SAMPLING_PINS, VLLMClient
 from e1.prompts import template_registry
 from e1.telemetry import GpuSampler, MetricsPoller, base_url_from_env, delta, snapshot
 from e15.client import GuardedClient, MockStreamClient, StreamClient
-from e16 import workload as W
-from e16.driver import RunCfg, isolated, open_loop
-from e16.policies import MODES, ServerView, has_engine, make_policy
+from e15s import workload as W
+from e15s.driver import RunCfg, isolated, open_loop
+from e15s.policies import MODES, ServerView, has_engine, make_policy
 
 ET = ZoneInfo("America/New_York")
 
@@ -57,7 +57,7 @@ def main() -> None:
     ap.add_argument("--mock", action="store_true")
     a = ap.parse_args()
 
-    out = ROOT / "results/e1_6" / ("_mock" if a.mock else f"raw/{a.stage}") / a.name
+    out = ROOT / "results/e1_5s" / ("_mock" if a.mock else f"raw/{a.stage}") / a.name
     if (out / "meta.json").exists():
         sys.exit(f"{out} already complete; refusing to overwrite")
     out.mkdir(parents=True, exist_ok=True)

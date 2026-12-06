@@ -1,12 +1,12 @@
-"""Generate the frozen E1.6 manifests (configs/e1_6/*.json + manifest_index.json). Deterministic.
+"""Generate the frozen E1.5s manifests (configs/e1_5s/*.json + manifest_index.json). Deterministic.
 
-Each manifest: {"block", "stage", "server", "runs": [{"name", **e16_run args}]}. Later manifests are added only
+Each manifest: {"block", "stage", "server", "runs": [{"name", **e15s_run args}]}. Later manifests are added only
 after the block they depend on (B00 -> B01_cal -> B01_orc -> B01), with values taken from frozen analysis tables
-(results/e1_6/tables/*.json); once frozen, a manifest is never edited (a change means a new manifest name).
+(results/e1_5s/tables/*.json); once frozen, a manifest is never edited (a change means a new manifest name).
 Seeds by purpose (workload_definitions.md section 7): calibration 801-802, oracle 821, confirm 831-833,
 isolated 861-862. Open-loop runs of one seed share the trace on purpose (matched across controllers).
 
-  uv run python scripts/e16_make_manifests.py
+  uv run python scripts/e15s_make_manifests.py
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "configs/e1_6"
+OUT = ROOT / "configs/e1_5s"
 
 ISO_SHAPES = ["W0", "IN-S", "IN-L", "OUT-M", "OUT-L", "EQ-P", "EQ-D", "OUT-U", "SH-50", "SH-90", "NR", "SHORT"]
 ISO_SEEDS = (861, 862)
@@ -53,7 +53,7 @@ def b00() -> dict:
             "note": "frozen at P1 start (E16-D07): isolated x 12 shapes x 2 seeds; lambda0 pilot native vs fixed L=16"}
 
 
-TAB = ROOT / "results/e1_6/tables"
+TAB = ROOT / "results/e1_5s/tables"
 L_GRID = (8, 10, 12, 14, 16, 20)
 B_MULT = (6, 8, 10, 12, 14, 16, 20, 24)  # x F(W0)
 AIMD_GRID = (1000, 2000, 4000)
@@ -117,7 +117,7 @@ def b01_orc(b00t: dict, cal: dict) -> dict:
         for m in ORC_MULT:
             runs.append(ol(f"B01orc_{tag(wid)}_B{m}x_s{ORC_SEED}", "pilot", ORC_SEED, shape, rate_of(wid, b00t),
                            "token_budget", "app", {"budget": round(m * B)}, burst))
-    return {"block": "B01", "stage": "pilot", "server": "S-obs", "runs": runs,
+    return {"block": "B01_orc", "stage": "pilot", "server": "S-obs", "runs": runs,
             "note": f"oracle selection around frozen C2 budget {B}; diagnostic only"}
 
 

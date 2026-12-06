@@ -1,4 +1,4 @@
-"""B00 analysis -> results/e1_6/tables/b00.json (pure post-processing of frozen B00 runs).
+"""B00 analysis -> results/e1_5s/tables/b00.json (pure post-processing of frozen B00 runs).
 
 * per shape (isolated, c = 1, 2 seeds): median workflow latency -> SLO = 4 x median (workload_definitions.md 8);
   OUT-U: least-squares fit latency = a + b * sum(realized output tokens) -> per-workflow SLO = 4 x fit;
@@ -9,7 +9,7 @@
   the qualifying-closest rate (smallest shortfall), recorded with the reason.
 * token-volume matched rates lambda_k = lambda0 * V_total(W0) / V_total(k).
 
-  uv run python scripts/e16_b00.py [--root results/e1_6/raw/pilot]
+  uv run python scripts/e15s_b00.py [--root results/e1_5s/raw/pilot]
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from e16_metrics import ROOT, TAB, jl, q, run_metrics
+from e15s_metrics import ROOT, TAB, jl, q, run_metrics
 
 MULT = 4.0
 
@@ -63,10 +63,10 @@ def shape_stats(dirs: list[Path]) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(ROOT / "results/e1_6/raw/pilot"))
+    ap.add_argument("--root", default=str(ROOT / "results/e1_5s/raw/pilot"))
     a = ap.parse_args()
     base = Path(a.root)
-    man = json.loads((ROOT / "configs/e1_6/B00.json").read_text())
+    man = json.loads((ROOT / "configs/e1_5s/B00.json").read_text())
     iso = {}
     for x in man["runs"]:
         if "iso" in x:

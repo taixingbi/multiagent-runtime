@@ -1,6 +1,6 @@
-"""B01 analysis (G-E1.6-P1): frozen-budget generalization (H1) and the pre-registered B02-scope rule.
+"""B01 analysis (G-E1.5s-P1): frozen-budget generalization (H1) and the pre-registered B02-scope rule.
 
-  uv run python scripts/e16_b01.py   -> results/e1_6/tables/b01.json, b01_runs.jsonl
+  uv run python scripts/e15s_b01.py   -> results/e1_5s/tables/b01.json, b01_runs.jsonl
 
 Per workload x controller (C0 native, C1 fixed, C1b AIMD, C2 W0-frozen budget, O1 per-workload oracle): mean SLO
 attainment and goodput over seeds 831-833. Paired contrasts per seed (matched traces), absolute attainment points:
@@ -22,8 +22,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from e16_make_manifests import WORKLOADS, tag
-from e16_metrics import ROOT, TAB, load_slo, run_metrics
+from e15s_make_manifests import WORKLOADS, tag
+from e15s_metrics import ROOT, TAB, load_slo, run_metrics
 
 T975_DF2 = 4.303
 
@@ -52,9 +52,9 @@ def contrast(a: dict, b: dict) -> dict | None:
 
 
 def main() -> None:
-    man = json.loads((ROOT / "configs/e1_6/B01.json").read_text())
+    man = json.loads((ROOT / "configs/e1_5s/B01.json").read_text())
     slo = load_slo()
-    base = ROOT / "results/e1_6/raw/confirm"
+    base = ROOT / "results/e1_5s/raw/confirm"
     rows = []
     for x in man["runs"]:
         d = base / x["name"]

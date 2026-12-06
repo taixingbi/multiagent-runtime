@@ -1,4 +1,4 @@
-"""E1.6 workloads (docs/e1_6/workload_definitions.md): per-workflow shapes, phased schedules, deterministic traces.
+"""E1.5s workloads (docs/e1_5s/workload_definitions.md): per-workflow shapes, phased schedules, deterministic traces.
 
 A *shape* fixes what one workflow looks like (document size, per-stage output caps, hidden realized output lengths,
 cross-workflow sharing, independent stages, short-class mix). A *schedule* is a list of segments over the offered

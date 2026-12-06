@@ -1,15 +1,15 @@
-"""E1.6 preflight (experimental_protocol.md section 1). Reuses E1's P1/P3/P5 and E1.5's P2 (serving-mode args).
+"""E1.5s preflight (experimental_protocol.md section 1). Reuses E1's P1/P3/P5 and E1.5's P2 (serving-mode args).
 
-  uv run python scripts/e16_preflight.py --mode S-obs [--live] [--offline] [--samples 1]
+  uv run python scripts/e15s_preflight.py --mode S-obs [--live] [--offline] [--samples 1]
 
 P1 idle        0 running / 0 waiting; every external occupant released (configs/gpu_external_occupancy.json)
 P2 serving     one `vllm serve`; args equal the expected mode (src/e15/serving.py); version, model, dev mode; one
                GPU compute process
 P3 scope       no cloud-provider SDK code in src/ and scripts/
-P4 manifests   every E1.6 manifest matches its frozen sha256 and regenerates byte-identically
+P4 manifests   every E1.5s manifest matches its frozen sha256 and regenerates byte-identically
 P5 repo        tests pass, git clean, disk space
-P6 lengths     (--live) the largest E1.6 verifier prompt + cap of every shape fits 4,096; one real long request succeeds
-Writes results/e1_6/preflight/<utc>.json.
+P6 lengths     (--live) the largest E1.5s verifier prompt + cap of every shape fits 4,096; one real long request succeeds
+Writes results/e1_5s/preflight/<utc>.json.
 """
 
 from __future__ import annotations
@@ -34,9 +34,9 @@ MAX_MODEL_LEN = 4096
 
 
 def p4_manifests() -> dict:
-    import e16_make_manifests as mk
+    import e15s_make_manifests as mk
 
-    d = ROOT / "configs/e1_6"
+    d = ROOT / "configs/e1_5s"
     p = d / "manifest_index.json"
     if not p.exists():
         return {"pass": False, "error": "no manifest index"}
@@ -52,8 +52,8 @@ def p4_manifests() -> dict:
 def p6_lengths() -> dict:
     from e1.client import VLLMClient
     from e1.telemetry import base_url_from_env
-    from e16 import workload as W
-    from e16.driver import stage_messages
+    from e15s import workload as W
+    from e15s.driver import stage_messages
 
     c = VLLMClient(base_url_from_env())
     worst = {}
@@ -95,7 +95,7 @@ def main() -> None:
     res["pass"] = all(v["pass"] for k, v in res.items() if k.startswith("P"))
     print(json.dumps(res, indent=1))
     if not a.offline:
-        out = ROOT / "results/e1_6/preflight"
+        out = ROOT / "results/e1_5s/preflight"
         out.mkdir(parents=True, exist_ok=True)
         (out / f"{datetime.now(UTC).strftime('%Y-%m-%dT%H%M%S%z')}.json").write_text(json.dumps(res, indent=1))
     sys.exit(0 if res["pass"] else 1)

@@ -4,7 +4,7 @@ The gauge counts referenced blocks; KV events report hashed blocks stored/remove
 cached), so we compare *onsets*: blocks newly stored per poll interval (events, event timestamps) vs the positive
 gauge increment over the same interval. The lag is the event-series shift (-3..+3 s, 0.05 s steps) that maximises
 the Pearson correlation. Poll interval is the runner's MetricsPoller (~1 s), so resolution is bounded by it.
-Pass: |lag| <= 1 s on every run.  Output: results/e1_6/tables/gt2_live.json
+Pass: |lag| <= 1 s on every run.  Output: results/e1_5s/tables/gt2_live.json
 """
 
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "results/e1_6/raw/pilot"
+RAW = ROOT / "results/e1_5s/raw/pilot"
 
 
 def lag_of(run: Path) -> dict:
@@ -48,7 +48,7 @@ def main() -> None:
     ok = all(abs(r["lag_s"]) <= 1.0 for r in rows)
     out = {"rule": "|lag| <= 1 s on every B00 open-loop run", "pass": ok, "runs": rows,
            "max_abs_lag_s": max(abs(r["lag_s"]) for r in rows)}
-    (ROOT / "results/e1_6/tables/gt2_live.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "results/e1_5s/tables/gt2_live.json").write_text(json.dumps(out, indent=1))
     for r in rows:
         print(r)
     print("PASS" if ok else "FAIL", out["max_abs_lag_s"])

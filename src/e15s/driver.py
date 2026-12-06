@@ -1,4 +1,4 @@
-"""E1.6 drivers: open loop over a deterministic trace (stationary or phased) and isolated sequential runs (c = 1).
+"""E1.5s drivers: open loop over a deterministic trace (stationary or phased) and isolated sequential runs (c = 1).
 
 Same request body as E1/E1.5 (e15 StreamClient: sampling pins, streaming usage, fixed-output mode). Every workflow
 is the 3-stage P2 chain, or WL-I's independent stages (shape NR). Per-workflow realized output lengths come from
@@ -20,8 +20,8 @@ from pathlib import Path
 
 from e1.prompts import build_messages
 from e15.driver import filler
-from e16.policies import AppInfo, ClientStats, Observation, Policy, WfInfo, has_app, has_engine
-from e16.workload import N_STAGES, tasks_for
+from e15s.policies import AppInfo, ClientStats, Observation, Policy, WfInfo, has_app, has_engine
+from e15s.workload import N_STAGES, tasks_for
 
 STAGES = ("planner", "executor", "verifier")
 LAYOUT = "P2"

@@ -1,0 +1,236 @@
+{
+ "best": {
+  "fixed": {
+   "limit": 20
+  },
+  "token_budget": {
+   "budget": 50192
+  },
+  "aimd": {
+   "ttft_target_ms": 2000
+  }
+ },
+ "table": [
+  {
+   "policy": "aimd",
+   "args": {
+    "ttft_target_ms": 1000
+   },
+   "value": 1000,
+   "n": 2,
+   "goodput_mean": 0.6354166666666667,
+   "attainment_mean": 0.5709851219779017,
+   "lat_p95_mean": 37.373093366622925,
+   "inflight_mean": 8.991748107693782,
+   "kv_peak": 0.49109633125938634
+  },
+  {
+   "policy": "aimd",
+   "args": {
+    "ttft_target_ms": 2000
+   },
+   "value": 2000,
+   "n": 2,
+   "goodput_mean": 0.8833333333333333,
+   "attainment_mean": 0.7852532545673341,
+   "lat_p95_mean": 21.581543564796448,
+   "inflight_mean": 16.160375206396104,
+   "kv_peak": 0.971894443252521
+  },
+  {
+   "policy": "aimd",
+   "args": {
+    "ttft_target_ms": 4000
+   },
+   "value": 4000,
+   "n": 2,
+   "goodput_mean": 0.8791666666666667,
+   "attainment_mean": 0.7816431462640849,
+   "lat_p95_mean": 22.267377138137817,
+   "inflight_mean": 16.289014821272886,
+   "kv_peak": 0.971894443252521
+  },
+  {
+   "policy": "fixed",
+   "args": {
+    "limit": 8
+   },
+   "value": 8,
+   "n": 2,
+   "goodput_mean": 0.475,
+   "attainment_mean": 0.4257739853407724,
+   "lat_p95_mean": 51.60421109199524,
+   "inflight_mean": 7.254332700822264,
+   "kv_peak": 0.21089894872344994
+  },
+  {
+   "policy": "fixed",
+   "args": {
+    "limit": 10
+   },
+   "value": 10,
+   "n": 2,
+   "goodput_mean": 0.5833333333333334,
+   "attainment_mean": 0.5232810961601575,
+   "lat_p95_mean": 36.90886902809143,
+   "inflight_mean": 8.88959731543624,
+   "kv_peak": 0.26153186011585494
+  },
+  {
+   "policy": "fixed",
+   "args": {
+    "limit": 12
+   },
+   "value": 12,
+   "n": 2,
+   "goodput_mean": 0.6895833333333333,
+   "attainment_mean": 0.6168499070123619,
+   "lat_p95_mean": 27.272783637046814,
+   "inflight_mean": 10.447959575987259,
+   "kv_peak": 0.3158120574983909
+  },
+  {
+   "policy": "fixed",
+   "args": {
+    "limit": 14
+   },
+   "value": 14,
+   "n": 2,
+   "goodput_mean": 0.8020833333333333,
+   "attainment_mean": 0.7145894869270321,
+   "lat_p95_mean": 22.887523651123047,
+   "inflight_mean": 11.744663636989603,
+   "kv_peak": 0.36580133018665517
+  },
+  {
+   "policy": "fixed",
+   "args": {
+    "limit": 16
+   },
+   "value": 16,
+   "n": 2,
+   "goodput_mean": 0.8416666666666667,
+   "attainment_mean": 0.7493299420194728,
+   "lat_p95_mean": 20.91594672203064,
+   "inflight_mean": 12.79601876995444,
+   "kv_peak": 0.4155760566402059
+  },
+  {
+   "policy": "fixed",
+   "args": {
+    "limit": 20
+   },
+   "value": 20,
+   "n": 2,
+   "goodput_mean": 0.9375,
+   "attainment_mean": 0.8338734821135543,
+   "lat_p95_mean": 20.142430782318115,
+   "inflight_mean": 14.452008903973729,
+   "kv_peak": 0.5224200815275692
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 12548
+   },
+   "value": 12548,
+   "n": 2,
+   "goodput_mean": 0.13125,
+   "attainment_mean": 0.1167405097910513,
+   "lat_p95_mean": 118.95944941043854,
+   "inflight_mean": 4.471074380165289,
+   "kv_peak": 0.13602231280841026
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 16731
+   },
+   "value": 16731,
+   "n": 2,
+   "goodput_mean": 0.29375,
+   "attainment_mean": 0.26251230718739743,
+   "lat_p95_mean": 66.37666034698486,
+   "inflight_mean": 6.416666666666667,
+   "kv_peak": 0.18794250160909676
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 20914
+   },
+   "value": 20914,
+   "n": 2,
+   "goodput_mean": 0.5375,
+   "attainment_mean": 0.48196997046275025,
+   "lat_p95_mean": 43.3669867515564,
+   "inflight_mean": 8.131578947368421,
+   "kv_peak": 0.2351426732460845
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 25096
+   },
+   "value": 25096,
+   "n": 2,
+   "goodput_mean": 0.6166666666666667,
+   "attainment_mean": 0.5526952740400394,
+   "lat_p95_mean": 31.897890329360962,
+   "inflight_mean": 9.685648019939077,
+   "kv_peak": 0.28920832439390687
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 29279
+   },
+   "value": 29279,
+   "n": 2,
+   "goodput_mean": 0.7479166666666667,
+   "attainment_mean": 0.667569193742479,
+   "lat_p95_mean": 24.43987226486206,
+   "inflight_mean": 11.120381739033373,
+   "kv_peak": 0.3417721518987342
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 33462
+   },
+   "value": 33462,
+   "n": 2,
+   "goodput_mean": 0.8354166666666667,
+   "attainment_mean": 0.7439147795645991,
+   "lat_p95_mean": 21.848211765289307,
+   "inflight_mean": 12.28833658592584,
+   "kv_peak": 0.3911177858828577
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 41827
+   },
+   "value": 41827,
+   "n": 2,
+   "goodput_mean": 0.9270833333333333,
+   "attainment_mean": 0.8242260146592276,
+   "lat_p95_mean": 19.977768421173096,
+   "inflight_mean": 14.063213919240441,
+   "kv_peak": 0.49688907959665307
+  },
+  {
+   "policy": "token_budget",
+   "args": {
+    "budget": 50192
+   },
+   "value": 50192,
+   "n": 2,
+   "goodput_mean": 0.975,
+   "attainment_mean": 0.866453342085111,
+   "lat_p95_mean": 20.611483812332153,
+   "inflight_mean": 15.062179487179488,
+   "kv_peak": 0.5953658013301866
+  }
+ ]
+}

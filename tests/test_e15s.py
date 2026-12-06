@@ -1,4 +1,4 @@
-"""E1.6 workload, controller and leakage tests (mock backend only; no GPU)."""
+"""E1.5s workload, controller and leakage tests (mock backend only; no GPU)."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ import time
 import pytest
 
 from e15.client import GuardedClient, MockStreamClient
-from e16 import workload as W
-from e16.driver import Dispatcher, RunCfg, app_info, isolated, make_info, open_loop
-from e16.policies import (
+from e15s import workload as W
+from e15s.driver import Dispatcher, RunCfg, app_info, isolated, make_info, open_loop
+from e15s.policies import (
     AppInfo,
     ClientStats,
     LeakError,
@@ -98,7 +98,7 @@ def test_leakage_rules():
     with pytest.raises(LeakError):
         make_policy("token_budget", "engine", {"budget": 1})
     make_policy("token_budget", "white", {"budget": 1})
-    cfg = RunCfg(GuardedClient(MockStreamClient()), __import__("pathlib").Path("/tmp/e16_test_unused"), "x", 1, "app")
+    cfg = RunCfg(GuardedClient(MockStreamClient()), __import__("pathlib").Path("/tmp/e15s_test_unused"), "x", 1, "app")
     with pytest.raises(ValueError):
         Dispatcher(cfg, make_policy("native", "app", {}), server_view=object())
 
@@ -161,7 +161,7 @@ def test_downstream_manifests_from_tables(tmp_path, monkeypatch):
     from pathlib import Path
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-    import e16_make_manifests as mk
+    import e15s_make_manifests as mk
 
     v = {"W0": 5600, "IN-S": 3400, "IN-L": 10200, "OUT-M": 6300, "OUT-L": 7300, "EQ-P": 10000, "EQ-D": 5500,
          "OUT-U": 5800, "SH-50": 5700, "SH-90": 5700, "NR": 5700, "SHORT": 2200}

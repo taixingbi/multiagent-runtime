@@ -1,6 +1,6 @@
-"""E1.6 per-run metrics (pure post-processing; experimental_protocol.md section 3).
+"""E1.5s per-run metrics (pure post-processing; experimental_protocol.md section 3).
 
-SLOs come from results/e1_6/tables/b00.json (isolated baselines): per shape, 4 x median isolated latency; OUT-U
+SLOs come from results/e1_5s/tables/b00.json (isolated baselines): per shape, 4 x median isolated latency; OUT-U
 per workflow, 4 x the isolated latency predicted from realized output tokens; MIX-50's short class uses SHORT.
 Latency is from arrival (admission queueing included). A workflow finishing after t0 + offered period + drain cap
 is incomplete. Goodput = SLO-met workflows / offered period; attainment = SLO-met / offered.
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TAB = ROOT / "results/e1_6/tables"
+TAB = ROOT / "results/e1_5s/tables"
 
 
 def jl(p: Path) -> list[dict]:

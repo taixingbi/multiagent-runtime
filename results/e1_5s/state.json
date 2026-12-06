@@ -1,0 +1,30 @@
+{
+ "experiment": "E1.5s (formerly E1.6; supplementary study of E1.5)",
+ "updated_et": "2026-12-05 21:52 ET",
+ "blocks_done": [
+  "P0",
+  "B00-I",
+  "B00",
+  "B01_cal"
+ ],
+ "next_block": "B01_orc (60 runs, S-obs) -> B01 -> G-E1.5s-P1 report (stop for owner)",
+ "gpu_held": false,
+ "current_serving": "S-obs",
+ "rules": [
+  "no push",
+  "no E2",
+  "E1 and E1.5 immutable",
+  "one GPU gpu-node-1 only",
+  "restore S-orig at end",
+  "no AWS/Bedrock/RL/new topologies",
+  "stop at G-E1.5s-P1"
+ ],
+ "current": null,
+ "lambda0": 1.1,
+ "frozen": {
+  "lambda0": 1.1,
+  "C1_L": 20,
+  "C2_budget": 50192,
+  "C1b_ttft_ms": 2000
+ }
+}

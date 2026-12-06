@@ -11,10 +11,17 @@
    "server": "S-obs",
    "sha256": "8fc4b2a9a8ccb2a1f2fd38b8a5297525c4e93c6a27a977258f362b276def6905",
    "stage": "pilot"
+  },
+  "B01_orc.json": {
+   "runs": 60,
+   "server": "S-obs",
+   "sha256": "9a68f6dab9bbb956ca05a064e312b7bce1f7ea7e0c4dc451c9d9e1486814a2cb",
+   "stage": "pilot"
   }
  },
  "order": [
   "B00",
-  "B01_cal"
+  "B01_cal",
+  "B01_orc"
  ]
 }

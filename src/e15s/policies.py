@@ -1,4 +1,4 @@
-"""E1.6 admission controllers and information model (docs/e1_6/controller_design.md).
+"""E1.5s admission controllers and information model (docs/e1_5s/controller_design.md).
 
 Information modes (what a controller may observe):
 

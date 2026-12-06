@@ -14,12 +14,12 @@
 
 | Old | New | When |
 |---|---|---|
-| `docs/e1_6/` | `docs/e1_5s/` | done 20:1x ET, while B01-cal ran (docs are not read by the runner) |
-| `src/e16/` (package `e16`) | `src/e15s/` (package `e15s`) | at the B01-cal → B01-orc boundary |
-| `scripts/e16_*.py`, `scripts/e16_segment.sh` | `scripts/e15s_*.py`, `scripts/e15s_segment.sh` | same boundary |
-| `tests/test_e16.py` | `tests/test_e15s.py` | same boundary |
-| `configs/e1_6/` | `configs/e1_5s/` (manifest bytes and sha256 unchanged) | same boundary |
-| `results/e1_6/` (raw, tables, tracking, preflight) | `results/e1_5s/` (file bytes unchanged; moved with `git mv`) | same boundary |
+| `docs/e1_6/` | `docs/e1_5s/` | done 20:13–20:17 ET, while B01-cal ran (docs are not read by the runner) |
+| `src/e16/` (package `e16`) | `src/e15s/` (package `e15s`) | done 21:50–21:52 ET at the B01-cal → B01-orc boundary |
+| `scripts/e16_*.py`, `scripts/e16_segment.sh` | `scripts/e15s_*.py`, `scripts/e15s_segment.sh` | done 21:50–21:52 ET |
+| `tests/test_e16.py` | `tests/test_e15s.py` | done 21:50–21:52 ET |
+| `configs/e1_6/` | `configs/e1_5s/` (manifest bytes and sha256 unchanged) | done 21:50–21:52 ET |
+| `results/e1_6/` (raw, tables, tracking, preflight) | `results/e1_5s/` (file bytes unchanged; moved with `git mv`) | done 21:50–21:52 ET |
 
 The code, config and results moves wait for a block boundary because `run_block` rsyncs `src/`, `scripts/` and `configs/` to the GPU node, and it writes to `results/` during a block. Git history follows every file through `git mv` (`git log --follow`).
 
