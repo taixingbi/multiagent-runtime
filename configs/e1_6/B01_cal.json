@@ -1,0 +1,518 @@
+{
+ "block": "B01",
+ "note": "calibration on W0 at lambda0 = 1.1 (b00.json); F(W0) = 2091 tokens",
+ "runs": [
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L8_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 8
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L10_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 10
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L12_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 12
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L14_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 14
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L16_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L20_s801",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 20
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B6F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 12548
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B8F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 16731
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B10F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 20914
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B12F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 25096
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B14F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 29279
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B16F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 33462
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B20F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 41827
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B24F_s801",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 50192
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_aimd_T1000_s801",
+   "obs": "black",
+   "policy": "aimd",
+   "policy_args": {
+    "ttft_target_ms": 1000
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_aimd_T2000_s801",
+   "obs": "black",
+   "policy": "aimd",
+   "policy_args": {
+    "ttft_target_ms": 2000
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_aimd_T4000_s801",
+   "obs": "black",
+   "policy": "aimd",
+   "policy_args": {
+    "ttft_target_ms": 4000
+   },
+   "rate": 1.1,
+   "seed": 801,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B10F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 20914
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B12F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 25096
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B14F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 29279
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B16F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 33462
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B20F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 41827
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B24F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 50192
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_aimd_T1000_s802",
+   "obs": "black",
+   "policy": "aimd",
+   "policy_args": {
+    "ttft_target_ms": 1000
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_aimd_T2000_s802",
+   "obs": "black",
+   "policy": "aimd",
+   "policy_args": {
+    "ttft_target_ms": 2000
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_aimd_T4000_s802",
+   "obs": "black",
+   "policy": "aimd",
+   "policy_args": {
+    "ttft_target_ms": 4000
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L8_s802",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 8
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L10_s802",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 10
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L12_s802",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 12
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L14_s802",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 14
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L16_s802",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 16
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_fixed_L20_s802",
+   "obs": "black",
+   "policy": "fixed",
+   "policy_args": {
+    "limit": 20
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B6F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 12548
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  },
+  {
+   "drain_cap": 120,
+   "duration": 240,
+   "kv_events": true,
+   "name": "B01cal_W0_token_budget_B8F_s802",
+   "obs": "app",
+   "policy": "token_budget",
+   "policy_args": {
+    "budget": 16731
+   },
+   "rate": 1.1,
+   "seed": 802,
+   "shape": "W0",
+   "stage": "pilot"
+  }
+ ],
+ "server": "S-obs",
+ "stage": "pilot"
+}

@@ -1,0 +1,103 @@
+{
+ "rule": "|lag| <= 1 s on every B00 open-loop run",
+ "pass": true,
+ "runs": [
+  {
+   "run": "B00_rate_W0_0.8_fixed_s801",
+   "poll_s": 1.0074658393859863,
+   "lag_s": -0.05,
+   "corr": 0.679,
+   "corr_at_0": 0.675,
+   "n_polls": 243
+  },
+  {
+   "run": "B00_rate_W0_0.8_native_s801",
+   "poll_s": 1.0074838399887085,
+   "lag_s": -0.0,
+   "corr": 0.716,
+   "corr_at_0": 0.716,
+   "n_polls": 243
+  },
+  {
+   "run": "B00_rate_W0_1.0_fixed_s801",
+   "poll_s": 1.007449984550476,
+   "lag_s": -0.0,
+   "corr": 0.69,
+   "corr_at_0": 0.69,
+   "n_polls": 247
+  },
+  {
+   "run": "B00_rate_W0_1.0_native_s801",
+   "poll_s": 1.0074882507324219,
+   "lag_s": -0.0,
+   "corr": 0.743,
+   "corr_at_0": 0.743,
+   "n_polls": 245
+  },
+  {
+   "run": "B00_rate_W0_1.1_fixed_s801",
+   "poll_s": 1.0075595378875732,
+   "lag_s": 0.05,
+   "corr": 0.528,
+   "corr_at_0": 0.482,
+   "n_polls": 256
+  },
+  {
+   "run": "B00_rate_W0_1.1_native_s801",
+   "poll_s": 1.0075275897979736,
+   "lag_s": -0.0,
+   "corr": 0.67,
+   "corr_at_0": 0.67,
+   "n_polls": 248
+  },
+  {
+   "run": "B00_rate_W0_1.2_fixed_s801",
+   "poll_s": 1.0075174570083618,
+   "lag_s": 0.25,
+   "corr": 0.373,
+   "corr_at_0": 0.341,
+   "n_polls": 259
+  },
+  {
+   "run": "B00_rate_W0_1.2_native_s801",
+   "poll_s": 1.0075798034667969,
+   "lag_s": -0.0,
+   "corr": 0.347,
+   "corr_at_0": 0.347,
+   "n_polls": 284
+  },
+  {
+   "run": "B00_rate_W0_1.3_fixed_s801",
+   "poll_s": 1.0075150728225708,
+   "lag_s": 0.75,
+   "corr": 0.332,
+   "corr_at_0": 0.108,
+   "n_polls": 267
+  },
+  {
+   "run": "B00_rate_W0_1.3_native_s801",
+   "poll_s": 1.007580041885376,
+   "lag_s": -0.0,
+   "corr": 0.193,
+   "corr_at_0": 0.193,
+   "n_polls": 312
+  },
+  {
+   "run": "B00_rate_W0_1.4_fixed_s801",
+   "poll_s": 1.0075029134750366,
+   "lag_s": 0.85,
+   "corr": 0.321,
+   "corr_at_0": 0.089,
+   "n_polls": 277
+  },
+  {
+   "run": "B00_rate_W0_1.4_native_s801",
+   "poll_s": 1.007554054260254,
+   "lag_s": -0.0,
+   "corr": 0.145,
+   "corr_at_0": 0.145,
+   "n_polls": 341
+  }
+ ],
+ "max_abs_lag_s": 0.85
+}

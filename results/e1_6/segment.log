@@ -45,3 +45,4 @@ ready
 {"name": "B00_rate_W0_1.4_native_s801", "wall_s": 343.67, "trace_sha": "520f91f4e6684697", "offered": 330, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
 {"name": "B00_rate_W0_1.4_fixed_s801", "wall_s": 278.45, "trace_sha": "520f91f4e6684697", "offered": 330, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
 2026-12-05 19:01:35 ET done B00
+2026-12-05 19:01:38 ET segment complete: B00

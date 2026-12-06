@@ -5,9 +5,16 @@
    "server": "S-obs",
    "sha256": "de19bbf751f7f312e72203d45e1b6ef7b7bd0f930931e8a7f30ea002665e3829",
    "stage": "pilot"
+  },
+  "B01_cal.json": {
+   "runs": 34,
+   "server": "S-obs",
+   "sha256": "8fc4b2a9a8ccb2a1f2fd38b8a5297525c4e93c6a27a977258f362b276def6905",
+   "stage": "pilot"
   }
  },
  "order": [
-  "B00"
+  "B00",
+  "B01_cal"
  ]
 }
