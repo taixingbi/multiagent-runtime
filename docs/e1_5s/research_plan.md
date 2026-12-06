@@ -1,8 +1,8 @@
-# E1.6 Research Plan: Token-Budget Generalization under Dynamic Workload Shift
+# E1.5s Research Plan: Token-Budget Generalization under Dynamic Workload Shift
 
-Platform 3, `multiagent-runtime`. An independent phase between E1.5 (complete, G-E1.5 PASS, 2026-12-05) and E2 (not started). Plan written 2026-12-05 (P0).
+Platform 3, `multiagent-runtime`. A supplementary study of E1.5 (E1.5 complete, G-E1.5 PASS, 2026-12-05), not a separate major phase; E2 is not started. Formerly named E1.6; renamed 2026-12-05 (administrative only, see `naming.md`). Plan written 2026-12-05 (P0).
 
-## Why E1.6
+## Why E1.5s
 
 E1.5 found that client-side admission (a fixed limit, AIMD on TTFT, or a KV-footprint token budget) rescues an overloaded vLLM server. It also found that engine KV telemetry added nothing to its controllers, and that a black-box token budget kept 98% of its gain. All of that was measured on **stationary** workloads, each tuned on its own shape.
 
@@ -12,7 +12,7 @@ The evidence review (`evidence_review.md`) shows:
 - **The E1.5 budget tracks KV pressure, not serving pressure.** The same 63,403-token budget held KV at about 0.80 on both WL-A and WL-M. But it admitted about twice as many concurrent workflows on WL-M, and lost to a fixed limit there (0.046 vs 0.136 wf/s; overload-confounded).
 - **KV telemetry was redundant because KV never bound** under SLO-respecting controllers. E1.5 did not show that telemetry is redundant in general.
 
-E1.6 asks **when** a fixed token budget suffices, when adaptation is needed, and when engine telemetry adds value beyond what a client or application can observe.
+E1.5s asks **when** a fixed token budget suffices, when adaptation is needed, and when engine telemetry adds value beyond what a client or application can observe.
 
 ## Research questions
 
@@ -45,10 +45,10 @@ Details: `workload_definitions.md`, `controller_design.md`, `experimental_protoc
 
 | Gate | Needs | Status |
 |---|---|---|
-| G-E1.6-P0 | evidence review, literature review, novelty analysis, frozen protocol, GPU estimate | **awaiting approval** (`gate_report.md`) |
-| G-E1.6-P1 | B00, B01-cal, B01-orc, B01; H1 verdict; B02 scope decision by a pre-registered rule | — |
-| G-E1.6-P2 | B03, B02/B04, B05; H2–H5; workload-condition map | — |
-| G-E1.6-Final | statistics, report, literature re-check, S-orig restored, E1/E1.5 untouched | — |
+| G-E1.5s-P0 | evidence review, literature review, novelty analysis, frozen protocol, GPU estimate | **awaiting approval** (`gate_report.md`) |
+| G-E1.5s-P1 | B00, B01-cal, B01-orc, B01; H1 verdict; B02 scope decision by a pre-registered rule | — |
+| G-E1.5s-P2 | B03, B02/B04, B05; H2–H5; workload-condition map | — |
+| G-E1.5s-Final | statistics, report, literature re-check, S-orig restored, E1/E1.5 untouched | — |
 
 Each gate depends on experimental integrity, not on positive findings.
 

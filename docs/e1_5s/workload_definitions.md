@@ -1,10 +1,10 @@
-# E1.6 Workload Definitions
+# E1.5s Workload Definitions
 
-Status: **draft for G-E1.6-P0 approval.** All workloads use the E1/E1.5 three-stage sequential workflow (planner → executor → verifier, prompt layout P2, each child prompt extending its parent's), on Qwen2.5-7B-Instruct, vLLM 0.17.1, max model length 4,096. The only other structure used is WL-I, the existing E1.5 control (three independent requests per workflow), as the "no reuse" level. **No new workflow topology is introduced.**
+Status: **draft for G-E1.5s-P0 approval.** All workloads use the E1/E1.5 three-stage sequential workflow (planner → executor → verifier, prompt layout P2, each child prompt extending its parent's), on Qwen2.5-7B-Instruct, vLLM 0.17.1, max model length 4,096. The only other structure used is WL-I, the existing E1.5 control (three independent requests per workflow), as the "no reuse" level. **No new workflow topology is introduced.**
 
 ## 1. Constraint: the context limit
 
-All E1.6 runs stay at `--max-model-len 4096`, the S-orig and S-obs value. Measured E1.5 sizes:
+All E1.5s runs stay at `--max-model-len 4096`, the S-orig and S-obs value. Measured E1.5 sizes:
 
 | Document | Planner prompt | Verifier prompt (64-token outputs) |
 |---|---|---|
@@ -14,7 +14,7 @@ All E1.6 runs stay at `--max-model-len 4096`, the S-orig and S-obs value. Measur
 
 The verifier prompt grows by about the sum of earlier outputs plus about 115 template tokens. Every shape must satisfy verifier prompt + output ≤ 4,096. This rules out, for example, 2,400 words with 256-token outputs.
 
-**Consequence:** "long context" in E1.6 means ≤ 4k tokens. Shifts to 16k–128k contexts are **out of scope** without a serving-config change (not requested).
+**Consequence:** "long context" in E1.5s means ≤ 4k tokens. Shifts to 16k–128k contexts are **out of scope** without a serving-config change (not requested).
 
 ## 2. Reference workload W0
 

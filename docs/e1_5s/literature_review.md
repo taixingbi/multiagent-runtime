@@ -1,4 +1,4 @@
-# E1.6 Literature Review: Admission Control, Adaptive Budgets, Workload Shift and Observability
+# E1.5s Literature Review: Admission Control, Adaptive Budgets, Workload Shift and Observability
 
 Written 2026-12-05 (P0). It extends `docs/e1_5/literature_review.md` (MARS, Basin, WAIT, Service-Induced Congestion, QLM, Continuum, Scheduling the Unschedulable, VTC), which is not repeated here.
 

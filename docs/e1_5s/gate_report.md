@@ -1,6 +1,6 @@
-# E1.6 Gate Report
+# E1.5s Gate Report
 
-## G-E1.6-P0: Planning (2026-12-05, CPU only)
+## G-E1.5s-P0: Planning (2026-12-05, CPU only)
 
 **Status: ready for review. Awaiting approval. No GPU work has started.** The GPU is idle on S-orig, which was restored at the end of E1.5.
 
@@ -22,7 +22,7 @@
 1. **Approve the protocol and choose the plan size:** lean, core or full.
 2. **Approve B05's serving intervention:** restarts into S-cap-050 (an E1.5-validated mode) and back.
    - If not approved, H3 can only be tested where KV does not bind first, which E1.5 already suggests is redundant.
-3. **Approve P1 GPU work:** B00 → B01, about 1–1.4 days. P2 then proceeds only after the G-E1.6-P1 report, under the pre-registered B02-scope rule.
+3. **Approve P1 GPU work:** B00 → B01, about 1–1.4 days. P2 then proceeds only after the G-E1.5s-P1 report, under the pre-registered B02-scope rule.
 4. **Optional:** escalate to 5 seeds for primary contrasts whose CI straddles a decision threshold. This is disclosed as sequential testing, and is off by default.
 
 ### Before any GPU run (on approval)
@@ -35,14 +35,14 @@ The B00-I CPU work comes first:
 - mock dry run;
 - G-T2 prefix-counter validation on E1.5 raw data.
 
-## G-E1.6-P1: Generalization
+## G-E1.5s-P1: Generalization
 
 Not started.
 
-## G-E1.6-P2: Adaptation and observability
+## G-E1.5s-P2: Adaptation and observability
 
 Not started.
 
-## G-E1.6-Final
+## G-E1.5s-Final
 
 Not started.

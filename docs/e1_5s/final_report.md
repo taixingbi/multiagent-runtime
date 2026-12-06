@@ -1,4 +1,4 @@
-# E1.6 Final Report: Token-Budget Generalization under Dynamic Workload Shift
+# E1.5s Final Report: Token-Budget Generalization under Dynamic Workload Shift
 
 **Status: skeleton (P0).** Sections are filled in as blocks complete. No results yet.
 
@@ -40,4 +40,4 @@
 
 ## 12. Reproducibility
 
-## 13. Gate G-E1.6-Final
+## 13. Gate G-E1.5s-Final

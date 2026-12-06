@@ -1,4 +1,4 @@
-# E1.6 Evidence Review: What E1 and E1.5 Already Show About Token-Budget Generalization
+# E1.5s Evidence Review: What E1 and E1.5 Already Show About Token-Budget Generalization
 
 Written 2026-12-05 (P0, CPU only). Sources: `src/e15/policies.py`, `src/e15/driver.py`, `scripts/e15_make_manifests.py`, `configs/e1_5/profile_hist.json`, `docs/e1_5/{decisions,gate_e15a,final_report}.md`, `docs/e1_*.md`, and the raw B05_confirm/B06 run directories (`sched_trace.jsonl`, `metrics_ts.jsonl`, `request_ledger.jsonl`). Numbers marked *recomputed* were derived here from E1.5 raw data; nothing in E1 or E1.5 was modified.
 
@@ -61,7 +61,7 @@ From `sched_trace.jsonl` of B05_confirm/B06 (3 seeds each; in-flight workflows s
 
 - **The budget holds KV pressure constant across shapes** (peak ≈ 0.80 on both).
 - **It does not hold serving pressure constant.** On WL-M it admits about twice as many concurrent workflows, and each adds a decode sequence. Under a latency SLO the binding resource is decode contention (E1.5 B04, §5), so the same budget gives one third of the fixed limit's goodput.
-- **Confound.** WL-M ran at λ = 1.4 wf/s, a rate at which **every** controller missed the SLO for most workflows (best p95 ≈ 46–70 s against SLOs of 16.5–19.0 s). All controlled policies completed the full offered load (throughput 0.807 and 1.465 wf/s); they differ only in latency. The comparison is valid for "which controller is less bad under overload", not for "which generalizes under feasible load". E1.6 must choose rates at which a good controller can meet the SLO.
+- **Confound.** WL-M ran at λ = 1.4 wf/s, a rate at which **every** controller missed the SLO for most workflows (best p95 ≈ 46–70 s against SLOs of 16.5–19.0 s). All controlled policies completed the full offered load (throughput 0.807 and 1.465 wf/s); they differ only in latency. The comparison is valid for "which controller is less bad under overload", not for "which generalizes under feasible load". E1.5s must choose rates at which a good controller can meet the SLO.
 - **KV telemetry was redundant in E1.5 because KV never bound.** Under every SLO-respecting controller, KV peaked at ≤ 0.80. The white-only KV valve (kv_hi = 0.95) never fired. This is a property of the operating regime, not a general result. Telemetry could matter where KV binds before decode (smaller pool, longer contexts, lower reuse) or where token estimates diverge from real cache pressure (cross-workflow sharing, lost reuse, unknown output lengths).
 
 ## 6. Existing adaptive mechanisms
@@ -94,7 +94,7 @@ From `sched_trace.jsonl` of B05_confirm/B06 (3 seeds each; in-flight workflows s
 - It **does not** generalize as a *latency* controller. Admitted concurrency, and therefore decode contention, varies with workload shape at a fixed budget. On WL-M this cost two thirds of goodput against a simple fixed limit, though under an overload confound.
 - **Never tested:** a budget frozen on one shape and evaluated on another at feasible load; any within-run shift; output-length uncertainty; arrival burstiness; cross-workflow sharing or lost reuse under admission control; any adaptive token budget; any condition in which KV binds before decode under admission control.
 
-E1.6 therefore does not duplicate E1/E1.5. It must not re-run the stationary WL-A/WL-M comparison; it reuses those results as context.
+E1.5s therefore does not duplicate E1/E1.5. It must not re-run the stationary WL-A/WL-M comparison; it reuses those results as context.
 
 ## 9. Design implications carried into the protocol
 

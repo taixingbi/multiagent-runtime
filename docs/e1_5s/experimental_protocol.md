@@ -1,4 +1,4 @@
-# E1.6 Experimental Protocol (v1, draft for G-E1.6-P0)
+# E1.5s Experimental Protocol (v1, draft for G-E1.5s-P0)
 
 Status: **proposed; frozen only on P0 approval.** This document refers to `workload_definitions.md` (workloads, seeds, SLOs) and `controller_design.md` (controllers, calibration, leakage rules).
 
@@ -15,20 +15,20 @@ Status: **proposed; frozen only on P0 approval.** This document refers to `workl
 
 | Block | Gate phase | Purpose | GPU? |
 |---|---|---|---|
-| P0 | G-E1.6-P0 | Evidence review, literature review, protocol (this document) | no |
+| P0 | G-E1.5s-P0 | Evidence review, literature review, protocol (this document) | no |
 | B00-I | before P1 | Instrumentation (§6), unit tests, manifest generator, **G-T2 telemetry validation on E1.5 raw data** | no |
 | B00 | P1 | G-T2 live check on new shapes; isolated baselines for SLOs and volume accounting; λ0 pilot; KVB check | yes |
 | B01-cal | P1 | Calibrate C1, C2 and C1b on W0 (seeds 801–802); freeze | yes |
 | B01-orc | P1 | Oracle O1 budget per workload (seed 821), diagnostic | yes |
 | B01 | P1 | Frozen-budget generalization: C0, C1, C1b, C2, O1 on every stationary workload (seeds 831–833) | yes |
-| G-E1.6-P1 | — | Generalization verdict (H1); decide the B02 scope (§8) | no |
+| G-E1.5s-P1 | — | Generalization verdict (H1); decide the B02 scope (§8) | no |
 | B03-tune | P2 | Tune the adaptive law on W0 (α, β with C3; θ_hi with C5); debug on W-dev | yes |
 | B03 | P2 | C3, C3k, C4, C5 on every stationary workload (seeds 831–833), paired with B01 | yes |
 | B02 / B04 | P2 | Dynamic schedules, all 9 controllers (seeds 841–843); recovery analysis | yes |
 | B05 | P2 | KV-bound regime: KVB stationary and KV-S1 dynamic on S-cap-050 (seeds 851–853), all controllers | yes (restart) |
-| G-E1.6-P2 | — | Adaptation and observability verdicts (H2–H5); condition map | no |
+| G-E1.5s-P2 | — | Adaptation and observability verdicts (H2–H5); condition map | no |
 | R | Final | Restore S-orig; preflight S-orig | yes (restart) |
-| Final | G-E1.6-Final | Statistics, report, literature re-check | no |
+| Final | G-E1.5s-Final | Statistics, report, literature re-check | no |
 
 B02 (the dynamic experiments) and B04 (recovery analysis) share runs: B04 is the analysis of B02 data.
 
@@ -111,7 +111,7 @@ The unit is the run. Seeds are paired across controllers (matched traces). Inter
 - **Unusable:** `prompt_tokens_recomputed_total` (reads 0, E1 B08); it is excluded.
 - **KV events** are used as **evidence only**, never as controller input, because they are not a standard client-facing metric.
 
-## 8. Gate G-E1.6-P1 decision rule for B02 scope (pre-registered)
+## 8. Gate G-E1.5s-P1 decision rule for B02 scope (pre-registered)
 
 - **Full or core B02** proceeds if some dimension shows C2 regret ≥ 0.10, or if C2 and C1 differ by ≥ 0.10 on any workload.
 - **Otherwise** a fixed budget is robust in our setting. B02 shrinks to S1 and S7 as a robustness check, and B05 still runs (H3 needs it).
