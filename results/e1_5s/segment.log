@@ -84,3 +84,67 @@ ready
 {"name": "B01cal_W0_token_budget_B8F_s802", "wall_s": 320.1, "trace_sha": "c03356be58ce41c6", "offered": 277, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
 2026-12-05 21:50:13 ET done B01_cal
 2026-12-05 21:50:21 ET segment complete: B01_cal
+2026-12-05 21:52:55 ET start B01_orc (S-obs)
+cannot delete non-empty directory: src/e16
+{"manifest": "B01_orc", "server": "S-obs", "runs": 60, "pending": 60}
+{"name": "B01orc_INS_B0.5x_s821", "wall_s": 272.29, "trace_sha": "d81a477db75f7c7c", "offered": 453, "incomplete_pending": 0, "max_arrival_lag_s": 0.003} 
+{"name": "B01orc_INS_B0.75x_s821", "wall_s": 248.88, "trace_sha": "d81a477db75f7c7c", "offered": 453, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_INS_B1.0x_s821", "wall_s": 246.68, "trace_sha": "d81a477db75f7c7c", "offered": 453, "incomplete_pending": 0, "max_arrival_lag_s": 0.002} 
+{"name": "B01orc_INS_B1.5x_s821", "wall_s": 246.28, "trace_sha": "d81a477db75f7c7c", "offered": 453, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_INL_B0.5x_s821", "wall_s": 258.84, "trace_sha": "7d8fe74cb7ec93fd", "offered": 163, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_INL_B0.75x_s821", "wall_s": 244.83, "trace_sha": "7d8fe74cb7ec93fd", "offered": 163, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_INL_B1.0x_s821", "wall_s": 244.83, "trace_sha": "7d8fe74cb7ec93fd", "offered": 163, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_INL_B1.5x_s821", "wall_s": 244.83, "trace_sha": "7d8fe74cb7ec93fd", "offered": 163, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_OUTM_B0.5x_s821", "wall_s": 364.14, "trace_sha": "b0e531bc09d331b3", "offered": 241, "incomplete_pending": 97, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_OUTM_B0.75x_s821", "wall_s": 374.48, "trace_sha": "b0e531bc09d331b3", "offered": 241, "incomplete_pending": 46, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_OUTM_B1.0x_s821", "wall_s": 376.65, "trace_sha": "b0e531bc09d331b3", "offered": 241, "incomplete_pending": 12, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_OUTM_B1.5x_s821", "wall_s": 341.54, "trace_sha": "b0e531bc09d331b3", "offered": 241, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_OUTL_B0.5x_s821", "wall_s": 386.8, "trace_sha": "e9d2849eed79e7a9", "offered": 203, "incomplete_pending": 133, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_OUTL_B0.75x_s821", "wall_s": 394.64, "trace_sha": "e9d2849eed79e7a9", "offered": 203, "incomplete_pending": 109, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_OUTL_B1.0x_s821", "wall_s": 396.04, "trace_sha": "e9d2849eed79e7a9", "offered": 203, "incomplete_pending": 88, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_OUTL_B1.5x_s821", "wall_s": 398.1, "trace_sha": "e9d2849eed79e7a9", "offered": 203, "incomplete_pending": 51, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_EQP_B0.5x_s821", "wall_s": 243.43, "trace_sha": "4326dc37d00de9ec", "offered": 170, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_EQP_B0.75x_s821", "wall_s": 243.43, "trace_sha": "4326dc37d00de9ec", "offered": 170, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_EQP_B1.0x_s821", "wall_s": 243.43, "trace_sha": "4326dc37d00de9ec", "offered": 170, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_EQP_B1.5x_s821", "wall_s": 243.43, "trace_sha": "4326dc37d00de9ec", "offered": 170, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_EQD_B0.5x_s821", "wall_s": 381.93, "trace_sha": "f4527d45c3d26d63", "offered": 299, "incomplete_pending": 170, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_EQD_B0.75x_s821", "wall_s": 386.48, "trace_sha": "f4527d45c3d26d63", "offered": 299, "incomplete_pending": 122, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_EQD_B1.0x_s821", "wall_s": 390.01, "trace_sha": "f4527d45c3d26d63", "offered": 299, "incomplete_pending": 80, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_EQD_B1.5x_s821", "wall_s": 391.53, "trace_sha": "f4527d45c3d26d63", "offered": 299, "incomplete_pending": 34, "max_arrival_lag_s": 0.002} 
+{"name": "B01orc_OUTU_B0.5x_s821", "wall_s": 375.43, "trace_sha": "84c8c9d872ba264f", "offered": 257, "incomplete_pending": 94, "max_arrival_lag_s": 0.002} 
+{"name": "B01orc_OUTU_B0.75x_s821", "wall_s": 376.47, "trace_sha": "84c8c9d872ba264f", "offered": 257, "incomplete_pending": 48, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_OUTU_B1.0x_s821", "wall_s": 374.32, "trace_sha": "84c8c9d872ba264f", "offered": 257, "incomplete_pending": 12, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_OUTU_B1.5x_s821", "wall_s": 330.85, "trace_sha": "84c8c9d872ba264f", "offered": 257, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_SH50_B0.5x_s821", "wall_s": 244.38, "trace_sha": "a26e913ec5dbdd17", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_SH50_B0.75x_s821", "wall_s": 244.38, "trace_sha": "a26e913ec5dbdd17", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_SH50_B1.0x_s821", "wall_s": 244.38, "trace_sha": "a26e913ec5dbdd17", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_SH50_B1.5x_s821", "wall_s": 244.37, "trace_sha": "a26e913ec5dbdd17", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_SH90_B0.5x_s821", "wall_s": 243.8, "trace_sha": "fd5a54cb1e01abe0", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_SH90_B0.75x_s821", "wall_s": 243.81, "trace_sha": "fd5a54cb1e01abe0", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_SH90_B1.0x_s821", "wall_s": 243.8, "trace_sha": "fd5a54cb1e01abe0", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_SH90_B1.5x_s821", "wall_s": 243.81, "trace_sha": "fd5a54cb1e01abe0", "offered": 268, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_NR_B0.5x_s821", "wall_s": 369.87, "trace_sha": "e62c59e3932634bd", "offered": 281, "incomplete_pending": 42, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_NR_B0.75x_s821", "wall_s": 370.44, "trace_sha": "e62c59e3932634bd", "offered": 281, "incomplete_pending": 26, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_NR_B1.0x_s821", "wall_s": 376.75, "trace_sha": "e62c59e3932634bd", "offered": 281, "incomplete_pending": 15, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_NR_B1.5x_s821", "wall_s": 373.19, "trace_sha": "e62c59e3932634bd", "offered": 281, "incomplete_pending": 14, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_MIX50_B0.5x_s821", "wall_s": 273.81, "trace_sha": "9820921f1f5c1d27", "offered": 399, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_MIX50_B0.75x_s821", "wall_s": 249.01, "trace_sha": "9820921f1f5c1d27", "offered": 399, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_MIX50_B1.0x_s821", "wall_s": 248.0, "trace_sha": "9820921f1f5c1d27", "offered": 399, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_MIX50_B1.5x_s821", "wall_s": 247.4, "trace_sha": "9820921f1f5c1d27", "offered": 399, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_R06_B0.5x_s821", "wall_s": 244.68, "trace_sha": "4224944b9b583811", "offered": 175, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_R06_B0.75x_s821", "wall_s": 244.68, "trace_sha": "4224944b9b583811", "offered": 175, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_R06_B1.0x_s821", "wall_s": 244.68, "trace_sha": "4224944b9b583811", "offered": 175, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_R06_B1.5x_s821", "wall_s": 244.68, "trace_sha": "4224944b9b583811", "offered": 175, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_R13_B0.5x_s821", "wall_s": 343.01, "trace_sha": "49d668d32dc5374b", "offered": 366, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_R13_B0.75x_s821", "wall_s": 301.39, "trace_sha": "49d668d32dc5374b", "offered": 366, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_R13_B1.0x_s821", "wall_s": 284.98, "trace_sha": "49d668d32dc5374b", "offered": 366, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_R13_B1.5x_s821", "wall_s": 277.38, "trace_sha": "49d668d32dc5374b", "offered": 366, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_B3_B0.5x_s821", "wall_s": 269.03, "trace_sha": "3313f9530933cfdc", "offered": 287, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_B3_B0.75x_s821", "wall_s": 240.61, "trace_sha": "3313f9530933cfdc", "offered": 287, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_B3_B1.0x_s821", "wall_s": 240.41, "trace_sha": "3313f9530933cfdc", "offered": 287, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_B3_B1.5x_s821", "wall_s": 240.42, "trace_sha": "3313f9530933cfdc", "offered": 287, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_B5_B0.5x_s821", "wall_s": 260.44, "trace_sha": "31655a639c800ee4", "offered": 279, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+{"name": "B01orc_B5_B0.75x_s821", "wall_s": 235.23, "trace_sha": "31655a639c800ee4", "offered": 279, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_B5_B1.0x_s821", "wall_s": 235.23, "trace_sha": "31655a639c800ee4", "offered": 279, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
+{"name": "B01orc_B5_B1.5x_s821", "wall_s": 235.25, "trace_sha": "31655a639c800ee4", "offered": 279, "incomplete_pending": 0, "max_arrival_lag_s": 0.0} 
+2026-12-06 03:03:01 ET done B01_orc

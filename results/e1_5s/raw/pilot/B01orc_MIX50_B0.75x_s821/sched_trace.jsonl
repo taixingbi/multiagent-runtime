@@ -1,0 +1,456 @@
+{"admit": [], "pending": 0, "running": 0, "server": null, "state": {"budget": 37644, "used": 0}, "t": 1796538957.5419958, "ttft_ewma_ms": null}
+{"admit": ["821-00000"], "pending": 1, "running": 0, "server": null, "state": {"budget": 37644, "used": 0}, "t": 1796538957.948941, "ttft_ewma_ms": null}
+{"admit": ["821-00001"], "pending": 1, "running": 1, "server": null, "state": {"budget": 37644, "used": 2095}, "t": 1796538958.126297, "ttft_ewma_ms": null}
+{"admit": ["821-00002"], "pending": 1, "running": 2, "server": null, "state": {"budget": 37644, "used": 4200}, "t": 1796538958.527987, "ttft_ewma_ms": null}
+{"admit": ["821-00003"], "pending": 1, "running": 3, "server": null, "state": {"budget": 37644, "used": 5140}, "t": 1796538959.5064027, "ttft_ewma_ms": null}
+{"admit": ["821-00004"], "pending": 1, "running": 4, "server": null, "state": {"budget": 37644, "used": 6075}, "t": 1796538959.694052, "ttft_ewma_ms": null}
+{"admit": ["821-00005"], "pending": 1, "running": 5, "server": null, "state": {"budget": 37644, "used": 7013}, "t": 1796538959.8881018, "ttft_ewma_ms": null}
+{"admit": ["821-00006"], "pending": 1, "running": 6, "server": null, "state": {"budget": 37644, "used": 9106}, "t": 1796538960.8074338, "ttft_ewma_ms": null}
+{"admit": ["821-00007"], "pending": 1, "running": 7, "server": null, "state": {"budget": 37644, "used": 10046}, "t": 1796538960.8083413, "ttft_ewma_ms": null}
+{"admit": [], "pending": 0, "running": 8, "server": null, "state": {"budget": 37644, "used": 11328}, "t": 1796538961.808914, "ttft_ewma_ms": 532.6064205169678}
+{"admit": ["821-00008"], "pending": 1, "running": 8, "server": null, "state": {"budget": 37644, "used": 11412}, "t": 1796538962.0230362, "ttft_ewma_ms": 463.81077575683594}
+{"admit": ["821-00009"], "pending": 1, "running": 9, "server": null, "state": {"budget": 37644, "used": 12433}, "t": 1796538962.3303292, "ttft_ewma_ms": 411.62819168090823}
+{"admit": [], "pending": 0, "running": 10, "server": null, "state": {"budget": 37644, "used": 13456}, "t": 1796538963.336047, "ttft_ewma_ms": 332.5529069310303}
+{"admit": ["821-00010"], "pending": 1, "running": 10, "server": null, "state": {"budget": 37644, "used": 13528}, "t": 1796538963.477282, "ttft_ewma_ms": 303.9209819321533}
+{"admit": ["821-00011"], "pending": 1, "running": 11, "server": null, "state": {"budget": 37644, "used": 14509}, "t": 1796538963.5418007, "ttft_ewma_ms": 303.9209819321533}
+{"admit": ["821-00012"], "pending": 1, "running": 12, "server": null, "state": {"budget": 37644, "used": 16729}, "t": 1796538963.5831246, "ttft_ewma_ms": 303.9209819321533}
+{"admit": [], "pending": 0, "running": 13, "server": null, "state": {"budget": 37644, "used": 18961}, "t": 1796538964.586018, "ttft_ewma_ms": 303.9209819321533}
+{"admit": ["821-00013"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 18961}, "t": 1796538964.8254292, "ttft_ewma_ms": 303.9209819321533}
+{"admit": ["821-00014"], "pending": 1, "running": 14, "server": null, "state": {"budget": 37644, "used": 20161}, "t": 1796538965.4426107, "ttft_ewma_ms": 240.63419475238854}
+{"admit": [], "pending": 0, "running": 15, "server": null, "state": {"budget": 37644, "used": 22458}, "t": 1796538966.458005, "ttft_ewma_ms": 241.52383147940108}
+{"admit": ["821-00015"], "pending": 1, "running": 14, "server": null, "state": {"budget": 37644, "used": 19446}, "t": 1796538966.5740592, "ttft_ewma_ms": 228.91815917594948}
+{"admit": ["821-00016"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 21657}, "t": 1796538966.7198122, "ttft_ewma_ms": 228.91815917594948}
+{"admit": ["821-00017"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 21591}, "t": 1796538967.2857404, "ttft_ewma_ms": 228.23440565191683}
+{"admit": ["821-00018"], "pending": 1, "running": 16, "server": null, "state": {"budget": 37644, "used": 22526}, "t": 1796538967.4119334, "ttft_ewma_ms": 228.23440565191683}
+{"admit": ["821-00019"], "pending": 1, "running": 17, "server": null, "state": {"budget": 37644, "used": 24719}, "t": 1796538967.4800177, "ttft_ewma_ms": 228.23440565191683}
+{"admit": ["821-00020"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 25653}, "t": 1796538967.5239697, "ttft_ewma_ms": 228.23440565191683}
+{"admit": ["821-00021"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 25816}, "t": 1796538968.0605352, "ttft_ewma_ms": 289.5855587865383}
+{"admit": ["821-00022"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 27706}, "t": 1796538968.5762384, "ttft_ewma_ms": 504.81329804391675}
+{"admit": [], "pending": 0, "running": 20, "server": null, "state": {"budget": 37644, "used": 28683}, "t": 1796538969.5848699, "ttft_ewma_ms": 439.4296522595963}
+{"admit": ["821-00023"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 27272}, "t": 1796538969.7641716, "ttft_ewma_ms": 322.35208336682547}
+{"admit": ["821-00024"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 29502}, "t": 1796538969.8143752, "ttft_ewma_ms": 322.35208336682547}
+{"admit": ["821-00025"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 28075}, "t": 1796538970.5970736, "ttft_ewma_ms": 397.0068807432629}
+{"admit": ["821-00026"], "pending": 1, "running": 20, "server": null, "state": {"budget": 37644, "used": 30284}, "t": 1796538970.6662493, "ttft_ewma_ms": 397.0068807432629}
+{"admit": [], "pending": 0, "running": 19, "server": null, "state": {"budget": 37644, "used": 29257}, "t": 1796538971.6893373, "ttft_ewma_ms": 471.92427874367587}
+{"admit": ["821-00027"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 29284}, "t": 1796538971.8505678, "ttft_ewma_ms": 518.5247688353948}
+{"admit": ["821-00028"], "pending": 1, "running": 20, "server": null, "state": {"budget": 37644, "used": 31479}, "t": 1796538971.91081, "ttft_ewma_ms": 687.0874019043423}
+{"admit": ["821-00029"], "pending": 1, "running": 21, "server": null, "state": {"budget": 37644, "used": 33755}, "t": 1796538972.1841037, "ttft_ewma_ms": 707.1392895044308}
+{"admit": [], "pending": 0, "running": 22, "server": null, "state": {"budget": 37644, "used": 35575}, "t": 1796538973.2244813, "ttft_ewma_ms": 665.8534742487152}
+{"admit": ["821-00030"], "pending": 1, "running": 22, "server": null, "state": {"budget": 37644, "used": 35575}, "t": 1796538973.6323597, "ttft_ewma_ms": 665.8534742487152}
+{"admit": ["821-00031"], "pending": 2, "running": 21, "server": null, "state": {"budget": 37644, "used": 34887}, "t": 1796538974.608697, "ttft_ewma_ms": 486.64786998451}
+{"admit": [], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 36934}, "t": 1796538975.6275413, "ttft_ewma_ms": 492.6421043651597}
+{"admit": ["821-00032"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 36650}, "t": 1796538975.9238987, "ttft_ewma_ms": 382.2859285594493}
+{"admit": ["821-00033", "821-00034"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 34463}, "t": 1796538976.591201, "ttft_ewma_ms": 988.8658526417735}
+{"admit": ["821-00035"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 35461}, "t": 1796538976.7675307, "ttft_ewma_ms": 916.78800601178}
+{"admit": [], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 37641}, "t": 1796538977.8122182, "ttft_ewma_ms": 916.78800601178}
+{"admit": ["821-00036"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 34704}, "t": 1796538978.6667638, "ttft_ewma_ms": 452.7360891102332}
+{"admit": ["821-00037"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 35373}, "t": 1796538979.1498778, "ttft_ewma_ms": 416.2366927336743}
+{"admit": [], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 37771}, "t": 1796538980.155068, "ttft_ewma_ms": 377.53681665031837}
+{"admit": ["821-00038"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 35499}, "t": 1796538980.210733, "ttft_ewma_ms": 335.3573666045565}
+{"admit": ["821-00039"], "pending": 4, "running": 22, "server": null, "state": {"budget": 37644, "used": 34365}, "t": 1796538980.2343426, "ttft_ewma_ms": 350.50083071578337}
+{"admit": ["821-00040", "821-00041", "821-00042"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 33464}, "t": 1796538980.869781, "ttft_ewma_ms": 329.7324186736491}
+{"admit": ["821-00043"], "pending": 4, "running": 21, "server": null, "state": {"budget": 37644, "used": 34858}, "t": 1796538981.6538537, "ttft_ewma_ms": 774.4715162845431}
+{"admit": ["821-00044"], "pending": 3, "running": 21, "server": null, "state": {"budget": 37644, "used": 34857}, "t": 1796538981.6543064, "ttft_ewma_ms": 774.4715162845431}
+{"admit": [], "pending": 4, "running": 22, "server": null, "state": {"budget": 37644, "used": 36878}, "t": 1796538982.6640382, "ttft_ewma_ms": 859.1243226315164}
+{"admit": ["821-00045"], "pending": 4, "running": 21, "server": null, "state": {"budget": 37644, "used": 34794}, "t": 1796538983.4575748, "ttft_ewma_ms": 606.5432007462555}
+{"admit": ["821-00046"], "pending": 3, "running": 21, "server": null, "state": {"budget": 37644, "used": 34981}, "t": 1796538983.4805655, "ttft_ewma_ms": 536.3417764783521}
+{"admit": ["821-00047"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 34794}, "t": 1796538984.2755935, "ttft_ewma_ms": 476.70972126162826}
+{"admit": [], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 36087}, "t": 1796538985.2799184, "ttft_ewma_ms": 489.43598313369466}
+{"admit": ["821-00048", "821-00049"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 33968}, "t": 1796538985.5025764, "ttft_ewma_ms": 518.114183700804}
+{"admit": ["821-00050"], "pending": 7, "running": 21, "server": null, "state": {"budget": 37644, "used": 34680}, "t": 1796538985.6347866, "ttft_ewma_ms": 685.696841296071}
+{"admit": ["821-00051"], "pending": 9, "running": 21, "server": null, "state": {"budget": 37644, "used": 34782}, "t": 1796538986.0616555, "ttft_ewma_ms": 637.0436865593683}
+{"admit": ["821-00052"], "pending": 8, "running": 22, "server": null, "state": {"budget": 37644, "used": 35286}, "t": 1796538986.728193, "ttft_ewma_ms": 819.2019700879767}
+{"admit": [], "pending": 8, "running": 22, "server": null, "state": {"budget": 37644, "used": 36735}, "t": 1796538987.7496247, "ttft_ewma_ms": 727.0541725079165}
+{"admit": ["821-00053"], "pending": 9, "running": 21, "server": null, "state": {"budget": 37644, "used": 34582}, "t": 1796538988.3371818, "ttft_ewma_ms": 620.3711049405904}
+{"admit": [], "pending": 9, "running": 22, "server": null, "state": {"budget": 37644, "used": 36526}, "t": 1796538989.3707108, "ttft_ewma_ms": 574.22413931835}
+{"admit": ["821-00054"], "pending": 11, "running": 20, "server": null, "state": {"budget": 37644, "used": 35339}, "t": 1796538990.0766182, "ttft_ewma_ms": 768.4579839139409}
+{"admit": ["821-00055"], "pending": 10, "running": 20, "server": null, "state": {"budget": 37644, "used": 35213}, "t": 1796538990.3532424, "ttft_ewma_ms": 759.8305980228764}
+{"admit": ["821-00056"], "pending": 10, "running": 20, "server": null, "state": {"budget": 37644, "used": 34811}, "t": 1796538990.88169, "ttft_ewma_ms": 789.3955506332758}
+{"admit": [], "pending": 10, "running": 21, "server": null, "state": {"budget": 37644, "used": 35741}, "t": 1796538991.9250393, "ttft_ewma_ms": 789.3955506332758}
+{"admit": ["821-00057"], "pending": 11, "running": 20, "server": null, "state": {"budget": 37644, "used": 35102}, "t": 1796538992.2711084, "ttft_ewma_ms": 521.3791019413271}
+{"admit": ["821-00058"], "pending": 10, "running": 20, "server": null, "state": {"budget": 37644, "used": 34801}, "t": 1796538993.0378215, "ttft_ewma_ms": 415.94396205614214}
+{"admit": ["821-00059", "821-00060"], "pending": 12, "running": 19, "server": null, "state": {"budget": 37644, "used": 34093}, "t": 1796538994.045048, "ttft_ewma_ms": 344.09049779173665}
+{"admit": ["821-00061"], "pending": 11, "running": 20, "server": null, "state": {"budget": 37644, "used": 35413}, "t": 1796538994.6435113, "ttft_ewma_ms": 356.4872476867576}
+{"admit": ["821-00062"], "pending": 10, "running": 20, "server": null, "state": {"budget": 37644, "used": 36695}, "t": 1796538994.6443813, "ttft_ewma_ms": 356.4872476867576}
+{"admit": ["821-00063", "821-00064"], "pending": 9, "running": 19, "server": null, "state": {"budget": 37644, "used": 34104}, "t": 1796538995.444269, "ttft_ewma_ms": 729.3723317913572}
+{"admit": ["821-00065"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 34932}, "t": 1796538995.5531144, "ttft_ewma_ms": 758.7496308864523}
+{"admit": [], "pending": 10, "running": 21, "server": null, "state": {"budget": 37644, "used": 37121}, "t": 1796538996.557921, "ttft_ewma_ms": 758.7496308864523}
+{"admit": ["821-00066"], "pending": 12, "running": 20, "server": null, "state": {"budget": 37644, "used": 36443}, "t": 1796538997.2788599, "ttft_ewma_ms": 640.0409434939519}
+{"admit": ["821-00067", "821-00068"], "pending": 11, "running": 20, "server": null, "state": {"budget": 37644, "used": 35118}, "t": 1796538997.3025208, "ttft_ewma_ms": 563.2755354805863}
+{"admit": ["821-00069"], "pending": 10, "running": 21, "server": null, "state": {"budget": 37644, "used": 34465}, "t": 1796538997.9703636, "ttft_ewma_ms": 504.0999969871051}
+{"admit": [], "pending": 9, "running": 22, "server": null, "state": {"budget": 37644, "used": 36408}, "t": 1796538998.9799016, "ttft_ewma_ms": 507.08412304122976}
+{"admit": ["821-00070", "821-00071", "821-00072"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 33568}, "t": 1796538999.22987, "ttft_ewma_ms": 488.9505783060697}
+{"admit": ["821-00073"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 35347}, "t": 1796538999.2514515, "ttft_ewma_ms": 636.3373993855545}
+{"admit": ["821-00074"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 36631}, "t": 1796538999.700258, "ttft_ewma_ms": 600.5068263510045}
+{"admit": ["821-00075"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 35390}, "t": 1796539000.7079432, "ttft_ewma_ms": 898.4605137025694}
+{"admit": [], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 37558}, "t": 1796539001.7100837, "ttft_ewma_ms": 898.4605137025694}
+{"admit": ["821-00076"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 35484}, "t": 1796539002.0959654, "ttft_ewma_ms": 596.4122181014936}
+{"admit": [], "pending": 7, "running": 23, "server": null, "state": {"budget": 37644, "used": 36205}, "t": 1796539003.1233737, "ttft_ewma_ms": 558.9992373706006}
+{"admit": ["821-00077", "821-00078"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 34092}, "t": 1796539003.6647441, "ttft_ewma_ms": 896.6808554751773}
+{"admit": ["821-00079"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 35029}, "t": 1796539003.665941, "ttft_ewma_ms": 896.6808554751773}
+{"admit": ["821-00080"], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 35393}, "t": 1796539004.0314476, "ttft_ewma_ms": 741.322624828242}
+{"admit": [], "pending": 3, "running": 24, "server": null, "state": {"budget": 37644, "used": 37409}, "t": 1796539005.0653648, "ttft_ewma_ms": 728.9242955181267}
+{"admit": ["821-00081"], "pending": 7, "running": 23, "server": null, "state": {"budget": 37644, "used": 35524}, "t": 1796539006.0488627, "ttft_ewma_ms": 465.546619654674}
+{"admit": ["821-00082"], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 34056}, "t": 1796539006.6486535, "ttft_ewma_ms": 361.908329269907}
+{"admit": [], "pending": 8, "running": 24, "server": null, "state": {"budget": 37644, "used": 36186}, "t": 1796539007.655343, "ttft_ewma_ms": 322.9628664188553}
+{"admit": ["821-00083", "821-00084"], "pending": 8, "running": 23, "server": null, "state": {"budget": 37644, "used": 34000}, "t": 1796539007.6554768, "ttft_ewma_ms": 322.9628664188553}
+{"admit": ["821-00085"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 33330}, "t": 1796539008.3083568, "ttft_ewma_ms": 343.2761767481324}
+{"admit": ["821-00086"], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 35398}, "t": 1796539008.3284073, "ttft_ewma_ms": 367.50266861713385}
+{"admit": ["821-00087"], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 35373}, "t": 1796539008.8741398, "ttft_ewma_ms": 773.1915659258513}
+{"admit": ["821-00088"], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 36572}, "t": 1796539009.5588782, "ttft_ewma_ms": 956.0957252019119}
+{"admit": ["821-00089", "821-00090"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 35316}, "t": 1796539009.5598917, "ttft_ewma_ms": 956.0957252019119}
+{"admit": [], "pending": 5, "running": 25, "server": null, "state": {"budget": 37644, "used": 37134}, "t": 1796539010.589048, "ttft_ewma_ms": 900.9077786631165}
+{"admit": ["821-00091"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 34985}, "t": 1796539011.2067056, "ttft_ewma_ms": 599.0318687045684}
+{"admit": ["821-00092"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 34935}, "t": 1796539011.8813322, "ttft_ewma_ms": 473.1797100720271}
+{"admit": [], "pending": 7, "running": 23, "server": null, "state": {"budget": 37644, "used": 36770}, "t": 1796539012.8870795, "ttft_ewma_ms": 486.33748827727413}
+{"admit": ["821-00093", "821-00094"], "pending": 7, "running": 21, "server": null, "state": {"budget": 37644, "used": 33941}, "t": 1796539013.1586146, "ttft_ewma_ms": 487.03123349854246}
+{"admit": ["821-00095", "821-00096"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 33673}, "t": 1796539013.180922, "ttft_ewma_ms": 668.0316621075242}
+{"admit": [], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 35742}, "t": 1796539014.2114234, "ttft_ewma_ms": 1022.9608619198207}
+{"admit": ["821-00097"], "pending": 3, "running": 21, "server": null, "state": {"budget": 37644, "used": 33562}, "t": 1796539014.5971036, "ttft_ewma_ms": 943.0773847224124}
+{"admit": [], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 35764}, "t": 1796539015.621558, "ttft_ewma_ms": 943.0773847224124}
+{"admit": ["821-00098"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 35055}, "t": 1796539015.9150856, "ttft_ewma_ms": 751.311952230927}
+{"admit": [], "pending": 8, "running": 22, "server": null, "state": {"budget": 37644, "used": 36932}, "t": 1796539016.9352582, "ttft_ewma_ms": 657.9701483139017}
+{"admit": ["821-00099"], "pending": 10, "running": 21, "server": null, "state": {"budget": 37644, "used": 34422}, "t": 1796539017.6317015, "ttft_ewma_ms": 981.5173119962933}
+{"admit": ["821-00100"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 35154}, "t": 1796539017.727894, "ttft_ewma_ms": 975.8634071770175}
+{"admit": ["821-00101"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 35247}, "t": 1796539018.3097446, "ttft_ewma_ms": 696.6827880085395}
+{"admit": [], "pending": 13, "running": 21, "server": null, "state": {"budget": 37644, "used": 37359}, "t": 1796539019.3113375, "ttft_ewma_ms": 717.2565028343764}
+{"admit": [], "pending": 15, "running": 20, "server": null, "state": {"budget": 37644, "used": 36403}, "t": 1796539020.3558018, "ttft_ewma_ms": 552.632971586821}
+{"admit": ["821-00102"], "pending": 15, "running": 19, "server": null, "state": {"budget": 37644, "used": 33996}, "t": 1796539020.454534, "ttft_ewma_ms": 424.849042245253}
+{"admit": [], "pending": 15, "running": 20, "server": null, "state": {"budget": 37644, "used": 36114}, "t": 1796539021.4730806, "ttft_ewma_ms": 373.5473227091663}
+{"admit": ["821-00103", "821-00104"], "pending": 15, "running": 19, "server": null, "state": {"budget": 37644, "used": 33947}, "t": 1796539021.4736106, "ttft_ewma_ms": 373.5473227091663}
+{"admit": ["821-00105"], "pending": 13, "running": 20, "server": null, "state": {"budget": 37644, "used": 36407}, "t": 1796539021.4972982, "ttft_ewma_ms": 350.7197436958975}
+{"admit": ["821-00106"], "pending": 13, "running": 20, "server": null, "state": {"budget": 37644, "used": 35169}, "t": 1796539022.2422051, "ttft_ewma_ms": 295.1672388595798}
+{"admit": ["821-00107"], "pending": 12, "running": 20, "server": null, "state": {"budget": 37644, "used": 35211}, "t": 1796539022.2654326, "ttft_ewma_ms": 481.3718726339955}
+{"admit": ["821-00108", "821-00109", "821-00110"], "pending": 12, "running": 20, "server": null, "state": {"budget": 37644, "used": 34834}, "t": 1796539022.8102016, "ttft_ewma_ms": 795.7048227998363}
+{"admit": ["821-00111"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 35428}, "t": 1796539023.4262042, "ttft_ewma_ms": 920.9848075098776}
+{"admit": [], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 37450}, "t": 1796539024.4533412, "ttft_ewma_ms": 878.4737610011882}
+{"admit": ["821-00112"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 35149}, "t": 1796539024.956664, "ttft_ewma_ms": 736.5260619473129}
+{"admit": ["821-00113", "821-00114"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 33731}, "t": 1796539025.302104, "ttft_ewma_ms": 542.9689152114659}
+{"admit": [], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 36726}, "t": 1796539026.3214908, "ttft_ewma_ms": 545.5778489965653}
+{"admit": ["821-00115"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 36632}, "t": 1796539026.4180906, "ttft_ewma_ms": 532.7982147899036}
+{"admit": ["821-00116"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 34891}, "t": 1796539026.8791604, "ttft_ewma_ms": 521.1638908281154}
+{"admit": ["821-00117"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 34931}, "t": 1796539026.9020731, "ttft_ewma_ms": 746.5753015235508}
+{"admit": [], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 36075}, "t": 1796539027.9079826, "ttft_ewma_ms": 982.672196337585}
+{"admit": ["821-00118"], "pending": 5, "running": 20, "server": null, "state": {"budget": 37644, "used": 33571}, "t": 1796539028.1254792, "ttft_ewma_ms": 883.6667311141991}
+{"admit": [], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 35755}, "t": 1796539029.151274, "ttft_ewma_ms": 883.6667311141991}
+{"admit": ["821-00119"], "pending": 6, "running": 20, "server": null, "state": {"budget": 37644, "used": 33617}, "t": 1796539029.3239727, "ttft_ewma_ms": 657.7741764036881}
+{"admit": [], "pending": 7, "running": 21, "server": null, "state": {"budget": 37644, "used": 35632}, "t": 1796539030.362013, "ttft_ewma_ms": 628.3096370467157}
+{"admit": ["821-00120"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 33394}, "t": 1796539031.091462, "ttft_ewma_ms": 761.5664221437479}
+{"admit": ["821-00121", "821-00122"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 33757}, "t": 1796539031.1908634, "ttft_ewma_ms": 778.9347663926039}
+{"admit": ["821-00123"], "pending": 9, "running": 21, "server": null, "state": {"budget": 37644, "used": 34677}, "t": 1796539031.731476, "ttft_ewma_ms": 620.9036335198443}
+{"admit": ["821-00124"], "pending": 9, "running": 22, "server": null, "state": {"budget": 37644, "used": 36691}, "t": 1796539032.1624253, "ttft_ewma_ms": 626.2636363385806}
+{"admit": [], "pending": 9, "running": 23, "server": null, "state": {"budget": 37644, "used": 37623}, "t": 1796539033.2066708, "ttft_ewma_ms": 626.2636363385806}
+{"admit": ["821-00125"], "pending": 9, "running": 22, "server": null, "state": {"budget": 37644, "used": 35490}, "t": 1796539034.0181172, "ttft_ewma_ms": 388.1806044577211}
+{"admit": ["821-00126"], "pending": 9, "running": 22, "server": null, "state": {"budget": 37644, "used": 34403}, "t": 1796539034.8535843, "ttft_ewma_ms": 323.4482516478634}
+{"admit": ["821-00127"], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 35233}, "t": 1796539034.8771045, "ttft_ewma_ms": 337.8819439971375}
+{"admit": ["821-00128", "821-00129"], "pending": 9, "running": 21, "server": null, "state": {"budget": 37644, "used": 34973}, "t": 1796539035.8186183, "ttft_ewma_ms": 285.7771723533584}
+{"admit": ["821-00130"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 34419}, "t": 1796539035.8419223, "ttft_ewma_ms": 413.0739344956025}
+{"admit": ["821-00131"], "pending": 7, "running": 21, "server": null, "state": {"budget": 37644, "used": 35131}, "t": 1796539036.2344496, "ttft_ewma_ms": 1063.8744563744299}
+{"admit": ["821-00132"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 36418}, "t": 1796539036.2348545, "ttft_ewma_ms": 1063.8744563744299}
+{"admit": ["821-00133", "821-00134"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 35034}, "t": 1796539036.6605418, "ttft_ewma_ms": 1097.4383617151445}
+{"admit": [], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 36568}, "t": 1796539037.6989222, "ttft_ewma_ms": 1153.462322347446}
+{"admit": ["821-00135"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 35000}, "t": 1796539038.5654643, "ttft_ewma_ms": 683.0818471491923}
+{"admit": ["821-00136"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 34990}, "t": 1796539038.587378, "ttft_ewma_ms": 570.4795721168894}
+{"admit": [], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 37192}, "t": 1796539039.594903, "ttft_ewma_ms": 570.4795721168894}
+{"admit": ["821-00137"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 36437}, "t": 1796539039.90181, "ttft_ewma_ms": 553.0694487091365}
+{"admit": ["821-00138"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 34680}, "t": 1796539040.3258271, "ttft_ewma_ms": 572.0463097837558}
+{"admit": ["821-00139", "821-00140"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 34789}, "t": 1796539040.3712714, "ttft_ewma_ms": 575.1294708631892}
+{"admit": ["821-00141"], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 34233}, "t": 1796539041.345943, "ttft_ewma_ms": 1064.074370322367}
+{"admit": [], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 36420}, "t": 1796539042.3922262, "ttft_ewma_ms": 1064.074370322367}
+{"admit": ["821-00142"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 34191}, "t": 1796539042.8467205, "ttft_ewma_ms": 885.01026873409}
+{"admit": [], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 36243}, "t": 1796539043.8527424, "ttft_ewma_ms": 818.2310887380944}
+{"admit": ["821-00143", "821-00144"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 34200}, "t": 1796539044.5917027, "ttft_ewma_ms": 621.8894471949562}
+{"admit": ["821-00145"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 35313}, "t": 1796539044.7697957, "ttft_ewma_ms": 614.2663224681997}
+{"admit": ["821-00146"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 34698}, "t": 1796539045.341194, "ttft_ewma_ms": 647.9867639186942}
+{"admit": ["821-00147"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 35945}, "t": 1796539045.3417444, "ttft_ewma_ms": 647.9867639186942}
+{"admit": [], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 36768}, "t": 1796539046.3731043, "ttft_ewma_ms": 765.1368104326225}
+{"admit": [], "pending": 7, "running": 23, "server": null, "state": {"budget": 37644, "used": 36586}, "t": 1796539047.4151096, "ttft_ewma_ms": 703.2877225007611}
+{"admit": ["821-00148"], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 33390}, "t": 1796539048.1758885, "ttft_ewma_ms": 375.2053130077572}
+{"admit": ["821-00149", "821-00150", "821-00151"], "pending": 7, "running": 21, "server": null, "state": {"budget": 37644, "used": 33381}, "t": 1796539048.1763067, "ttft_ewma_ms": 375.2053130077572}
+{"admit": [], "pending": 6, "running": 24, "server": null, "state": {"budget": 37644, "used": 37435}, "t": 1796539049.2146308, "ttft_ewma_ms": 375.2053130077572}
+{"admit": ["821-00152"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 36054}, "t": 1796539049.3833127, "ttft_ewma_ms": 319.8121629540635}
+{"admit": ["821-00153"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 34681}, "t": 1796539049.7011817, "ttft_ewma_ms": 702.9895849419195}
+{"admit": ["821-00154"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 35059}, "t": 1796539049.8789287, "ttft_ewma_ms": 1001.6331063036117}
+{"admit": ["821-00155"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 35065}, "t": 1796539049.8794441, "ttft_ewma_ms": 1001.6331063036117}
+{"admit": ["821-00156"], "pending": 4, "running": 21, "server": null, "state": {"budget": 37644, "used": 34921}, "t": 1796539050.401009, "ttft_ewma_ms": 1057.0071401753335}
+{"admit": [], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 37123}, "t": 1796539051.403534, "ttft_ewma_ms": 1057.0071401753335}
+{"admit": ["821-00157"], "pending": 3, "running": 21, "server": null, "state": {"budget": 37644, "used": 34678}, "t": 1796539052.262866, "ttft_ewma_ms": 733.3531133370915}
+{"admit": ["821-00158"], "pending": 2, "running": 21, "server": null, "state": {"budget": 37644, "used": 34596}, "t": 1796539052.284408, "ttft_ewma_ms": 637.4424737324174}
+{"admit": [], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 36790}, "t": 1796539053.3021607, "ttft_ewma_ms": 637.4424737324174}
+{"admit": ["821-00159", "821-00160"], "pending": 3, "running": 20, "server": null, "state": {"budget": 37644, "used": 33730}, "t": 1796539054.0046427, "ttft_ewma_ms": 700.5207609565473}
+{"admit": ["821-00161"], "pending": 1, "running": 21, "server": null, "state": {"budget": 37644, "used": 36459}, "t": 1796539054.0489275, "ttft_ewma_ms": 569.0953958603627}
+{"admit": [], "pending": 2, "running": 21, "server": null, "state": {"budget": 37644, "used": 35985}, "t": 1796539055.0741472, "ttft_ewma_ms": 957.6262453125314}
+{"admit": ["821-00162"], "pending": 2, "running": 20, "server": null, "state": {"budget": 37644, "used": 33788}, "t": 1796539055.074412, "ttft_ewma_ms": 957.6262453125314}
+{"admit": [], "pending": 2, "running": 21, "server": null, "state": {"budget": 37644, "used": 35805}, "t": 1796539056.0873427, "ttft_ewma_ms": 1004.034679645411}
+{"admit": ["821-00163", "821-00164"], "pending": 3, "running": 20, "server": null, "state": {"budget": 37644, "used": 33559}, "t": 1796539056.436075, "ttft_ewma_ms": 836.8723245573933}
+{"admit": [], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 36437}, "t": 1796539057.4602861, "ttft_ewma_ms": 777.7281667145345}
+{"admit": ["821-00165"], "pending": 7, "running": 21, "server": null, "state": {"budget": 37644, "used": 34743}, "t": 1796539058.3748164, "ttft_ewma_ms": 557.374574456243}
+{"admit": ["821-00166"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 36168}, "t": 1796539058.5253942, "ttft_ewma_ms": 506.0391093658627}
+{"admit": ["821-00167"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 34748}, "t": 1796539058.620626, "ttft_ewma_ms": 479.4575902118064}
+{"admit": ["821-00168"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 33513}, "t": 1796539058.9987955, "ttft_ewma_ms": 473.57681438668715}
+{"admit": ["821-00169"], "pending": 4, "running": 21, "server": null, "state": {"budget": 37644, "used": 35001}, "t": 1796539059.228654, "ttft_ewma_ms": 528.7051919726066}
+{"admit": [], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 36818}, "t": 1796539060.2770622, "ttft_ewma_ms": 631.429165117107}
+{"admit": ["821-00170"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 36708}, "t": 1796539061.1064, "ttft_ewma_ms": 538.2594411276052}
+{"admit": ["821-00171"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 35297}, "t": 1796539062.0627408, "ttft_ewma_ms": 413.2707369932982}
+{"admit": ["821-00172"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 35303}, "t": 1796539062.0869234, "ttft_ewma_ms": 382.63275246695304}
+{"admit": ["821-00173"], "pending": 4, "running": 21, "server": null, "state": {"budget": 37644, "used": 34932}, "t": 1796539062.111777, "ttft_ewma_ms": 395.06164881945057}
+{"admit": [], "pending": 4, "running": 22, "server": null, "state": {"budget": 37644, "used": 37435}, "t": 1796539063.1239083, "ttft_ewma_ms": 319.06085557739465}
+{"admit": ["821-00174"], "pending": 5, "running": 20, "server": null, "state": {"budget": 37644, "used": 34040}, "t": 1796539063.380077, "ttft_ewma_ms": 498.7290069712343}
+{"admit": ["821-00175", "821-00176"], "pending": 4, "running": 20, "server": null, "state": {"budget": 37644, "used": 34024}, "t": 1796539063.5866394, "ttft_ewma_ms": 611.4958677452814}
+{"admit": ["821-00177", "821-00178"], "pending": 3, "running": 20, "server": null, "state": {"budget": 37644, "used": 33720}, "t": 1796539064.1094, "ttft_ewma_ms": 971.649004562769}
+{"admit": [], "pending": 2, "running": 22, "server": null, "state": {"budget": 37644, "used": 36839}, "t": 1796539065.124827, "ttft_ewma_ms": 971.649004562769}
+{"admit": ["821-00179", "821-00180"], "pending": 2, "running": 21, "server": null, "state": {"budget": 37644, "used": 34816}, "t": 1796539065.9974089, "ttft_ewma_ms": 569.4928933895158}
+{"admit": ["821-00181"], "pending": 1, "running": 22, "server": null, "state": {"budget": 37644, "used": 34282}, "t": 1796539066.1851552, "ttft_ewma_ms": 529.3552533560219}
+{"admit": ["821-00182"], "pending": 1, "running": 23, "server": null, "state": {"budget": 37644, "used": 36473}, "t": 1796539066.3370352, "ttft_ewma_ms": 529.3552533560219}
+{"admit": [], "pending": 1, "running": 24, "server": null, "state": {"budget": 37644, "used": 37401}, "t": 1796539067.3567655, "ttft_ewma_ms": 529.3552533560219}
+{"admit": ["821-00183"], "pending": 2, "running": 23, "server": null, "state": {"budget": 37644, "used": 35047}, "t": 1796539067.8347974, "ttft_ewma_ms": 533.6872353677663}
+{"admit": ["821-00184"], "pending": 4, "running": 22, "server": null, "state": {"budget": 37644, "used": 35397}, "t": 1796539068.705991, "ttft_ewma_ms": 822.5745588095449}
+{"admit": ["821-00185", "821-00186"], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 35420}, "t": 1796539068.706623, "ttft_ewma_ms": 822.5745588095449}
+{"admit": [], "pending": 1, "running": 24, "server": null, "state": {"budget": 37644, "used": 37197}, "t": 1796539069.7525012, "ttft_ewma_ms": 974.7112769795394}
+{"admit": ["821-00187"], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 34344}, "t": 1796539070.2987113, "ttft_ewma_ms": 701.584916363585}
+{"admit": [], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 36908}, "t": 1796539071.335045, "ttft_ewma_ms": 644.176988307838}
+{"admit": ["821-00188"], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 34252}, "t": 1796539072.1846569, "ttft_ewma_ms": 387.77940953200834}
+{"admit": ["821-00189"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 34917}, "t": 1796539072.2282057, "ttft_ewma_ms": 356.8828785422047}
+{"admit": ["821-00190"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 34873}, "t": 1796539072.7463925, "ttft_ewma_ms": 355.6587357331645}
+{"admit": ["821-00191"], "pending": 5, "running": 21, "server": null, "state": {"budget": 37644, "used": 34849}, "t": 1796539073.1479285, "ttft_ewma_ms": 418.88777883921716}
+{"admit": [], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 35690}, "t": 1796539074.1897368, "ttft_ewma_ms": 845.8658165594879}
+{"admit": ["821-00192"], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 35379}, "t": 1796539074.7492812, "ttft_ewma_ms": 704.459466831907}
+{"admit": [], "pending": 9, "running": 22, "server": null, "state": {"budget": 37644, "used": 37579}, "t": 1796539075.7684243, "ttft_ewma_ms": 547.4487738908288}
+{"admit": ["821-00193"], "pending": 10, "running": 21, "server": null, "state": {"budget": 37644, "used": 35204}, "t": 1796539076.121893, "ttft_ewma_ms": 471.291653084831}
+{"admit": ["821-00194"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 34363}, "t": 1796539076.1678133, "ttft_ewma_ms": 412.04993678288565}
+{"admit": [], "pending": 10, "running": 21, "server": null, "state": {"budget": 37644, "used": 36224}, "t": 1796539077.1918955, "ttft_ewma_ms": 376.06148880740426}
+{"admit": ["821-00195", "821-00196"], "pending": 10, "running": 20, "server": null, "state": {"budget": 37644, "used": 33899}, "t": 1796539077.2124643, "ttft_ewma_ms": 408.6083329679205}
+{"admit": ["821-00197"], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 34583}, "t": 1796539077.337475, "ttft_ewma_ms": 534.6408753052797}
+{"admit": ["821-00198"], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 34872}, "t": 1796539077.762675, "ttft_ewma_ms": 616.085693713462}
+{"admit": ["821-00199"], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 36223}, "t": 1796539078.0920765, "ttft_ewma_ms": 865.1167138932029}
+{"admit": ["821-00200"], "pending": 7, "running": 21, "server": null, "state": {"budget": 37644, "used": 34942}, "t": 1796539078.0925674, "ttft_ewma_ms": 865.1167138932029}
+{"admit": [], "pending": 8, "running": 22, "server": null, "state": {"budget": 37644, "used": 37145}, "t": 1796539079.0984786, "ttft_ewma_ms": 865.1167138932029}
+{"admit": ["821-00201"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 35405}, "t": 1796539080.0390053, "ttft_ewma_ms": 674.1034431758343}
+{"admit": ["821-00202"], "pending": 7, "running": 20, "server": null, "state": {"budget": 37644, "used": 35412}, "t": 1796539080.039405, "ttft_ewma_ms": 674.1034431758343}
+{"admit": [], "pending": 7, "running": 20, "server": null, "state": {"budget": 37644, "used": 35689}, "t": 1796539081.0862348, "ttft_ewma_ms": 614.0870605709409}
+{"admit": ["821-00203"], "pending": 7, "running": 20, "server": null, "state": {"budget": 37644, "used": 35351}, "t": 1796539081.1810668, "ttft_ewma_ms": 639.117422409201}
+{"admit": ["821-00204"], "pending": 6, "running": 20, "server": null, "state": {"budget": 37644, "used": 35271}, "t": 1796539081.7405744, "ttft_ewma_ms": 544.0499804078296}
+{"admit": ["821-00205", "821-00206"], "pending": 7, "running": 20, "server": null, "state": {"budget": 37644, "used": 35292}, "t": 1796539082.7234151, "ttft_ewma_ms": 842.4694857693114}
+{"admit": ["821-00207"], "pending": 5, "running": 20, "server": null, "state": {"budget": 37644, "used": 35282}, "t": 1796539082.7244475, "ttft_ewma_ms": 842.4694857693114}
+{"admit": [], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 37349}, "t": 1796539083.7575066, "ttft_ewma_ms": 929.4925468521435}
+{"admit": ["821-00208"], "pending": 6, "running": 20, "server": null, "state": {"budget": 37644, "used": 35023}, "t": 1796539084.2415793, "ttft_ewma_ms": 777.0585646118418}
+{"admit": [], "pending": 9, "running": 21, "server": null, "state": {"budget": 37644, "used": 35785}, "t": 1796539085.2558727, "ttft_ewma_ms": 635.2525999646859}
+{"admit": ["821-00209", "821-00210"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 33311}, "t": 1796539085.7942462, "ttft_ewma_ms": 461.6992125356521}
+{"admit": [], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 35819}, "t": 1796539086.80071, "ttft_ewma_ms": 372.9376316646523}
+{"admit": ["821-00211", "821-00212"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 33644}, "t": 1796539086.8012488, "ttft_ewma_ms": 372.9376316646523}
+{"admit": [], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 35860}, "t": 1796539087.8147924, "ttft_ewma_ms": 693.2660277898694}
+{"admit": ["821-00213"], "pending": 9, "running": 20, "server": null, "state": {"budget": 37644, "used": 33664}, "t": 1796539088.5125153, "ttft_ewma_ms": 512.9703862645204}
+{"admit": [], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 35897}, "t": 1796539089.5590498, "ttft_ewma_ms": 427.58484733441514}
+{"admit": ["821-00214", "821-00215"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 33689}, "t": 1796539089.6287203, "ttft_ewma_ms": 376.77194319040814}
+{"admit": ["821-00216", "821-00217"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 34608}, "t": 1796539089.6770566, "ttft_ewma_ms": 354.06981819368394}
+{"admit": [], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 36322}, "t": 1796539090.6771023, "ttft_ewma_ms": 308.36594844498313}
+{"admit": ["821-00218", "821-00219"], "pending": 4, "running": 22, "server": null, "state": {"budget": 37644, "used": 33887}, "t": 1796539090.806969, "ttft_ewma_ms": 535.8801231111556}
+{"admit": ["821-00220", "821-00221"], "pending": 4, "running": 21, "server": null, "state": {"budget": 37644, "used": 33396}, "t": 1796539091.3605852, "ttft_ewma_ms": 567.6641277478775}
+{"admit": ["821-00222"], "pending": 6, "running": 21, "server": null, "state": {"budget": 37644, "used": 33595}, "t": 1796539091.9675455, "ttft_ewma_ms": 772.7898338215089}
+{"admit": [], "pending": 8, "running": 22, "server": null, "state": {"budget": 37644, "used": 35785}, "t": 1796539093.0167632, "ttft_ewma_ms": 772.7898338215089}
+{"admit": ["821-00223", "821-00224", "821-00225"], "pending": 9, "running": 21, "server": null, "state": {"budget": 37644, "used": 33484}, "t": 1796539093.4806132, "ttft_ewma_ms": 594.5281170540638}
+{"admit": [], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 36864}, "t": 1796539094.5053034, "ttft_ewma_ms": 601.4365500397355}
+{"admit": ["821-00226"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 34624}, "t": 1796539094.8478074, "ttft_ewma_ms": 650.9227821380412}
+{"admit": ["821-00227", "821-00228", "821-00229"], "pending": 6, "running": 22, "server": null, "state": {"budget": 37644, "used": 34553}, "t": 1796539095.089881, "ttft_ewma_ms": 572.1477086663656}
+{"admit": [], "pending": 3, "running": 25, "server": null, "state": {"budget": 37644, "used": 37047}, "t": 1796539096.1196845, "ttft_ewma_ms": 549.0081277087571}
+{"admit": ["821-00230"], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 35789}, "t": 1796539096.3608012, "ttft_ewma_ms": 712.6803418882632}
+{"admit": ["821-00231"], "pending": 3, "running": 23, "server": null, "state": {"budget": 37644, "used": 34380}, "t": 1796539096.4576735, "ttft_ewma_ms": 734.2241303831692}
+{"admit": [], "pending": 3, "running": 24, "server": null, "state": {"budget": 37644, "used": 36408}, "t": 1796539097.5006325, "ttft_ewma_ms": 760.6351770329758}
+{"admit": [], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 35532}, "t": 1796539098.5013046, "ttft_ewma_ms": 626.7760878405611}
+{"admit": ["821-00232"], "pending": 7, "running": 23, "server": null, "state": {"budget": 37644, "used": 35398}, "t": 1796539098.7182982, "ttft_ewma_ms": 531.52522131615}
+{"admit": [], "pending": 6, "running": 24, "server": null, "state": {"budget": 37644, "used": 37983}, "t": 1796539099.7300642, "ttft_ewma_ms": 647.5942540888442}
+{"admit": ["821-00233"], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 35602}, "t": 1796539099.8516307, "ttft_ewma_ms": 550.1628246883117}
+{"admit": ["821-00234"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 34138}, "t": 1796539099.8747756, "ttft_ewma_ms": 457.81758479942096}
+{"admit": ["821-00235", "821-00236"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 34286}, "t": 1796539100.655019, "ttft_ewma_ms": 349.04060156318855}
+{"admit": ["821-00237"], "pending": 3, "running": 24, "server": null, "state": {"budget": 37644, "used": 36651}, "t": 1796539100.7912064, "ttft_ewma_ms": 474.24440773607034}
+{"admit": [], "pending": 3, "running": 25, "server": null, "state": {"budget": 37644, "used": 37424}, "t": 1796539101.8172796, "ttft_ewma_ms": 527.5933678331435}
+{"admit": ["821-00238", "821-00239"], "pending": 4, "running": 24, "server": null, "state": {"budget": 37644, "used": 35137}, "t": 1796539102.3120635, "ttft_ewma_ms": 455.7488390113879}
+{"admit": [], "pending": 6, "running": 26, "server": null, "state": {"budget": 37644, "used": 37135}, "t": 1796539103.320285, "ttft_ewma_ms": 395.6279133252955}
+{"admit": ["821-00240"], "pending": 6, "running": 25, "server": null, "state": {"budget": 37644, "used": 34841}, "t": 1796539103.386835, "ttft_ewma_ms": 413.7090662711983}
+{"admit": ["821-00241"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 34727}, "t": 1796539103.4374423, "ttft_ewma_ms": 586.456551904058}
+{"admit": [], "pending": 6, "running": 24, "server": null, "state": {"budget": 37644, "used": 36980}, "t": 1796539104.4374492, "ttft_ewma_ms": 440.35128774193345}
+{"admit": ["821-00242"], "pending": 6, "running": 23, "server": null, "state": {"budget": 37644, "used": 34694}, "t": 1796539104.7524226, "ttft_ewma_ms": 444.2826049928501}
+{"admit": ["821-00243"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 34631}, "t": 1796539104.7754693, "ttft_ewma_ms": 561.3767139056292}
+{"admit": ["821-00244", "821-00245", "821-00246"], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 34572}, "t": 1796539105.0229104, "ttft_ewma_ms": 505.7041829378579}
+{"admit": ["821-00247"], "pending": 3, "running": 25, "server": null, "state": {"budget": 37644, "used": 36666}, "t": 1796539105.4558475, "ttft_ewma_ms": 525.33669697769}
+{"admit": ["821-00248"], "pending": 4, "running": 25, "server": null, "state": {"budget": 37644, "used": 35046}, "t": 1796539106.0986397, "ttft_ewma_ms": 669.0170741201662}
+{"admit": [], "pending": 3, "running": 26, "server": null, "state": {"budget": 37644, "used": 37272}, "t": 1796539107.1023028, "ttft_ewma_ms": 669.0170741201662}
+{"admit": ["821-00249"], "pending": 3, "running": 25, "server": null, "state": {"budget": 37644, "used": 36668}, "t": 1796539107.385868, "ttft_ewma_ms": 519.210030294862}
+{"admit": ["821-00250"], "pending": 2, "running": 25, "server": null, "state": {"budget": 37644, "used": 35394}, "t": 1796539107.4096282, "ttft_ewma_ms": 539.0136652993563}
+{"admit": [], "pending": 3, "running": 25, "server": null, "state": {"budget": 37644, "used": 36681}, "t": 1796539108.4369903, "ttft_ewma_ms": 539.0136652993563}
+{"admit": ["821-00251", "821-00252"], "pending": 3, "running": 24, "server": null, "state": {"budget": 37644, "used": 33825}, "t": 1796539108.746801, "ttft_ewma_ms": 607.7837662275148}
+{"admit": ["821-00253"], "pending": 1, "running": 25, "server": null, "state": {"budget": 37644, "used": 36577}, "t": 1796539108.957883, "ttft_ewma_ms": 493.62796676002563}
+{"admit": ["821-00254"], "pending": 1, "running": 24, "server": null, "state": {"budget": 37644, "used": 35625}, "t": 1796539109.103468, "ttft_ewma_ms": 493.62796676002563}
+{"admit": ["821-00255"], "pending": 1, "running": 25, "server": null, "state": {"budget": 37644, "used": 36572}, "t": 1796539109.3886876, "ttft_ewma_ms": 493.62796676002563}
+{"admit": [], "pending": 2, "running": 25, "server": null, "state": {"budget": 37644, "used": 36425}, "t": 1796539110.429069, "ttft_ewma_ms": 702.9070176851767}
+{"admit": ["821-00256", "821-00257"], "pending": 2, "running": 24, "server": null, "state": {"budget": 37644, "used": 34271}, "t": 1796539110.528686, "ttft_ewma_ms": 633.6149259040844}
+{"admit": [], "pending": 3, "running": 26, "server": null, "state": {"budget": 37644, "used": 37242}, "t": 1796539111.5751345, "ttft_ewma_ms": 651.217673908082}
+{"admit": [], "pending": 4, "running": 26, "server": null, "state": {"budget": 37644, "used": 37364}, "t": 1796539112.6135492, "ttft_ewma_ms": 516.5489795696645}
+{"admit": ["821-00258"], "pending": 5, "running": 25, "server": null, "state": {"budget": 37644, "used": 34879}, "t": 1796539112.8959103, "ttft_ewma_ms": 402.27677554397013}
+{"admit": [], "pending": 4, "running": 26, "server": null, "state": {"budget": 37644, "used": 37440}, "t": 1796539113.9009087, "ttft_ewma_ms": 518.618126981894}
+{"admit": ["821-00259"], "pending": 4, "running": 24, "server": null, "state": {"budget": 37644, "used": 33980}, "t": 1796539114.0207522, "ttft_ewma_ms": 424.3130672574055}
+{"admit": ["821-00260", "821-00261"], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 33394}, "t": 1796539114.6346865, "ttft_ewma_ms": 402.6440683524174}
+{"admit": [], "pending": 3, "running": 24, "server": null, "state": {"budget": 37644, "used": 35441}, "t": 1796539115.6524403, "ttft_ewma_ms": 631.1331681730292}
+{"admit": ["821-00262"], "pending": 3, "running": 23, "server": null, "state": {"budget": 37644, "used": 34952}, "t": 1796539116.245024, "ttft_ewma_ms": 487.89063404858535}
+{"admit": [], "pending": 3, "running": 23, "server": null, "state": {"budget": 37644, "used": 36104}, "t": 1796539117.2467625, "ttft_ewma_ms": 437.52714354744234}
+{"admit": ["821-00263"], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 33649}, "t": 1796539117.3638391, "ttft_ewma_ms": 383.8857361392234}
+{"admit": ["821-00264", "821-00265", "821-00266"], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 33337}, "t": 1796539117.4116025, "ttft_ewma_ms": 461.1091295061782}
+{"admit": [], "pending": 1, "running": 25, "server": null, "state": {"budget": 37644, "used": 37679}, "t": 1796539118.4386303, "ttft_ewma_ms": 413.0224894634309}
+{"admit": ["821-00267"], "pending": 1, "running": 23, "server": null, "state": {"budget": 37644, "used": 34576}, "t": 1796539119.0798786, "ttft_ewma_ms": 394.8454805324007}
+{"admit": ["821-00268"], "pending": 1, "running": 22, "server": null, "state": {"budget": 37644, "used": 35201}, "t": 1796539119.1247807, "ttft_ewma_ms": 567.6910127506319}
+{"admit": [], "pending": 0, "running": 20, "server": null, "state": {"budget": 37644, "used": 32961}, "t": 1796539120.1624224, "ttft_ewma_ms": 689.2649320371755}
+{"admit": [], "pending": 0, "running": 18, "server": null, "state": {"budget": 37644, "used": 29639}, "t": 1796539121.1925156, "ttft_ewma_ms": 623.8367830967106}
+{"admit": [], "pending": 0, "running": 13, "server": null, "state": {"budget": 37644, "used": 23590}, "t": 1796539122.2270417, "ttft_ewma_ms": 676.9468300111478}
+{"admit": ["821-00269"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 23719}, "t": 1796539122.3843386, "ttft_ewma_ms": 645.1003164106517}
+{"admit": [], "pending": 0, "running": 12, "server": null, "state": {"budget": 37644, "used": 22679}, "t": 1796539123.3922813, "ttft_ewma_ms": 478.16601295745386}
+{"admit": [], "pending": 0, "running": 11, "server": null, "state": {"budget": 37644, "used": 20419}, "t": 1796539124.395841, "ttft_ewma_ms": 338.6945659003282}
+{"admit": ["821-00270"], "pending": 1, "running": 11, "server": null, "state": {"budget": 37644, "used": 20419}, "t": 1796539124.668877, "ttft_ewma_ms": 338.6945659003282}
+{"admit": ["821-00271"], "pending": 1, "running": 9, "server": null, "state": {"budget": 37644, "used": 15873}, "t": 1796539125.6755028, "ttft_ewma_ms": 427.45416374968426}
+{"admit": ["821-00272"], "pending": 1, "running": 9, "server": null, "state": {"budget": 37644, "used": 14604}, "t": 1796539126.0545635, "ttft_ewma_ms": 373.6174504913246}
+{"admit": ["821-00273"], "pending": 1, "running": 10, "server": null, "state": {"budget": 37644, "used": 16785}, "t": 1796539126.503788, "ttft_ewma_ms": 373.6174504913246}
+{"admit": ["821-00274"], "pending": 1, "running": 11, "server": null, "state": {"budget": 37644, "used": 17714}, "t": 1796539126.577448, "ttft_ewma_ms": 373.6174504913246}
+{"admit": ["821-00275"], "pending": 1, "running": 12, "server": null, "state": {"budget": 37644, "used": 19899}, "t": 1796539126.9244585, "ttft_ewma_ms": 373.6174504913246}
+{"admit": ["821-00276"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 20833}, "t": 1796539127.0891078, "ttft_ewma_ms": 373.6174504913246}
+{"admit": ["821-00277"], "pending": 1, "running": 10, "server": null, "state": {"budget": 37644, "used": 15784}, "t": 1796539127.7013412, "ttft_ewma_ms": 315.79765921355613}
+{"admit": ["821-00278"], "pending": 1, "running": 11, "server": null, "state": {"budget": 37644, "used": 18011}, "t": 1796539128.0775595, "ttft_ewma_ms": 295.4035540065871}
+{"admit": ["821-00279"], "pending": 1, "running": 12, "server": null, "state": {"budget": 37644, "used": 18958}, "t": 1796539128.1514397, "ttft_ewma_ms": 295.4035540065871}
+{"admit": ["821-00280"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 19903}, "t": 1796539128.3013892, "ttft_ewma_ms": 295.4035540065871}
+{"admit": ["821-00281"], "pending": 1, "running": 12, "server": null, "state": {"budget": 37644, "used": 16256}, "t": 1796539129.201875, "ttft_ewma_ms": 235.2493853068902}
+{"admit": ["821-00282"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 17217}, "t": 1796539129.5399694, "ttft_ewma_ms": 224.75312953762642}
+{"admit": ["821-00283"], "pending": 1, "running": 14, "server": null, "state": {"budget": 37644, "used": 18117}, "t": 1796539130.4459813, "ttft_ewma_ms": 336.6105193357664}
+{"admit": [], "pending": 0, "running": 14, "server": null, "state": {"budget": 37644, "used": 16942}, "t": 1796539131.4588902, "ttft_ewma_ms": 332.50171319804036}
+{"admit": ["821-00284"], "pending": 1, "running": 14, "server": null, "state": {"budget": 37644, "used": 16942}, "t": 1796539131.6933117, "ttft_ewma_ms": 332.50171319804036}
+{"admit": ["821-00285"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 17959}, "t": 1796539132.0940926, "ttft_ewma_ms": 268.9213776662283}
+{"admit": ["821-00286"], "pending": 1, "running": 16, "server": null, "state": {"budget": 37644, "used": 20203}, "t": 1796539132.643486, "ttft_ewma_ms": 253.31454468364183}
+{"admit": ["821-00287"], "pending": 1, "running": 17, "server": null, "state": {"budget": 37644, "used": 22413}, "t": 1796539132.9111, "ttft_ewma_ms": 253.31454468364183}
+{"admit": ["821-00288"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 24638}, "t": 1796539133.237232, "ttft_ewma_ms": 253.31454468364183}
+{"admit": [], "pending": 0, "running": 19, "server": null, "state": {"budget": 37644, "used": 25676}, "t": 1796539134.2389433, "ttft_ewma_ms": 223.2511973585032}
+{"admit": ["821-00289"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 24978}, "t": 1796539135.0616252, "ttft_ewma_ms": 245.9459699522469}
+{"admit": ["821-00290"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 27230}, "t": 1796539135.8228674, "ttft_ewma_ms": 245.9459699522469}
+{"admit": [], "pending": 0, "running": 19, "server": null, "state": {"budget": 37644, "used": 28397}, "t": 1796539136.8477926, "ttft_ewma_ms": 342.7899275682312}
+{"admit": ["821-00291"], "pending": 1, "running": 14, "server": null, "state": {"budget": 37644, "used": 21167}, "t": 1796539137.8361657, "ttft_ewma_ms": 278.42618123623095}
+{"admit": ["821-00292"], "pending": 1, "running": 11, "server": null, "state": {"budget": 37644, "used": 17027}, "t": 1796539138.1481652, "ttft_ewma_ms": 309.6487542541337}
+{"admit": ["821-00293"], "pending": 1, "running": 12, "server": null, "state": {"budget": 37644, "used": 19282}, "t": 1796539138.306431, "ttft_ewma_ms": 309.6487542541337}
+{"admit": ["821-00294"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 20241}, "t": 1796539138.74697, "ttft_ewma_ms": 309.6487542541337}
+{"admit": ["821-00295"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 21561}, "t": 1796539139.5772438, "ttft_ewma_ms": 285.0320883713538}
+{"admit": ["821-00296"], "pending": 1, "running": 14, "server": null, "state": {"budget": 37644, "used": 23814}, "t": 1796539139.7050629, "ttft_ewma_ms": 285.0320883713538}
+{"admit": ["821-00297"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 24771}, "t": 1796539140.0969367, "ttft_ewma_ms": 285.0320883713538}
+{"admit": ["821-00298"], "pending": 1, "running": 16, "server": null, "state": {"budget": 37644, "used": 26829}, "t": 1796539140.449633, "ttft_ewma_ms": 256.3969094055791}
+{"admit": [], "pending": 0, "running": 16, "server": null, "state": {"budget": 37644, "used": 26741}, "t": 1796539141.494375, "ttft_ewma_ms": 235.62187621044515}
+{"admit": ["821-00299"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 25913}, "t": 1796539142.0296774, "ttft_ewma_ms": 214.3040508845482}
+{"admit": ["821-00300"], "pending": 1, "running": 16, "server": null, "state": {"budget": 37644, "used": 26699}, "t": 1796539142.080272, "ttft_ewma_ms": 198.7948585207489}
+{"admit": ["821-00301"], "pending": 1, "running": 17, "server": null, "state": {"budget": 37644, "used": 27474}, "t": 1796539142.4626088, "ttft_ewma_ms": 253.55545430622317}
+{"admit": ["821-00302"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 29581}, "t": 1796539143.1974275, "ttft_ewma_ms": 331.42239093298474}
+{"admit": ["821-00303"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 31779}, "t": 1796539143.569461, "ttft_ewma_ms": 331.42239093298474}
+{"admit": [], "pending": 0, "running": 19, "server": null, "state": {"budget": 37644, "used": 32786}, "t": 1796539144.5787885, "ttft_ewma_ms": 447.7786298324852}
+{"admit": ["821-00304"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 30594}, "t": 1796539144.8060815, "ttft_ewma_ms": 447.7786298324852}
+{"admit": [], "pending": 0, "running": 16, "server": null, "state": {"budget": 37644, "used": 27547}, "t": 1796539145.8285043, "ttft_ewma_ms": 336.2276662562149}
+{"admit": ["821-00305"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 25389}, "t": 1796539146.4398685, "ttft_ewma_ms": 402.0622179055589}
+{"admit": [], "pending": 0, "running": 15, "server": null, "state": {"budget": 37644, "used": 25040}, "t": 1796539147.4414957, "ttft_ewma_ms": 350.64843224159256}
+{"admit": ["821-00306"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 25180}, "t": 1796539147.6004033, "ttft_ewma_ms": 292.59505225290536}
+{"admit": ["821-00307"], "pending": 1, "running": 16, "server": null, "state": {"budget": 37644, "used": 26088}, "t": 1796539148.0980065, "ttft_ewma_ms": 263.1497532721817}
+{"admit": ["821-00308"], "pending": 1, "running": 17, "server": null, "state": {"budget": 37644, "used": 26913}, "t": 1796539148.968496, "ttft_ewma_ms": 300.4840970513392}
+{"admit": ["821-00309"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 24204}, "t": 1796539149.6585534, "ttft_ewma_ms": 317.21837666582485}
+{"admit": ["821-00310"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 24134}, "t": 1796539149.8272107, "ttft_ewma_ms": 376.53719065150756}
+{"admit": ["821-00311"], "pending": 1, "running": 16, "server": null, "state": {"budget": 37644, "used": 25070}, "t": 1796539150.0707757, "ttft_ewma_ms": 376.53719065150756}
+{"admit": [], "pending": 0, "running": 14, "server": null, "state": {"budget": 37644, "used": 20694}, "t": 1796539151.0982373, "ttft_ewma_ms": 315.23804631505993}
+{"admit": ["821-00312"], "pending": 1, "running": 13, "server": null, "state": {"budget": 37644, "used": 19723}, "t": 1796539151.3703651, "ttft_ewma_ms": 296.5781912062306}
+{"admit": ["821-00313"], "pending": 1, "running": 14, "server": null, "state": {"budget": 37644, "used": 21925}, "t": 1796539151.48883, "ttft_ewma_ms": 296.5781912062306}
+{"admit": ["821-00314"], "pending": 1, "running": 15, "server": null, "state": {"budget": 37644, "used": 22859}, "t": 1796539151.4905899, "ttft_ewma_ms": 296.5781912062306}
+{"admit": ["821-00315"], "pending": 1, "running": 16, "server": null, "state": {"budget": 37644, "used": 25049}, "t": 1796539151.9963734, "ttft_ewma_ms": 296.5781912062306}
+{"admit": ["821-00316"], "pending": 1, "running": 17, "server": null, "state": {"budget": 37644, "used": 27232}, "t": 1796539152.158227, "ttft_ewma_ms": 296.5781912062306}
+{"admit": ["821-00317"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 29437}, "t": 1796539153.0621736, "ttft_ewma_ms": 296.5781912062306}
+{"admit": ["821-00318"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 31645}, "t": 1796539153.170399, "ttft_ewma_ms": 296.5781912062306}
+{"admit": [], "pending": 0, "running": 20, "server": null, "state": {"budget": 37644, "used": 33843}, "t": 1796539154.1716967, "ttft_ewma_ms": 296.5781912062306}
+{"admit": ["821-00319"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 32513}, "t": 1796539154.6214309, "ttft_ewma_ms": 249.86520957202856}
+{"admit": ["821-00320"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 32414}, "t": 1796539154.8495076, "ttft_ewma_ms": 247.99044570327715}
+{"admit": ["821-00321"], "pending": 1, "running": 18, "server": null, "state": {"budget": 37644, "used": 30819}, "t": 1796539155.5055723, "ttft_ewma_ms": 420.91342758301084}
+{"admit": ["821-00322"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 31757}, "t": 1796539155.5260413, "ttft_ewma_ms": 420.91342758301084}
+{"admit": ["821-00323"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 31663}, "t": 1796539155.9146042, "ttft_ewma_ms": 385.27963122656496}
+{"admit": ["821-00324"], "pending": 1, "running": 20, "server": null, "state": {"budget": 37644, "used": 33852}, "t": 1796539156.4129322, "ttft_ewma_ms": 385.27963122656496}
+{"admit": [], "pending": 0, "running": 20, "server": null, "state": {"budget": 37644, "used": 32539}, "t": 1796539157.42819, "ttft_ewma_ms": 505.8713478352684}
+{"admit": ["821-00325"], "pending": 1, "running": 20, "server": null, "state": {"budget": 37644, "used": 32447}, "t": 1796539157.4701767, "ttft_ewma_ms": 570.6693110868182}
+{"admit": ["821-00326"], "pending": 1, "running": 21, "server": null, "state": {"budget": 37644, "used": 34464}, "t": 1796539157.9308882, "ttft_ewma_ms": 657.5932167374965}
+{"admit": ["821-00327"], "pending": 1, "running": 22, "server": null, "state": {"budget": 37644, "used": 36363}, "t": 1796539158.6176245, "ttft_ewma_ms": 668.4933829246443}
+{"admit": [], "pending": 2, "running": 23, "server": null, "state": {"budget": 37644, "used": 37488}, "t": 1796539159.657488, "ttft_ewma_ms": 504.0533372466269}
+{"admit": ["821-00328"], "pending": 2, "running": 22, "server": null, "state": {"budget": 37644, "used": 35170}, "t": 1796539159.7151115, "ttft_ewma_ms": 447.2447000315668}
+{"admit": [], "pending": 7, "running": 23, "server": null, "state": {"budget": 37644, "used": 37719}, "t": 1796539160.7509706, "ttft_ewma_ms": 445.98269176909855}
+{"admit": [], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 35595}, "t": 1796539161.7750084, "ttft_ewma_ms": 488.54989845421926}
+{"admit": ["821-00329"], "pending": 8, "running": 21, "server": null, "state": {"budget": 37644, "used": 35465}, "t": 1796539161.8369803, "ttft_ewma_ms": 510.24151674006}
+{"admit": [], "pending": 7, "running": 22, "server": null, "state": {"budget": 37644, "used": 37663}, "t": 1796539162.8383224, "ttft_ewma_ms": 485.84314874708565}
+{"admit": ["821-00330"], "pending": 8, "running": 20, "server": null, "state": {"budget": 37644, "used": 34733}, "t": 1796539163.4840965, "ttft_ewma_ms": 421.2482964976804}
+{"admit": ["821-00331"], "pending": 8, "running": 19, "server": null, "state": {"budget": 37644, "used": 35384}, "t": 1796539164.1531413, "ttft_ewma_ms": 390.0206600153541}
+{"admit": [], "pending": 7, "running": 20, "server": null, "state": {"budget": 37644, "used": 37811}, "t": 1796539165.1846142, "ttft_ewma_ms": 355.6160858888702}
+{"admit": ["821-00332", "821-00333"], "pending": 7, "running": 19, "server": null, "state": {"budget": 37644, "used": 35471}, "t": 1796539165.3668797, "ttft_ewma_ms": 318.4449618354858}
+{"admit": ["821-00334"], "pending": 5, "running": 20, "server": null, "state": {"budget": 37644, "used": 36652}, "t": 1796539165.413519, "ttft_ewma_ms": 306.5548853314258}
+{"admit": ["821-00335"], "pending": 4, "running": 20, "server": null, "state": {"budget": 37644, "used": 35298}, "t": 1796539165.6935678, "ttft_ewma_ms": 294.3032039194375}
+{"admit": ["821-00336", "821-00337"], "pending": 3, "running": 20, "server": null, "state": {"budget": 37644, "used": 35271}, "t": 1796539165.7147648, "ttft_ewma_ms": 302.9964648079133}
+{"admit": ["821-00338"], "pending": 2, "running": 21, "server": null, "state": {"budget": 37644, "used": 34705}, "t": 1796539165.8947973, "ttft_ewma_ms": 329.32942914271393}
+{"admit": ["821-00339"], "pending": 3, "running": 22, "server": null, "state": {"budget": 37644, "used": 36635}, "t": 1796539166.5663671, "ttft_ewma_ms": 404.58319541488675}
+{"admit": ["821-00340"], "pending": 2, "running": 22, "server": null, "state": {"budget": 37644, "used": 35378}, "t": 1796539166.5667064, "ttft_ewma_ms": 404.58319541488675}
+{"admit": ["821-00341", "821-00342"], "pending": 2, "running": 22, "server": null, "state": {"budget": 37644, "used": 33991}, "t": 1796539166.999975, "ttft_ewma_ms": 533.6331428316408}
+{"admit": [], "pending": 1, "running": 24, "server": null, "state": {"budget": 37644, "used": 37384}, "t": 1796539168.0334525, "ttft_ewma_ms": 562.1484995863576}
+{"admit": ["821-00343"], "pending": 1, "running": 23, "server": null, "state": {"budget": 37644, "used": 35106}, "t": 1796539168.6076665, "ttft_ewma_ms": 483.9895153825871}
+{"admit": [], "pending": 0, "running": 19, "server": null, "state": {"budget": 37644, "used": 30387}, "t": 1796539169.6352863, "ttft_ewma_ms": 500.8921544746134}
+{"admit": ["821-00344"], "pending": 1, "running": 19, "server": null, "state": {"budget": 37644, "used": 30387}, "t": 1796539169.7674618, "ttft_ewma_ms": 500.8921544746134}
+{"admit": ["821-00345"], "pending": 1, "running": 20, "server": null, "state": {"budget": 37644, "used": 32580}, "t": 1796539170.0465152, "ttft_ewma_ms": 500.8921544746134}
+{"admit": ["821-00346"], "pending": 1, "running": 21, "server": null, "state": {"budget": 37644, "used": 34929}, "t": 1796539170.919072, "ttft_ewma_ms": 611.269342501309}
+{"admit": ["821-00347"], "pending": 1, "running": 21, "server": null, "state": {"budget": 37644, "used": 34792}, "t": 1796539171.0029328, "ttft_ewma_ms": 709.8291775380345}
+{"admit": ["821-00348"], "pending": 1, "running": 21, "server": null, "state": {"budget": 37644, "used": 34559}, "t": 1796539171.104764, "ttft_ewma_ms": 840.7233213294202}
+{"admit": ["821-00349"], "pending": 1, "running": 22, "server": null, "state": {"budget": 37644, "used": 35488}, "t": 1796539171.189152, "ttft_ewma_ms": 840.7233213294202}
+{"admit": [], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 36559}, "t": 1796539172.2011268, "ttft_ewma_ms": 842.6509458631859}
+{"admit": [], "pending": 4, "running": 22, "server": null, "state": {"budget": 37644, "used": 35604}, "t": 1796539173.2041242, "ttft_ewma_ms": 805.0361364395441}
+{"admit": ["821-00350", "821-00351", "821-00352"], "pending": 4, "running": 21, "server": null, "state": {"budget": 37644, "used": 33345}, "t": 1796539173.3507664, "ttft_ewma_ms": 676.1174272943355}
+{"admit": [], "pending": 1, "running": 24, "server": null, "state": {"budget": 37644, "used": 37165}, "t": 1796539174.38808, "ttft_ewma_ms": 499.25927616429755}
+{"admit": [], "pending": 5, "running": 24, "server": null, "state": {"budget": 37644, "used": 37492}, "t": 1796539175.4062212, "ttft_ewma_ms": 881.5731394275741}
+{"admit": [], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 35495}, "t": 1796539176.4392605, "ttft_ewma_ms": 713.640848760489}
+{"admit": ["821-00353"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 35326}, "t": 1796539176.8774784, "ttft_ewma_ms": 599.988826087859}
+{"admit": ["821-00354", "821-00355"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 35279}, "t": 1796539177.4045672, "ttft_ewma_ms": 665.3405164730823}
+{"admit": ["821-00356"], "pending": 4, "running": 24, "server": null, "state": {"budget": 37644, "used": 34853}, "t": 1796539178.0027423, "ttft_ewma_ms": 566.2362364969473}
+{"admit": ["821-00357"], "pending": 6, "running": 24, "server": null, "state": {"budget": 37644, "used": 35099}, "t": 1796539178.8483663, "ttft_ewma_ms": 358.85941291470635}
+{"admit": ["821-00358"], "pending": 5, "running": 24, "server": null, "state": {"budget": 37644, "used": 36358}, "t": 1796539178.8487284, "ttft_ewma_ms": 358.85941291470635}
+{"admit": ["821-00359", "821-00360"], "pending": 5, "running": 23, "server": null, "state": {"budget": 37644, "used": 34148}, "t": 1796539179.3277502, "ttft_ewma_ms": 330.18260513699414}
+{"admit": ["821-00361", "821-00362", "821-00363"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 33512}, "t": 1796539179.89548, "ttft_ewma_ms": 456.1270453410143}
+{"admit": ["821-00364"], "pending": 2, "running": 22, "server": null, "state": {"budget": 37644, "used": 35334}, "t": 1796539180.1843903, "ttft_ewma_ms": 487.17208368310526}
+{"admit": ["821-00365"], "pending": 2, "running": 22, "server": null, "state": {"budget": 37644, "used": 35169}, "t": 1796539180.6076355, "ttft_ewma_ms": 471.09190354926744}
+{"admit": [], "pending": 4, "running": 23, "server": null, "state": {"budget": 37644, "used": 37412}, "t": 1796539181.6308234, "ttft_ewma_ms": 471.09190354926744}
+{"admit": ["821-00366"], "pending": 5, "running": 22, "server": null, "state": {"budget": 37644, "used": 34995}, "t": 1796539182.3173418, "ttft_ewma_ms": 473.9422617767919}
+{"admit": [], "pending": 7, "running": 23, "server": null, "state": {"budget": 37644, "used": 35784}, "t": 1796539183.3381972, "ttft_ewma_ms": 434.01400429802703}
+{"admit": ["821-00367", "821-00368", "821-00369"], "pending": 8, "running": 22, "server": null, "state": {"budget": 37644, "used": 33474}, "t": 1796539183.49402, "ttft_ewma_ms": 381.5195892874207}
+{"admit": ["821-00370"], "pending": 5, "running": 24, "server": null, "state": {"budget": 37644, "used": 35262}, "t": 1796539183.5413706, "ttft_ewma_ms": 358.41882504016604}
+{"admit": [], "pending": 8, "running": 25, "server": null, "state": {"budget": 37644, "used": 37485}, "t": 1796539184.5496657, "ttft_ewma_ms": 358.41882504016604}
+{"admit": ["821-00371", "821-00372"], "pending": 9, "running": 24, "server": null, "state": {"budget": 37644, "used": 34895}, "t": 1796539184.9382665, "ttft_ewma_ms": 578.1197069133459}
+{"admit": ["821-00373", "821-00374"], "pending": 7, "running": 25, "server": null, "state": {"budget": 37644, "used": 34558}, "t": 1796539184.938868, "ttft_ewma_ms": 578.1197069133459}
+{"admit": ["821-00375"], "pending": 6, "running": 25, "server": null, "state": {"budget": 37644, "used": 35241}, "t": 1796539185.0408196, "ttft_ewma_ms": 656.261870037644}
+{"admit": [], "pending": 7, "running": 26, "server": null, "state": {"budget": 37644, "used": 36931}, "t": 1796539186.077076, "ttft_ewma_ms": 899.3588415889125}
+{"admit": [], "pending": 7, "running": 26, "server": null, "state": {"budget": 37644, "used": 36806}, "t": 1796539187.088187, "ttft_ewma_ms": 664.2036837328709}
+{"admit": ["821-00376"], "pending": 7, "running": 25, "server": null, "state": {"budget": 37644, "used": 36127}, "t": 1796539187.117722, "ttft_ewma_ms": 577.7144751540213}
+{"admit": ["821-00377"], "pending": 6, "running": 24, "server": null, "state": {"budget": 37644, "used": 34219}, "t": 1796539187.2361526, "ttft_ewma_ms": 474.6150437557533}
+{"admit": [], "pending": 6, "running": 25, "server": null, "state": {"budget": 37644, "used": 36552}, "t": 1796539188.2383866, "ttft_ewma_ms": 408.8857224435675}
+{"admit": [], "pending": 8, "running": 25, "server": null, "state": {"budget": 37644, "used": 36389}, "t": 1796539189.2598474, "ttft_ewma_ms": 493.01206295928074}
+{"admit": [], "pending": 10, "running": 25, "server": null, "state": {"budget": 37644, "used": 36120}, "t": 1796539190.2807646, "ttft_ewma_ms": 789.050560562432}
+{"admit": ["821-00378", "821-00379"], "pending": 11, "running": 24, "server": null, "state": {"budget": 37644, "used": 33895}, "t": 1796539190.798101, "ttft_ewma_ms": 578.5860801497271}
+{"admit": ["821-00380"], "pending": 12, "running": 25, "server": null, "state": {"budget": 37644, "used": 36507}, "t": 1796539191.367911, "ttft_ewma_ms": 559.6972012715237}
+{"admit": ["821-00381"], "pending": 12, "running": 24, "server": null, "state": {"budget": 37644, "used": 35349}, "t": 1796539192.2714798, "ttft_ewma_ms": 372.69225962060085}
+{"admit": ["821-00382"], "pending": 13, "running": 24, "server": null, "state": {"budget": 37644, "used": 35241}, "t": 1796539193.0727124, "ttft_ewma_ms": 331.12752633966915}
+{"admit": ["821-00383"], "pending": 12, "running": 24, "server": null, "state": {"budget": 37644, "used": 35367}, "t": 1796539193.0958526, "ttft_ewma_ms": 315.847350737873}
+{"admit": ["821-00384", "821-00385"], "pending": 11, "running": 24, "server": null, "state": {"budget": 37644, "used": 35216}, "t": 1796539193.3036313, "ttft_ewma_ms": 302.1628010920074}
+{"admit": ["821-00386"], "pending": 9, "running": 25, "server": null, "state": {"budget": 37644, "used": 36357}, "t": 1796539193.7071283, "ttft_ewma_ms": 290.883425764353}
+{"admit": ["821-00387"], "pending": 8, "running": 24, "server": null, "state": {"budget": 37644, "used": 36003}, "t": 1796539194.153993, "ttft_ewma_ms": 473.59638594043327}
+{"admit": ["821-00388", "821-00389", "821-00390"], "pending": 7, "running": 24, "server": null, "state": {"budget": 37644, "used": 34729}, "t": 1796539194.1547272, "ttft_ewma_ms": 473.59638594043327}
+{"admit": ["821-00391"], "pending": 4, "running": 26, "server": null, "state": {"budget": 37644, "used": 35151}, "t": 1796539194.3878767, "ttft_ewma_ms": 474.79643171987595}
+{"admit": ["821-00392"], "pending": 3, "running": 26, "server": null, "state": {"budget": 37644, "used": 35011}, "t": 1796539194.4968772, "ttft_ewma_ms": 469.49511961906484}
+{"admit": [], "pending": 4, "running": 27, "server": null, "state": {"budget": 37644, "used": 35958}, "t": 1796539195.5195498, "ttft_ewma_ms": 469.49511961906484}
+{"admit": ["821-00393"], "pending": 5, "running": 26, "server": null, "state": {"budget": 37644, "used": 35088}, "t": 1796539196.1595976, "ttft_ewma_ms": 408.81219066595503}
+{"admit": [], "pending": 5, "running": 27, "server": null, "state": {"budget": 37644, "used": 37063}, "t": 1796539197.1660595, "ttft_ewma_ms": 467.8977243130794}
+{"admit": ["821-00394", "821-00395"], "pending": 5, "running": 25, "server": null, "state": {"budget": 37644, "used": 34120}, "t": 1796539197.5513396, "ttft_ewma_ms": 376.14559934109457}
+{"admit": ["821-00396", "821-00397"], "pending": 3, "running": 25, "server": null, "state": {"budget": 37644, "used": 33934}, "t": 1796539197.5740595, "ttft_ewma_ms": 446.7467292592526}
+{"admit": [], "pending": 1, "running": 27, "server": null, "state": {"budget": 37644, "used": 36922}, "t": 1796539198.600545, "ttft_ewma_ms": 512.9125773466111}
+{"admit": ["821-00398"], "pending": 1, "running": 24, "server": null, "state": {"budget": 37644, "used": 34679}, "t": 1796539198.9855626, "ttft_ewma_ms": 597.0476210273982}
+{"admit": [], "pending": 0, "running": 23, "server": null, "state": {"budget": 37644, "used": 33452}, "t": 1796539199.9976656, "ttft_ewma_ms": 973.6233095165442}
+{"admit": [], "pending": 0, "running": 21, "server": null, "state": {"budget": 37644, "used": 30245}, "t": 1796539201.033921, "ttft_ewma_ms": 542.7413075254422}
+{"admit": [], "pending": 0, "running": 21, "server": null, "state": {"budget": 37644, "used": 29780}, "t": 1796539202.0458412, "ttft_ewma_ms": 592.9188102574489}
+{"admit": [], "pending": 0, "running": 21, "server": null, "state": {"budget": 37644, "used": 30286}, "t": 1796539203.0689473, "ttft_ewma_ms": 439.71355102164824}
+{"admit": [], "pending": 0, "running": 18, "server": null, "state": {"budget": 37644, "used": 26226}, "t": 1796539204.1096485, "ttft_ewma_ms": 325.5571851011283}
+{"admit": [], "pending": 0, "running": 8, "server": null, "state": {"budget": 37644, "used": 14288}, "t": 1796539205.1198273, "ttft_ewma_ms": 403.13904381136854}
+{"admit": [], "pending": 0, "running": 5, "server": null, "state": {"budget": 37644, "used": 8723}, "t": 1796539206.1198683, "ttft_ewma_ms": 355.20114021572084}
