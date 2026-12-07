@@ -390,3 +390,4 @@ cannot delete non-empty directory: src/e16
 {"name": "B01_B5_C0_s833", "wall_s": 385.11, "trace_sha": "70d5699910211182", "offered": 289, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
 {"name": "B01_B5_C1_s833", "wall_s": 240.76, "trace_sha": "70d5699910211182", "offered": 289, "incomplete_pending": 0, "max_arrival_lag_s": 0.001} 
 2026-12-07 00:01:54 ET done B01
+2026-12-07 00:03:06 ET segment complete: B01

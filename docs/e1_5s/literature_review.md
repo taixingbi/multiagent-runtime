@@ -45,7 +45,8 @@ Numbers are the authors' own claims. Every arXiv paper here is a preprint unless
 
 | Work | Source | Notes |
 |---|---|---|
-| From Conversational Chats to Agents: Workload-Dependent Bottleneck Shifts in LLM Serving | NeurIPS 2026 listing [SNIP] | Reports the bottleneck moving from queue ordering to capacity to state reconstruction as workloads change; **closest in spirit to RQ3**. Must be read in full before any claim |
+| From Conversational Chats to Agents: Workload-Dependent Bottleneck Shifts in LLM Serving | Gupta, Teje, Nahrstedt (UIUC MONET); NeurIPS 2026 **MLForSys workshop** [SNIP] | Reports the bottleneck moving from queue ordering to capacity to state reconstruction as workloads change; **closest in spirit to RQ3**. **G-P1 check, 2026-12-07:** no preprint or proceedings text found, only the group's acceptance notice. Not read, and no claim relies on it |
+| From LLM Inference to Agentic Workloads (AgentSysBench) | Chang et al. (13; HKUST, Alibaba, ByteDance), arXiv 2608.15127 v1, Aug 2026 [PART: verbatim to §3, rest by summary] | Ten agentic apps; "the dominant component shifts across requests, models, tools, and deployments"; argues for "online, per-request adaptation, not static profiling". It does not evaluate admission control, token budgets or controllers under within-run shifts |
 | ServeGen | arXiv 2505.09999 [SNIP] | Production workload shifts are driven by a few top clients and their rate swings |
 | Understanding KV Residency in Production Agentic Workloads | Arya et al. (7, Microsoft), arXiv 2610.22863 v1 [ABS] | Context grows from a ~10K to a ~68K median over a Deep Research session; retention policies by trace replay; no admission control |
 

@@ -10,6 +10,8 @@ attainment and goodput over seeds 831-833. Paired contrasts per seed (matched tr
 Pressure at the frozen budget (descriptive): in-flight workflows, ITL p90, KV peak, uncached prefill and decode
 tokens/s per workload under C2.
 B02 scope (protocol 8): full/core if some regret >= 0.10 or |C2 - C1| >= 0.10 on any workload; else S1 + S7 only.
+Holm (protocol 4): paired t p-values (df = 2, closed form) over the regret family, Holm-adjusted; H1_holm applies
+the H1 rule with "CI excludes 0" replaced by p_Holm < 0.05.
 Thermal/interference flags (protocol 5.5): mean SM clock < 0.9 x block median, or max temperature > 83 C.
 """
 
@@ -98,14 +100,36 @@ def main() -> None:
     c21 = [abs(out["contrasts"][w]["C2_minus_C1"]["mean"]) for w in WORKLOADS if out["contrasts"][w]["C2_minus_C1"]]
     scope = ("full/core" if any(r["mean"] >= 0.10 for r in reg.values()) or any(x >= 0.10 for x in c21)
              else "reduced: S1 + S7 only")
-    out |= {"H1": h1, "B02_scope": scope,
+    holm = holm_t(reg)
+    h1_holm = "supported" if any(r["mean"] >= 0.10 and holm[w] < 0.05 for w, r in reg.items()) else "not supported"
+    out |= {"H1": h1, "H1_holm": h1_holm, "regret_p_holm": {w: round(v, 4) for w, v in holm.items()},
+            "B02_scope": scope,
             "regret_table": {w: [round(r["mean"], 3), [round(x, 3) for x in r["boot95"]], [round(x, 3) for x in r["t95"]]]
                              for w, r in reg.items()}}
     (TAB / "b01.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps({"H1": h1, "B02_scope": scope, "runs": f"{len(rows)}/{len(man['runs'])}", "flags": out["flags"],
+    print(json.dumps({"H1": h1, "H1_holm": h1_holm, "p_holm": out["regret_p_holm"], "B02_scope": scope, "runs": f"{len(rows)}/{len(man['runs'])}", "flags": out["flags"],
                       "regret": out["regret_table"],
                       "attainment": {w: {c: round(v["attainment"], 3) for c, v in s.items()}
                                      for w, s in out["summary"].items()}}, indent=1))
+
+
+
+def holm_t(reg: dict) -> dict:
+    """Two-sided paired t p-values (df = 2: p = 1 - |t| / sqrt(2 + t^2)), Holm step-down adjusted."""
+    raw = {}
+    for w, r in reg.items():
+        x = r["diff"]
+        sd = st.stdev(x)
+        if sd == 0:
+            raw[w] = 1.0 if x[0] == 0 else 0.0
+            continue
+        t = st.mean(x) / (sd / len(x) ** 0.5)
+        raw[w] = 1 - abs(t) / (2 + t * t) ** 0.5
+    m, run, adj = len(raw), 0.0, {}
+    for i, (w, pv) in enumerate(sorted(raw.items(), key=lambda kv: kv[1])):
+        run = max(run, min(1.0, (m - i) * pv))
+        adj[w] = run
+    return adj
 
 
 if __name__ == "__main__":

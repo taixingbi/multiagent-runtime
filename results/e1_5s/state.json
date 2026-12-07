@@ -1,16 +1,17 @@
 {
  "experiment": "E1.5s (formerly E1.6; supplementary study of E1.5)",
- "updated_et": "2026-12-06 03:04 ET",
+ "updated_et": "2026-12-07 00:07 ET",
  "blocks_done": [
   "P0",
   "B00-I",
   "B00",
   "B01_cal",
-  "B01_orc"
+  "B01_orc",
+  "B01"
  ],
- "next_block": "B01 (237 runs, S-obs) -> G-E1.5s-P1 report (stop for owner)",
+ "next_block": "STOP: G-E1.5s-P1 awaiting owner approval (then P2: C3-C5 impl, B03-tune, B03, B02/B04 full/core, B05, Final)",
  "gpu_held": false,
- "current_serving": "S-obs",
+ "current_serving": "S-obs (idle)",
  "rules": [
   "no push",
   "no E2",
@@ -27,5 +28,7 @@
   "C1_L": 20,
   "C2_budget": 50192,
   "C1b_ttft_ms": 2000
- }
+ },
+ "H1": "supported (narrow; EQ-P after Holm)",
+ "B02_scope": "full/core"
 }

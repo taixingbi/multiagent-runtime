@@ -8,4 +8,5 @@
 | B01-cal | DONE (34/34 OK) | 2026-12-05 19:03 | 2026-12-05 21:50 | gpu-node-1, S-obs | C1 L=20, C2 B=50,192, C1b 2,000 ms (edge selection, E16-D11) |
 | Rename E1.6 → E1.5s | DONE | 2026-12-05 20:13 | 2026-12-05 21:52 | none | docs 20:13–20:17; code/configs/results at the block boundary 21:50–21:52 (E16-D10, D12) |
 | B01-orc | DONE (60/60 OK) | 2026-12-05 21:53 | 2026-12-06 03:03 | gpu-node-1, S-obs | 60 runs: 15 workloads × O1 budgets {25,096, 37,644, 50,192, 75,288}, seed 821 |
-| B01 | RUNNING | 2026-12-06 03:04 | ≈ 22:45 Dec 6 | gpu-node-1, S-obs | 237 confirmatory runs, seeds 831–833 (E16-D13) |
+| B01 | DONE (237/237 OK) | 2026-12-06 03:05 | 2026-12-07 00:03 | gpu-node-1, S-obs | 237 confirmatory runs, seeds 831–833 (E16-D13) |
+| G-E1.5s-P1 | REPORT WRITTEN, awaiting owner | 2026-12-07 00:03 | 2026-12-07 00:07 | none (S-obs idle) | H1 supported narrowly (EQ-P after Holm); B02 full/core (E16-D14); P2 not started |
