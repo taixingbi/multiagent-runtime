@@ -1,0 +1,203 @@
+{
+ "T1": {
+  "run": "B05_nat_T1_s911",
+  "perf": {
+   "wall_s_med": 5.157977223396301,
+   "wall_s_p90": 7.0284388065338135,
+   "serial_equiv_s_med": 5.196929267821961,
+   "structure_ratio_med": 0.9926413134608834,
+   "eff_decode_batch_med": 1.0,
+   "energy_j_med": 1488.6176839601994,
+   "gpu_busy_s_med": 4.703995053768158,
+   "cached_frac_med": 0.6209242886121511,
+   "input_tokens_med": 2645.5,
+   "output_tokens_med": 243.0,
+   "n_calls_med": 3.0,
+   "kv_peak_max": 0.03432739755417291,
+   "kv_bound_max": 0.034253003003003005,
+   "failed": 0
+  },
+  "quality": {
+   "n": 120,
+   "accuracy": 0.7333333333333333,
+   "by_domain": {
+    "math": {
+     "n": 60,
+     "accuracy": 0.85
+    },
+    "qa": {
+     "n": 60,
+     "accuracy": 0.6166666666666667
+    }
+   },
+   "termination": {
+    "completed": 120
+   },
+   "extractable": 1.0,
+   "adherence": {
+    "planner": {
+     "n": 120,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    },
+    "executor": {
+     "n": 120,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    },
+    "verifier": {
+     "n": 120,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    }
+   }
+  },
+  "gate": {
+   "extractable_ge_0.90": true,
+   "verifier_parsed_ge_0.95": true
+  }
+ },
+ "T2k4r": {
+  "run": "B05_nat_T2k4r_s911",
+  "perf": {
+   "wall_s_med": 5.648740649223328,
+   "wall_s_p90": 7.694024562835693,
+   "serial_equiv_s_med": 10.644521628368661,
+   "structure_ratio_med": 0.5358132380808353,
+   "eff_decode_batch_med": 1.9890063061720664,
+   "energy_j_med": 1659.6153504133224,
+   "gpu_busy_s_med": 5.208500027656555,
+   "cached_frac_med": 0.7752085913989295,
+   "input_tokens_med": 5581.0,
+   "output_tokens_med": 504.0,
+   "n_calls_med": 6.0,
+   "kv_peak_max": 0.038832868483158145,
+   "kv_bound_max": 0.12112558987558987,
+   "failed": 0
+  },
+  "quality": {
+   "n": 120,
+   "accuracy": 0.75,
+   "by_domain": {
+    "math": {
+     "n": 60,
+     "accuracy": 0.9
+    },
+    "qa": {
+     "n": 60,
+     "accuracy": 0.6
+    }
+   },
+   "termination": {
+    "completed": 120
+   },
+   "extractable": 1.0,
+   "adherence": {
+    "planner": {
+     "n": 120,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    },
+    "executor": {
+     "n": 480,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    },
+    "verifier": {
+     "n": 120,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    }
+   }
+  },
+  "gate": {
+   "extractable_ge_0.90": true,
+   "verifier_parsed_ge_0.95": true
+  },
+  "vs_T1": {
+   "wall_ratio": 1.09514648951937,
+   "demand_ratio": 2.04823292367606,
+   "energy_ratio": 1.114870102844818,
+   "acc_diff": 0.01666666666666672,
+   "only_this_correct": 6,
+   "only_T1_correct": 4,
+   "mcnemar_p": 0.75390625
+  }
+ },
+ "T3n2": {
+  "run": "B05_nat_T3n2_s911",
+  "perf": {
+   "wall_s_med": 8.107723236083984,
+   "wall_s_p90": 10.64904236793518,
+   "serial_equiv_s_med": 8.133018217137629,
+   "structure_ratio_med": 0.9932241417070921,
+   "eff_decode_batch_med": 1.0,
+   "energy_j_med": 2410.410798852444,
+   "gpu_busy_s_med": 7.646474977731705,
+   "cached_frac_med": 0.7578238327642957,
+   "input_tokens_med": 5985.5,
+   "output_tokens_med": 379.5,
+   "n_calls_med": 5.0,
+   "kv_peak_max": 0.04205106200386188,
+   "kv_bound_max": 0.0419481981981982,
+   "failed": 0
+  },
+  "quality": {
+   "n": 120,
+   "accuracy": 0.7,
+   "by_domain": {
+    "math": {
+     "n": 60,
+     "accuracy": 0.9
+    },
+    "qa": {
+     "n": 60,
+     "accuracy": 0.5
+    }
+   },
+   "termination": {
+    "completed": 120
+   },
+   "extractable": 1.0,
+   "adherence": {
+    "planner": {
+     "n": 120,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    },
+    "executor": {
+     "n": 240,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    },
+    "verifier": {
+     "n": 240,
+     "parsed": 1.0,
+     "json_only": 1.0,
+     "role_ok": 1.0
+    }
+   }
+  },
+  "gate": {
+   "extractable_ge_0.90": true,
+   "verifier_parsed_ge_0.95": true
+  },
+  "vs_T1": {
+   "wall_ratio": 1.571880387394461,
+   "demand_ratio": 1.5649661171059552,
+   "energy_ratio": 1.6192275725490373,
+   "acc_diff": -0.033333333333333326,
+   "only_this_correct": 4,
+   "only_T1_correct": 8,
+   "mcnemar_p": 0.3876953125
+  }
+ }
+}

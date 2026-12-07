@@ -112,3 +112,4 @@
 {"name": "B05_nat_T2k4r_s911", "label": "T2k4r", "n": 120, "failed": 0, "median_wall_s": 5.653, "wall_s": 826.18} 
 {"name": "B05_nat_T3n2_s911", "label": "T3n2", "n": 120, "failed": 0, "median_wall_s": 8.109, "wall_s": 1121.36} 
 2026-12-07 16:16:30 ET done B05
+2026-12-07 16:16:31 ET segment complete: B01 B02 B03 B04 B05
