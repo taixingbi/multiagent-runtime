@@ -1,6 +1,6 @@
 # multiagent-runtime — Platform 3: Multi-Agent Runtime
 
-An independent, local-only research platform. Its long-term directions are:
+An independent research platform; all experiments run on one local GPU node. Its long-term directions are:
 
 - multi-agent runtime optimization;
 - KV cache management;
@@ -11,13 +11,28 @@ Platform 3 has its own experiment numbering (E1, E2, …), research questions, p
 
 ## Experiments
 
-| ID | Title | Status | Namespace |
-|---|---|---|---|
-| E1 | Single-GPU multi-agent resource sharing and KV cache characterization | **complete, G-E1 PASS** (2026-12-04; tag `e1-single-gpu-pass`). Summary: `docs/e1_final_report.md` | `src/e1`, `docs/e1_*`, `configs/e1_*`, `results/e1/`, `approvals/execution/e1_*` |
-| E1.5 | KV cache capacity cliff investigation (RQ1–RQ4) | **in progress**: B00 done; see `docs/e1_5/progress.md` | `src/e15`, `docs/e1_5/`, `configs/e1_5/`, `results/e1_5/`, `approvals/execution/e1_5_*` |
-| E2+ | — | **not authorized**; requires separate authorization | — |
+| ID | Title | Status | Main report | Namespace |
+|---|---|---|---|---|
+| E1 | Single-GPU multi-agent resource sharing and KV-cache characterization | **complete**, G-E1 PASS (2026-12-04; tag `e1-single-gpu-pass`) | `docs/e1_final_report.md` | `src/e1`, `docs/e1_*`, `configs/e1_*`, `results/e1/` |
+| E1.5 | KV-capacity cliff, retention, admission control and observability | **complete**, G-E1.5 PASS (2026-12-05) | `docs/e1_5/final_report.md` | `src/e15`, `docs/e1_5/`, `configs/e1_5/`, `results/e1_5/` |
+| E1.5s | Token-budget generalization across workload shapes (formerly named "E1.6") | **closed at G-E1.5s-P1** (2026-12-07). P1 complete; **P2 deferred by the research owner** (not completed, not failed) | `docs/e1_5s/final_report.md` | `src/e15s`, `docs/e1_5s/`, `configs/e1_5s/`, `results/e1_5s/` |
+| E1.6 | Single-GPU, single-session multi-agent workflow topology characterization | **complete** (2026-12-07, T16-D14) | `docs/e1_6/final_report.md` | `src/e16`, `docs/e1_6/`, `configs/e1_6/`, `results/e1_6/` |
+| E2 (multi-GPU) and any later phase | — | **not authorized**; each needs separate authorization | — | — |
 
-The current plan is in `docs/e1_execution_plan.md`, progress in `docs/e1_progress.md`, and decisions in `docs/e1_decisions.md`. Governing documents are under `approvals/execution/`.
+Naming note: the name "E1.6" was reused. Decision IDs `E16-Dxx` and commits prefixed `E1.6:` before a79385a belong to E1.5s. The topology study uses `T16-Dxx` and the commit prefix `E1.6 (topology):`. See `docs/e1_5s/naming.md`.
+
+## Research review and planning (2026-12-07, CPU only)
+
+| Document | Content |
+|---|---|
+| `docs/research_summary.md` | Each experiment's questions, configuration, verdicts, findings, negative results and limitations; confirmatory vs exploratory vs pilot |
+| `docs/e1_6_deep_analysis.md` | E1.6 in depth: Amdahl fit of fan-out, loop context growth, hybrid composition, pilot vs confirmatory |
+| `docs/cross_experiment_findings.md` | How the findings relate: complementary, conditional or in tension |
+| `docs/research_gap_analysis.md` | Candidate directions A–E against evidence, literature, cost and novelty |
+| `docs/next_stage_recommendation.md` | Ranked recommendation for the next phase (awaiting the owner's decision) |
+| `docs/paper_roadmap.md` | Two paper lines, missing experiments, baselines, threats and venues |
+
+Post-hoc tables for the review are in `results/review/` (`scripts/review_e16_extras.py`, `scripts/review_cross.py`). They are exploratory and change no experiment's verdict.
 
 ## Reused components
 
@@ -30,12 +45,12 @@ Platform 3 reuses two repositories. It never modifies them, never imports them a
 
 ## Shared-hardware constraint
 
-gpu-node-1 is shared hardware. E1 GPU work starts only when no external workload occupies the node and every preflight check passes (`scripts/preflight.py`). The current temporary occupant is described in `configs/gpu_external_occupancy.json`. That file is a resource-availability signal only; the occupant's progress is not tracked here.
+gpu-node-1 is shared hardware. GPU work starts only when no external workload occupies the node and every preflight check passes (`scripts/preflight.py`). The current temporary occupant is described in `configs/gpu_external_occupancy.json`. That file is a resource-availability signal only; the occupant's progress is not tracked here.
 
 ## Rules
 
-- All changes stay local. The repository has no remote and is never pushed.
-- Routine in-scope E1 operations are pre-approved. E2 needs separate authorization.
+- Work is committed locally. The repository has a GitHub remote (`origin`); it is pushed only when the owner explicitly asks (last push: `013f4cc`, 2026-12-07).
+- Each phase runs only within its written approval. E2 and any new phase need separate authorization. No AWS or Bedrock calls.
 - `data/` and raw traces with task text are git-ignored. Endpoint URLs come from the environment or the git-ignored `.env` and are never committed.
 
 ## Commands
