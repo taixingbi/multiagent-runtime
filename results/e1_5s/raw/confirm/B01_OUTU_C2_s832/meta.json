@@ -1,0 +1,223 @@
+{
+ "args": {
+  "burst": null,
+  "drain_cap": 120.0,
+  "duration": 240.0,
+  "iso": 0,
+  "kv_events": true,
+  "mock": false,
+  "name": "B01_OUTU_C2_s832",
+  "no_reset": false,
+  "obs": "app",
+  "policy": "token_budget",
+  "policy_args": "{\"budget\": 50192}",
+  "rate": 1.0198,
+  "schedule": null,
+  "seed": 832,
+  "shape": "OUT-U",
+  "stage": "confirm"
+ },
+ "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"4662\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0",
+ "client_host": "gpu-node-1 (localhost)",
+ "end_et": "2026-12-06T13:23:44-05:00",
+ "git": "f8eeb57",
+ "kv_events": {
+  "batches": 5985,
+  "blocks_removed": 40532,
+  "blocks_stored": 45137,
+  "cleared": 1,
+  "first_event": "C",
+  "seq_first": 779706,
+  "seq_gaps": 0,
+  "seq_last": 785690,
+  "seq_missing": 0,
+  "unknown": 0
+ },
+ "mock": false,
+ "name": "B01_OUTU_C2_s832",
+ "reset_status": 200,
+ "sampling_pins": {
+  "repetition_penalty": 1.05,
+  "top_k": 20,
+  "top_p": 0.8
+ },
+ "schedule": [
+  {
+   "rate": 1.0198,
+   "shape": "OUT-U",
+   "t0": 0.0,
+   "t1": 240.0
+  }
+ ],
+ "shapes": {
+  "EQ-D": {
+   "doc_words": 600,
+   "hidden_out": null,
+   "independent": false,
+   "out": 384,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "EQ-P": {
+   "doc_words": 2400,
+   "hidden_out": null,
+   "independent": false,
+   "out": 16,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "IN-L": {
+   "doc_words": 2400,
+   "hidden_out": null,
+   "independent": false,
+   "out": 64,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "IN-S": {
+   "doc_words": 600,
+   "hidden_out": null,
+   "independent": false,
+   "out": 64,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "MIX-50": {
+   "doc_words": 1200,
+   "hidden_out": null,
+   "independent": false,
+   "out": 64,
+   "share": null,
+   "short_frac": 0.5,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "NR": {
+   "doc_words": 1200,
+   "hidden_out": null,
+   "independent": true,
+   "out": 64,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "OUT-L": {
+   "doc_words": 1200,
+   "hidden_out": null,
+   "independent": false,
+   "out": 512,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "OUT-M": {
+   "doc_words": 1200,
+   "hidden_out": null,
+   "independent": false,
+   "out": 256,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "OUT-U": {
+   "doc_words": 1200,
+   "hidden_out": [
+    32,
+    512
+   ],
+   "independent": false,
+   "out": 512,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "SH-50": {
+   "doc_words": 1200,
+   "hidden_out": null,
+   "independent": false,
+   "out": 64,
+   "share": 0.5,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "SH-90": {
+   "doc_words": 1200,
+   "hidden_out": null,
+   "independent": false,
+   "out": 64,
+   "share": 0.9,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "SHORT": {
+   "doc_words": 300,
+   "hidden_out": null,
+   "independent": false,
+   "out": 64,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "W-DEV": {
+   "doc_words": 1800,
+   "hidden_out": null,
+   "independent": false,
+   "out": 128,
+   "share": null,
+   "short_frac": 0.25,
+   "short_out": 64,
+   "short_words": 300
+  },
+  "W0": {
+   "doc_words": 1200,
+   "hidden_out": null,
+   "independent": false,
+   "out": 64,
+   "share": null,
+   "short_frac": 0.0,
+   "short_out": 64,
+   "short_words": 300
+  }
+ },
+ "stage": "confirm",
+ "start_et": "2026-12-06T13:17:37-05:00",
+ "summary": {
+  "decisions": 7258,
+  "incomplete_pending": 0,
+  "max_arrival_lag_s": 0.0,
+  "offered": 237,
+  "overhead_s": 0.10528964246623218,
+  "running_at_cap": [
+   "832-00223",
+   "832-00229",
+   "832-00230",
+   "832-00232",
+   "832-00234",
+   "832-00235",
+   "832-00236"
+  ],
+  "t0": 1796581057.6473787
+ },
+ "t0": 1796581057.5524979,
+ "t1": 1796581424.2983437,
+ "templates_sha256": "c2363149a4ff31b7fe109393b82891ddad66d269dcdbfcc65af24a54b731b52f",
+ "tokenize_s": 6.63,
+ "trace_sha": "3afc4e3743c7ef6e",
+ "utc_end": "2026-12-06T18:23:52+00:00",
+ "wall_s": 366.75
+}
