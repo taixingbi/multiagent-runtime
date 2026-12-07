@@ -1,0 +1,212 @@
+{
+ "block": "B03",
+ "note": "frozen after G-E1.6-P1 from tables/freeze.json; seed-major, condition order rotated",
+ "runs": [
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n_wf": 20,
+   "name": "B03_loop_T1_P0_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B03_loop_T1_P3_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B03_loop_T3n2u_P0_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B03_loop_T3n2u_P3_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n": 3,
+   "n_wf": 20,
+   "name": "B03_loop_T3n3u_P0_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n": 3,
+   "n_wf": 20,
+   "name": "B03_loop_T3n3u_P3_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B03_loop_T1_P3_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B03_loop_T3n2u_P0_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B03_loop_T3n2u_P3_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n": 3,
+   "n_wf": 20,
+   "name": "B03_loop_T3n3u_P0_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n": 3,
+   "n_wf": 20,
+   "name": "B03_loop_T3n3u_P3_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n_wf": 20,
+   "name": "B03_loop_T1_P0_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B03_loop_T3n2u_P0_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B03_loop_T3n2u_P3_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n": 3,
+   "n_wf": 20,
+   "name": "B03_loop_T3n3u_P0_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n": 3,
+   "n_wf": 20,
+   "name": "B03_loop_T3n3u_P3_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n_wf": 20,
+   "name": "B03_loop_T1_P0_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B03_loop_T1_P3_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T1"
+  }
+ ],
+ "server": "S-orig",
+ "stage": "main"
+}

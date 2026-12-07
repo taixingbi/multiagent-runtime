@@ -1,0 +1,176 @@
+{
+ "block": "B04",
+ "note": "frozen after G-E1.6-P1 from tables/freeze.json; seed-major, condition order rotated",
+ "runs": [
+  {
+   "context": "partition",
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4p_P3_s911",
+   "out": "128,1024,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P0",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4_P0_s911",
+   "out": "128,1024,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P2",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4_P2_s911",
+   "out": "128,1024,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P0",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B04_heavy_T3n2_P0_s911",
+   "out": "128,1024,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P2",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B04_heavy_T3n2_P2_s911",
+   "out": "128,1024,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P0",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4_P0_s912",
+   "out": "128,1024,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P2",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4_P2_s912",
+   "out": "128,1024,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P0",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B04_heavy_T3n2_P0_s912",
+   "out": "128,1024,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P2",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B04_heavy_T3n2_P2_s912",
+   "out": "128,1024,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T3"
+  },
+  {
+   "context": "partition",
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4p_P3_s912",
+   "out": "128,1024,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P2",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4_P2_s913",
+   "out": "128,1024,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P0",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B04_heavy_T3n2_P0_s913",
+   "out": "128,1024,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P2",
+   "n": 2,
+   "n_wf": 20,
+   "name": "B04_heavy_T3n2_P2_s913",
+   "out": "128,1024,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T3"
+  },
+  {
+   "context": "partition",
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4p_P3_s913",
+   "out": "128,1024,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P0",
+   "n_wf": 20,
+   "name": "B04_heavy_T2k4_P0_s913",
+   "out": "128,1024,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T2"
+  }
+ ],
+ "server": "S-orig",
+ "stage": "main"
+}

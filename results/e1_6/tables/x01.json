@@ -1,0 +1,118 @@
+{
+ "runs": {
+  "X01_T1_s902": {
+   "wall_s_med": 24.991737365722656,
+   "critical_path_s_med": 24.991191864013672,
+   "n_calls_med": 3.0,
+   "depth_med": 3.0,
+   "input_tokens_med": 6176.0,
+   "uncached_tokens_med": 2681.5,
+   "cached_frac_med": 0.5659133249552415,
+   "output_tokens_med": 1216.0,
+   "eff_decode_batch_med": 1.0,
+   "serial_equiv_s_med": 25.043596611546263,
+   "structure_ratio_med": 0.9988483457226618,
+   "energy_j_med": 7703.785821925401,
+   "kv_peak_max": 0.041621969534434644,
+   "failed": 0,
+   "wall_over_T1": 1.0
+  },
+  "X01_T2k4_s902": {
+   "wall_s_med": 9.776033520698547,
+   "critical_path_s_med": 9.77457594871521,
+   "n_calls_med": 6.0,
+   "depth_med": 3.0,
+   "input_tokens_med": 11463.5,
+   "uncached_tokens_med": 3011.5,
+   "cached_frac_med": 0.7374264351459112,
+   "output_tokens_med": 1216.0,
+   "eff_decode_batch_med": 2.7168987110803418,
+   "serial_equiv_s_med": 25.207069923115327,
+   "structure_ratio_med": 0.3878678552875152,
+   "energy_j_med": 2957.721365689039,
+   "kv_peak_max": 0.041407423299721136,
+   "failed": 0,
+   "wall_over_T1": 0.39117062482045917
+  },
+  "X01_T3n2_s902": {
+   "wall_s_med": 25.112142205238342,
+   "critical_path_s_med": 25.111266374588013,
+   "n_calls_med": 5.0,
+   "depth_med": 5.0,
+   "input_tokens_med": 11874.5,
+   "uncached_tokens_med": 2649.0,
+   "cached_frac_med": 0.7770254368983538,
+   "output_tokens_med": 1216.0,
+   "eff_decode_batch_med": 1.0,
+   "serial_equiv_s_med": 25.10707302888548,
+   "structure_ratio_med": 1.0001188888565293,
+   "energy_j_med": 7775.61211960435,
+   "kv_peak_max": 0.04741471787170137,
+   "failed": 0,
+   "wall_over_T1": 1.0048177858847391
+  },
+  "X01_T4k2n2_P0_s902": {
+   "wall_s_med": 15.436290264129639,
+   "critical_path_s_med": 15.433481335639954,
+   "n_calls_med": 7.0,
+   "depth_med": 5.0,
+   "input_tokens_med": 13134.5,
+   "uncached_tokens_med": 6102.5,
+   "cached_frac_med": 0.5327739709402686,
+   "output_tokens_med": 1216.0,
+   "eff_decode_batch_med": 1.7303714015546987,
+   "serial_equiv_s_med": 25.798799684806816,
+   "structure_ratio_med": 0.598317549145036,
+   "energy_j_med": 4744.262855947018,
+   "kv_peak_max": 0.036258313666595154,
+   "failed": 0,
+   "wall_over_T1": 0.6176557491077526
+  },
+  "X01_T4k2n2_s902": {
+   "wall_s_med": 15.01317048072815,
+   "critical_path_s_med": 15.011061668395996,
+   "n_calls_med": 7.0,
+   "depth_med": 5.0,
+   "input_tokens_med": 16399.0,
+   "uncached_tokens_med": 3467.5,
+   "cached_frac_med": 0.7884987596875894,
+   "output_tokens_med": 1216.0,
+   "eff_decode_batch_med": 1.731820052880423,
+   "serial_equiv_s_med": 25.323917476354758,
+   "structure_ratio_med": 0.5927885610880854,
+   "energy_j_med": 4590.044125887156,
+   "kv_peak_max": 0.04741471787170137,
+   "failed": 0,
+   "wall_over_T1": 0.6007253621878813
+  },
+  "X01_T4k4n2_s902": {
+   "wall_s_med": 9.995926141738892,
+   "critical_path_s_med": 9.992376327514648,
+   "n_calls_med": 11.0,
+   "depth_med": 5.0,
+   "input_tokens_med": 25397.0,
+   "uncached_tokens_med": 3608.0,
+   "cached_frac_med": 0.8578234604212709,
+   "output_tokens_med": 1216.0,
+   "eff_decode_batch_med": 2.7191668472991717,
+   "serial_equiv_s_med": 25.487905716663896,
+   "structure_ratio_med": 0.39218311515304516,
+   "energy_j_med": 3038.3516412341596,
+   "kv_peak_max": 0.04720017163698775,
+   "failed": 0,
+   "wall_over_T1": 0.39996923765087156
+  }
+ },
+ "composition": {
+  "T4k4n2": {
+   "observed": 0.39996923765087156,
+   "composed": 0.3930552011352438
+  },
+  "T4k2n2": {
+   "observed": 0.6007253621878813,
+   "composed": 0.5955077453749998,
+   "note": "T2k2 ratio from B00 pilot (seed 901): cross-seed"
+  }
+ },
+ "layout_P0_over_P3_T4k2n2": 1.0281832397723474
+}

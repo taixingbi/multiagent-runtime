@@ -1,0 +1,36 @@
+{
+ "block": "B05",
+ "note": "natural regime, 120 real tasks; quality protocol frozen in tables/freeze.json",
+ "runs": [
+  {
+   "n_wf": 0,
+   "name": "B05_nat_T1_s911",
+   "seed": 911,
+   "stage": "main",
+   "tasks": "real",
+   "topology": "T1"
+  },
+  {
+   "exec_temp": 0.7,
+   "k": 4,
+   "mode": "redundant",
+   "n_wf": 0,
+   "name": "B05_nat_T2k4r_s911",
+   "seed": 911,
+   "stage": "main",
+   "tasks": "real",
+   "topology": "T2"
+  },
+  {
+   "n": 2,
+   "n_wf": 0,
+   "name": "B05_nat_T3n2_s911",
+   "seed": 911,
+   "stage": "main",
+   "tasks": "real",
+   "topology": "T3"
+  }
+ ],
+ "server": "S-orig",
+ "stage": "main"
+}

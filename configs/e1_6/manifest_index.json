@@ -6,6 +6,36 @@
    "sha256": "9490612fd61e5598e704af2a94cb7717830a64b994ddb227f5ca70e6682b1d66",
    "stage": "pilot"
   },
+  "B01.json": {
+   "runs": 15,
+   "server": "S-orig",
+   "sha256": "8a2a39c2c310b6aeb60a9cf240c6c2481f93737998cb3cefaac77ddfe6d0d7b8",
+   "stage": "main"
+  },
+  "B02.json": {
+   "runs": 15,
+   "server": "S-orig",
+   "sha256": "a55eabc0bf0df87d227a79397c186c183de3d1cf0c362250f3f6cf49924dc101",
+   "stage": "main"
+  },
+  "B03.json": {
+   "runs": 18,
+   "server": "S-orig",
+   "sha256": "80cd15e03a27876d3264b7c0a107d71b2837eb1dd444ec3c588b002782299e9a",
+   "stage": "main"
+  },
+  "B04.json": {
+   "runs": 15,
+   "server": "S-orig",
+   "sha256": "3c278ac9a3c584082edd67e306d61c825d8026c70ed21d29e3d07e74d87ddb4d",
+   "stage": "main"
+  },
+  "B05.json": {
+   "runs": 3,
+   "server": "S-orig",
+   "sha256": "a470520d4978d8eec1fa05cae0161afc785f78bf5a83c3751cc05ea6c855859e",
+   "stage": "main"
+  },
   "X01.json": {
    "runs": 6,
    "server": "S-orig",
@@ -15,6 +45,11 @@
  },
  "order": [
   "B00",
-  "X01"
+  "X01",
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05"
  ]
 }

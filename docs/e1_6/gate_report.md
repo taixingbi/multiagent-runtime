@@ -59,6 +59,91 @@
 - No change to E1, E1.5 or E1.5s results.
 - No push, no E2, no Bedrock.
 
-## G-E1.6-P1
+## G-E1.6-P1: Validation, pilot and freeze (2026-12-07)
 
-Not started.
+**Gate: PASS → B01–B04, plus B05 (quality gate passed), frozen and started automatically per the owner's instruction (T16-D08).** Every check is in `results/e1_6/tables/b00.json`.
+
+### Time and GPU
+
+| Step | Elapsed (ET) | GPU |
+|---|---|---|
+| B00-I (CPU): T4, runner, preflight, manifests, metrics, quality protocol, gate and analysis scripts | 08:31–08:43 (12 min) | live tokenizer only (P6 length replay) |
+| B00, 19 runs | 08:43:57–09:19:58 (36.0 min) | gpu-node-1, S-orig |
+| X01, 6 runs (exploratory) | 09:20:29–09:38:18 (17.8 min) | gpu-node-1, S-orig |
+| Analysis, freeze, report | 09:38–09:40 | none |
+
+- **Runs:** 25 of 25 OK, with 0 failed workflows and 0 retries.
+- **P1 total:** ≈ 54 GPU-min, ≈ 1 h 15 min wall from approval.
+
+### Validation (all PASS)
+
+| Check | Result |
+|---|---|
+| V-graph: calls and depth match each topology | all workflows |
+| V-fixed: exact output lengths | all fixed-length requests |
+| V-cold: planner `cached_tokens` = 0 after each reset | all workflows |
+| V-errors | 0 request errors |
+| V-concur: intra-session concurrency | peak in-flight = k in 100% of T2 workflows; median branch start spread ≤ 7 ms |
+| V-cadence | GPU sampler 0.100 s; /metrics poll 0.257 s |
+| V-overhead: samplers on/off | 1.0006 |
+| V-cache | P3 loops: 100% of requests reuse ≥ 0.9 × the previous prompt. T2 shared branches: 100% reuse ≥ 0.8 × the planner prompt |
+| V-cost: per-request model e2e = a + b · uncached + c · output, on 260 isolated requests | a = 35 ms, b = 0.180 ms/token, c = 20.1 ms/token, R² = 0.99996 |
+
+### Frozen by the pre-registered rules (`tables/freeze.json`)
+
+- **E_heavy = 1,024:** T1 at D-heavy took 25.0 s, under the 40 s limit.
+- **E_loop = 256:** both worst-case loop runs succeeded.
+- **k = 8 kept:** 0 failures; KV gauge peak 0.041.
+- **B05 frozen:** quality gate passed. Each natural pilot topology had extractable answers 1.00 and verifier JSON 1.00.
+- **Cost model:** frozen.
+- **Amendments before data:** D-heavy and D-light documents use 800 words (T16-D11).
+
+### Pilot observations (seed 901, 10 workflows; not confirmatory, never pooled)
+
+| D-heavy, wall / T1 | T2k2 | T2k4 | T2k8 | T3n2 | T3n3 |
+|---|---|---|---|---|---|
+| ratio | 0.593 | 0.392 | 0.291 | 1.005 | 1.012 |
+| effective decode batch | 1.73 | 2.72 | 3.85 | 1.00 | 1.00 |
+| cached fraction (T1 0.61) | 0.63 | 0.74 | 0.83 | 0.78 | 0.83 |
+| energy per workflow (T1 7.7 kJ) | — | 2.9 kJ | 2.2 kJ | — | 7.8 kJ |
+
+- **D-light:** T2k4 / T1 = 0.603.
+- **Prediction status** (for the confirmatory blocks to test):
+  - pilot H1 is inside its predicted range;
+  - H2(a) ≈ 0.21;
+  - H2(b) ≈ 0.50, on the rule's boundary;
+  - **H3 is unlikely to reach its 1.05 threshold.** Loops cost only ≈ 0.5–1.2% at matched output, because P3 makes their extra input almost entirely cached.
+- **Correction to P0's narrative** (`research_plan.md` H4 prose; not its decision rule):
+  - fan-out does **not** "buy latency, not efficiency" in a single session;
+  - GPU-busy seconds and energy per workflow fall almost in proportion to wall time, because power stays ≈ 305 W while k branches decode per step;
+  - energy per workflow is now a descriptive metric (T16-D13).
+- **Natural pilot** (10 real tasks):
+  - T2k4 redundant is 1.12× T1, because it generates 2× the output tokens;
+  - T3n2 is 1.62× T1;
+  - accuracy: T1 8/10, T2r 7/10, T3n2 6/10. That is too few tasks for any inference.
+- **Partitioned branches** (V, 3 workflows) were slower than shared (10.3 vs 9.8 s), despite 30% fewer input tokens. Their cached fraction drops 0.74 → 0.26, so uncached prefill doubles.
+
+### X01: exploratory T4 hybrid (seed 902, 10 workflows; `tables/x01.json`)
+
+| Run | wall / T1 | calls | depth | cached frac | eff. batch |
+|---|---|---|---|---|---|
+| T2k4 | 0.391 | 6 | 3 | 0.74 | 2.72 |
+| T3n2 | 1.005 | 5 | 5 | 0.78 | 1.00 |
+| T4k2n2 | 0.601 | 7 | 5 | 0.79 | 1.73 |
+| T4k4n2 | 0.400 | 11 | 5 | 0.86 | 2.72 |
+| T4k2n2, P0 | 0.618 | 7 | 5 | 0.53 | 1.73 |
+
+- **The hybrid composes almost multiplicatively:** (T2kK / T1) × (T3n2 / T1) predicts T4k4n2 at 0.393 against 0.400 observed, and T4k2n2 at 0.596 against 0.601 (k = 2 uses a cross-seed ratio).
+- At matched output, a verify/revise loop around a fan-out costs ≈ 1–2% more than the fan-out alone.
+- Under P0, T4 loses cache reuse (0.53 vs 0.79) and is 2.8% slower.
+- One seed only; exploratory.
+
+### Limitations confirmed in the pilot
+
+- **nvidia-smi utilization reads 91–99% for every topology**, so it does not discriminate between them. Effective decode batch, GPU-busy seconds and energy are reported instead.
+- **The KV gauge stays ≈ 0.04 for k = 1–8**, because total output is matched and branches share the document prefix. The ledger upper bound, which ignores sharing, rises to 0.20 at k = 8. H4's KV threshold (0.5) is far from binding in one session.
+
+### Next (automatic, within approved scope)
+
+B01 → B02 → B03 → B04 → B05 in one segment, on S-orig with no restart: 66 runs, est. ≈ 6.5 h, ending ≈ 16:30 ET. Then the analysis, a report per block, the S-orig check and the final report.
+

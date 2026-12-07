@@ -1,0 +1,170 @@
+{
+ "block": "B02",
+ "note": "frozen after G-E1.6-P1 from tables/freeze.json; seed-major, condition order rotated",
+ "runs": [
+  {
+   "doc_words": 800,
+   "k": 8,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_heavy_T2k8_P3_s911",
+   "out": "128,1024,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T1_P3_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 800,
+   "k": 2,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k2_P3_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k4_P3_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 8,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k8_P3_s911",
+   "out": "128,256,64",
+   "seed": 911,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T1_P3_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 800,
+   "k": 2,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k2_P3_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k4_P3_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 8,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k8_P3_s912",
+   "out": "128,256,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 8,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_heavy_T2k8_P3_s912",
+   "out": "128,1024,64",
+   "seed": 912,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 2,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k2_P3_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k4_P3_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 8,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T2k8_P3_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 8,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_heavy_T2k8_P3_s913",
+   "out": "128,1024,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "layout": "P3",
+   "n_wf": 20,
+   "name": "B02_light_T1_P3_s913",
+   "out": "128,256,64",
+   "seed": 913,
+   "stage": "main",
+   "topology": "T1"
+  }
+ ],
+ "server": "S-orig",
+ "stage": "main"
+}
