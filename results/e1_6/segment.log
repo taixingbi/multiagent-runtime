@@ -105,3 +105,10 @@
 {"name": "B04_heavy_T2k4p_P3_s913", "label": "T2k4p", "n": 20, "failed": 0, "median_wall_s": 10.315, "wall_s": 225.32} 
 {"name": "B04_heavy_T2k4_P0_s913", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 10.247, "wall_s": 223.71} 
 2026-12-07 15:16:40 ET done B04
+2026-12-07 15:17:17 ET start B05 (S-orig)
+{"manifest": "B05", "server": "S-orig", "runs": 3, "pending": 3}
+{"name": "B05_nat_T1_s911", "label": "T1", "n": 120, "failed": 0, "median_wall_s": 5.162, "wall_s": 755.81} 
+{"name": "B05_nat_T2k4r_s911", "label": "T2k4r", "n": 120, "failed": 1, "median_wall_s": 5.651, "wall_s": 827.23} 
+{"name": "B05_nat_T2k4r_s911", "label": "T2k4r", "n": 120, "failed": 0, "median_wall_s": 5.653, "wall_s": 826.18} 
+{"name": "B05_nat_T3n2_s911", "label": "T3n2", "n": 120, "failed": 0, "median_wall_s": 8.109, "wall_s": 1121.36} 
+2026-12-07 16:16:30 ET done B05

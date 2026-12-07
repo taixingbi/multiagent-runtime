@@ -186,3 +186,13 @@
 {"attempt": 1, "block": "B04", "et": "2026-12-07 15:12:55 ET", "event": "run_start", "run": "B04_heavy_T2k4_P0_s913", "utc": "2026-12-07T20:12:55+00:00"}
 {"attempt": 1, "block": "B04", "et": "2026-12-07 15:16:40 ET", "event": "run_done", "rc": 0, "run": "B04_heavy_T2k4_P0_s913", "utc": "2026-12-07T20:16:40+00:00", "wall_s": 224.9}
 {"et": "2026-12-07 15:16:40 ET", "event": "manifest_done", "manifest": "B04", "utc": "2026-12-07T20:16:40+00:00"}
+{"block": "B05", "et": "2026-12-07 15:17:19 ET", "event": "manifest_start", "manifest": "B05", "pending": 3, "server": "S-orig", "utc": "2026-12-07T20:17:19+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-07 15:17:19 ET", "event": "run_start", "run": "B05_nat_T1_s911", "utc": "2026-12-07T20:17:19+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-07 15:29:59 ET", "event": "run_done", "rc": 0, "run": "B05_nat_T1_s911", "utc": "2026-12-07T20:29:59+00:00", "wall_s": 759.3}
+{"attempt": 1, "block": "B05", "et": "2026-12-07 15:29:59 ET", "event": "run_start", "run": "B05_nat_T2k4r_s911", "utc": "2026-12-07T20:29:59+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-07 15:43:56 ET", "event": "run_failed", "rc": 2, "run": "B05_nat_T2k4r_s911", "utc": "2026-12-07T20:43:56+00:00", "wall_s": 837.9}
+{"attempt": 2, "block": "B05", "et": "2026-12-07 15:43:58 ET", "event": "run_start", "run": "B05_nat_T2k4r_s911", "utc": "2026-12-07T20:43:58+00:00"}
+{"attempt": 2, "block": "B05", "et": "2026-12-07 15:57:47 ET", "event": "run_done", "rc": 0, "run": "B05_nat_T2k4r_s911", "utc": "2026-12-07T20:57:47+00:00", "wall_s": 829.3}
+{"attempt": 1, "block": "B05", "et": "2026-12-07 15:57:47 ET", "event": "run_start", "run": "B05_nat_T3n2_s911", "utc": "2026-12-07T20:57:47+00:00"}
+{"attempt": 1, "block": "B05", "et": "2026-12-07 16:16:30 ET", "event": "run_done", "rc": 0, "run": "B05_nat_T3n2_s911", "utc": "2026-12-07T21:16:30+00:00", "wall_s": 1123.5}
+{"et": "2026-12-07 16:16:30 ET", "event": "manifest_done", "manifest": "B05", "utc": "2026-12-07T21:16:30+00:00"}

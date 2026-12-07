@@ -86,3 +86,6 @@
 {"name": "B04_heavy_T3n2_P2_s913", "manifest": "B04", "stage": "main", "server": "S-orig", "wall_s": 521.71, "end_et": "2026-12-07T15:09:07-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "B04_heavy_T2k4p_P3_s913", "manifest": "B04", "stage": "main", "server": "S-orig", "wall_s": 225.32, "end_et": "2026-12-07T15:12:54-05:00", "client": "gpu-node-1 (localhost)"}
 {"name": "B04_heavy_T2k4_P0_s913", "manifest": "B04", "stage": "main", "server": "S-orig", "wall_s": 223.71, "end_et": "2026-12-07T15:16:39-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05_nat_T1_s911", "manifest": "B05", "stage": "main", "server": "S-orig", "wall_s": 755.81, "end_et": "2026-12-07T15:29:56-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05_nat_T2k4r_s911", "manifest": "B05", "stage": "main", "server": "S-orig", "wall_s": 826.18, "end_et": "2026-12-07T15:57:45-05:00", "client": "gpu-node-1 (localhost)"}
+{"name": "B05_nat_T3n2_s911", "manifest": "B05", "stage": "main", "server": "S-orig", "wall_s": 1121.36, "end_et": "2026-12-07T16:16:29-05:00", "client": "gpu-node-1 (localhost)"}
