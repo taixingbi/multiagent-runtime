@@ -147,3 +147,89 @@
 
 B01 → B02 → B03 → B04 → B05 in one segment, on S-orig with no restart: 66 runs, est. ≈ 6.5 h, ending ≈ 16:30 ET. Then the analysis, a report per block, the S-orig check and the final report.
 
+
+## Block reports B01–B05 and the final gate (2026-12-07)
+
+The full analysis is in `final_report.md`. The numbers are in `results/e1_6/tables/main.json`, `main_B0x.json` and `b05.json`.
+
+**Common to every block:**
+- GPU: gpu-node-1 only, S-orig, no restart.
+- Preflight P1–P6 passed before each block (commits `E1.6 (topology): preflight PASS (S-orig) before B0x`).
+- GPU use is exclusive wall time. Board energy is integrated power.
+
+| Block | Elapsed (ET) | GPU | Runs | Workflows |
+|---|---|---|---|---|
+| B01 | 09:40:35–11:25:44 (1.75 h) | 0.54 kWh, nvidia-smi util 95% | 15/15 | 300/300 |
+| B02 | 11:26:23–12:05:55 (0.66 h) | 0.19 kWh, util 87% | 15/15 | 300/300 |
+| B03 | 12:06:39–13:49:45 (1.72 h) | 0.53 kWh, util 94% | 18/18 | 360/360 |
+| B04 | 13:50:23–15:16:40 (1.44 h) | 0.44 kWh, util 94% | 15/15 | 300/300 |
+| B05 | 15:17:17–16:16:30 (0.99 h) | 0.22 kWh, util 87% | 3/3, one retried | 360/360 kept |
+
+### B01: matched work, D-heavy
+
+**Findings:**
+- **Fan-out:** T2k2 0.592, T2k4 0.391 [0.389, 0.393] of T1 wall time; **H1 supported**.
+- **Loops:** T3n2 1.006, T3n3 1.012. The CI excludes 1 but the effect is far below the 1.05 threshold, so **H3 is inconclusive by rule; the predicted magnitude is not met**.
+- **Demand ratios** are 1.004–1.010, so the effects are structural.
+- **Effective decode batch:** 1.73 (k = 2) and 2.72 (k = 4).
+- **Energy per workflow:** 7.7 kJ (T1), 4.5 kJ (k = 2), 3.0 kJ (k = 4).
+
+**Limitations:** synthetic fixed-length outputs; n = 3 seeds.
+
+### B02: fan-out scaling
+
+**Findings:**
+- **Heavy, k = 8:** 0.291.
+- **Light, k = 2/4/8:** 0.734 / 0.604 / 0.540.
+- **H2 supported:** (a) = 0.213; (b) = 0.497, just under its 0.5 threshold, so the diminishing-returns claim is marginal.
+- **Light gains less** because the serial P and V steps are a larger share of the work (an Amdahl limit). Its effective batch reaches only 2.0 at k = 8.
+
+**Limitations:** the k = 8 KV ledger bound reaches 0.20, but the gauge stays ≤ 0.04.
+
+### B03: loops with unmatched work, P0 vs P3
+
+**Findings:**
+- **Wall time vs T1:** T3n2u 1.68–1.70×, T3n3u 2.35–2.41×.
+- **Structure ratios** are 1.000–1.004, so loop cost is entirely the added tokens.
+- **Cached fraction, P3 − P0:** +0.400 (n = 2) and +0.298 (n = 3); **H5 supported** (p_Holm < 1e-4).
+- **Wall-time value of P3:** only 1.8–2.7%.
+
+**Limitations:** 600-word documents (the length cap); loop depth is limited to 3 by max-model-len.
+
+### B04: context and layout, D-heavy
+
+**Findings:**
+- **Partition / shared:** 1.056 [1.054, 1.057].
+- **Layout P0 / P3:** 1.047 (T2k4) and 1.022 (T3n2).
+- **Layout P2 / P3:** 0.999 and 1.001.
+- **H6 supported** on the ±0.10 equivalence margin. Both costs are real but small.
+- **Why partition is slower:** it lowers input but loses prefix sharing (cached fraction 0.26 vs 0.74; uncached tokens 2.42× vs 1.22× of T1). It is therefore slower and uses 6.6% more energy.
+
+**Limitations:** the effects depend on the prefill share, which is small at these lengths.
+
+### B05: natural regime, 120 real tasks, seed 911
+
+**Findings:**
+- **Quality gate PASS:** extractable 100%; verifier parsed 100%.
+- **T1:** 73.3% accuracy, 5.16 s median.
+- **T2k4r:** 75.0%, 1.095× wall at 2.05× demand. McNemar 6/4, p = 0.75.
+- **T3n2:** 70.0%, 1.572× wall at 1.56× demand. McNemar 4/8, p = 0.39.
+- No detectable quality difference.
+
+**Failed attempt:**
+- The first T2k4r attempt failed: one request got a connection reset from the node-local server, with no server-side error logged.
+- It was retried once under the runner rule and succeeded. The failed attempt is kept in `raw/_failed/` and is not analysed.
+
+**Limitations:** one seed; n = 120 cannot detect differences below about 10 points.
+
+### Final gate
+
+- **Matrix:** all approved blocks complete: 63/63 confirmatory runs, no trims, no repeats beyond the one rule-based retry in B05.
+- **Hypotheses:**
+
+| H1 | H2 | H3 | H4 | H5 | H6 |
+|---|---|---|---|---|---|
+| supported | supported, (b) marginal | inconclusive (magnitude not met) | supported | supported | supported |
+
+- **Serving:** final preflight with S-orig PASS (`results/e1_6/preflight/2026-12-07T211809+0000.json`). Serving never changed, so no restore was needed.
+- **Still not done, by scope:** no push, no E2, no Bedrock.

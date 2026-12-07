@@ -1,16 +1,23 @@
 {
  "experiment": "E1.6 (topology)",
- "updated_et": "2026-12-07 09:39 ET",
+ "updated_et": "2026-12-07 16:21 ET",
  "blocks_done": [
   "P0",
   "B00-I",
   "B00",
   "X01",
-  "G-E1.6-P1 freeze"
+  "G-E1.6-P1 freeze",
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "analysis",
+  "final report"
  ],
- "next_block": "B01 B02 B03 B04 B05 (66 runs, one segment) -> analysis -> final report -> S-orig check",
+ "next_block": null,
  "gpu_held": false,
- "current_serving": "S-orig",
+ "current_serving": "S-orig (final preflight PASS 2026-12-07T211809Z)",
  "rules": [
   "no push",
   "no E2",
@@ -20,5 +27,6 @@
   "pilot/explore never pooled with main",
   "stop on failed gate or scope change"
  ],
- "current": null
+ "current": null,
+ "status": "COMPLETE (T16-D14); awaiting owner"
 }
