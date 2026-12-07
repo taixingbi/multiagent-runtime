@@ -1,0 +1,218 @@
+{
+ "utc": "2026-12-07T13:43:22+00:00",
+ "mode": "S-orig",
+ "P1_idle": {
+  "pass": true,
+  "external_occupants": [
+   {
+    "occupant": "external: MultiAgentFailBench P16.1 node-1 lane",
+    "marker_released": true,
+    "marker_failed": false,
+    "local_processes": 0
+   }
+  ],
+  "running_waiting_samples": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "P2_serving": {
+  "pass": true,
+  "pid": "171246",
+  "n_vllm_procs": 1,
+  "gpu_compute_pids": [
+   "171359"
+  ],
+  "expected_mode": "S-orig",
+  "detected_mode": "S-orig",
+  "args_match": true,
+  "version": "0.17.1",
+  "models": [
+   "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "dev_mode": "VLLM_SERVER_DEV_MODE=1",
+  "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading"
+ },
+ "P3_scope": {
+  "pass": true,
+  "endpoint_is_node1": true,
+  "aws_code_hits": []
+ },
+ "P4_manifests": {
+  "pass": true,
+  "sha_mismatch": [],
+  "regeneration_drift": [],
+  "manifests": 2,
+  "runs": 25
+ },
+ "P5_repo": {
+  "pass": true,
+  "tests": "69 passed in 21.06s",
+  "git_clean": true,
+  "free_gib_local": 17.0,
+  "free_gib_node1": 491.1
+ },
+ "P6_lengths": {
+  "pass": true,
+  "conditions": 21,
+  "largest": {
+   "prompt": 3938,
+   "max_tokens": 21
+  },
+  "long_request_status": "ok",
+  "long_request_error": null,
+  "not_fitting": [],
+  "rows": [
+   {
+    "condition": "{\"doc_words\": 800, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T1\"}",
+    "max_prompt": 2989,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 4, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T2\"}",
+    "max_prompt": 2992,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"context\": \"partition\", \"doc_words\": 800, \"k\": 4, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T2\"}",
+    "max_prompt": 2992,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"n\": 2, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T3\"}",
+    "max_prompt": 3464,
+    "max_tokens": 32,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"no_samplers\": true, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T1\"}",
+    "max_prompt": 2989,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 600, \"layout\": \"P3\", \"n\": 3, \"out\": \"128,256,64\", \"stage\": \"pilot\", \"topology\": \"T3\", \"unmatched\": true}",
+    "max_prompt": 3496,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 600, \"layout\": \"P0\", \"n\": 3, \"out\": \"128,256,64\", \"stage\": \"pilot\", \"topology\": \"T3\", \"unmatched\": true}",
+    "max_prompt": 2232,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 2, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T2\"}",
+    "max_prompt": 3010,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 8, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T2\"}",
+    "max_prompt": 3016,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"n\": 3, \"out\": \"128,1024,64\", \"stage\": \"pilot\", \"topology\": \"T3\"}",
+    "max_prompt": 3938,
+    "max_tokens": 21,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"out\": \"128,256,64\", \"stage\": \"pilot\", \"topology\": \"T1\"}",
+    "max_prompt": 2241,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 4, \"out\": \"128,256,64\", \"stage\": \"pilot\", \"topology\": \"T2\"}",
+    "max_prompt": 2244,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"stage\": \"pilot\", \"tasks\": \"real\", \"topology\": \"T1\"}",
+    "max_prompt": 1583,
+    "max_tokens": 768,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"exec_temp\": 0.7, \"k\": 4, \"mode\": \"redundant\", \"stage\": \"pilot\", \"tasks\": \"real\", \"topology\": \"T2\"}",
+    "max_prompt": 2786,
+    "max_tokens": 768,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"n\": 2, \"stage\": \"pilot\", \"tasks\": \"real\", \"topology\": \"T3\"}",
+    "max_prompt": 2858,
+    "max_tokens": 768,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"out\": \"128,1024,64\", \"stage\": \"explore\", \"topology\": \"T1\"}",
+    "max_prompt": 3010,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 4, \"out\": \"128,1024,64\", \"stage\": \"explore\", \"topology\": \"T2\"}",
+    "max_prompt": 3013,
+    "max_tokens": 64,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"n\": 2, \"out\": \"128,1024,64\", \"stage\": \"explore\", \"topology\": \"T3\"}",
+    "max_prompt": 3485,
+    "max_tokens": 32,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 2, \"n\": 2, \"out\": \"128,1024,64\", \"stage\": \"explore\", \"topology\": \"T4\"}",
+    "max_prompt": 3474,
+    "max_tokens": 32,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 4, \"n\": 2, \"out\": \"128,1024,64\", \"stage\": \"explore\", \"topology\": \"T4\"}",
+    "max_prompt": 3478,
+    "max_tokens": 32,
+    "fits": true,
+    "over": []
+   },
+   {
+    "condition": "{\"doc_words\": 800, \"k\": 2, \"layout\": \"P0\", \"n\": 2, \"out\": \"128,1024,64\", \"stage\": \"explore\", \"topology\": \"T4\"}",
+    "max_prompt": 2665,
+    "max_tokens": 32,
+    "fits": true,
+    "over": []
+   }
+  ]
+ },
+ "pass": true
+}
