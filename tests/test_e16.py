@@ -167,3 +167,25 @@ def test_e16_code_never_reads_gold_answers():
 
     for p in pathlib.Path("src/e16").glob("*.py"):
         assert "references" not in p.read_text(), p
+
+
+def test_main_manifest_names_are_unique_per_condition():
+    import sys
+
+    sys.path.insert(0, "scripts")
+    import e16_make_manifests as mk
+
+    fz = {"E_heavy": 1024, "E_loop": 256, "keep_k8": True, "b05": True}
+    ms = mk.main_blocks(fz)
+    assert {k: len(v["runs"]) for k, v in ms.items()} == {"B01": 15, "B02": 15, "B03": 18, "B04": 15, "B05": 3}
+    seen = {}
+    for blk, m in ms.items():
+        for r in m["runs"]:
+            parts = r["name"].split("_")
+            if blk == "B05":
+                continue
+            key = tuple(parts[1:4]) + (r["seed"],)  # point, label, layout, seed: one run per condition and seed
+            assert key not in seen, (r["name"], seen.get(key))
+            seen[key] = r["name"]
+            assert parts[1] == {"B03": "loop"}.get(blk, parts[1])
+            assert (parts[1] == "loop") == (r["doc_words"] == mk.LOOP_DOC)

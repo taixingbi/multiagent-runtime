@@ -1,0 +1,76 @@
+{
+ "args": {
+  "context": "shared",
+  "doc_words": 800,
+  "domain": null,
+  "exec_temp": 0.0,
+  "gap": 1.0,
+  "gpu_ms": 100,
+  "k": 1,
+  "layout": "P3",
+  "mock": false,
+  "mode": "decompose",
+  "n": 1,
+  "n_wf": 10,
+  "name": "B00_P_heavy_T1_s901",
+  "no_samplers": false,
+  "out": "128,1024,64",
+  "per_domain": 0,
+  "poll_s": 0.25,
+  "seed": 901,
+  "stage": "pilot",
+  "tasks": "synthetic",
+  "topology": "T1",
+  "unmatched": false,
+  "warm": false
+ },
+ "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"4662\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0",
+ "client_host": "gpu-node-1 (localhost)",
+ "end_et": "2026-12-07T08:58:49-05:00",
+ "failed_workflows": [],
+ "git": "2596049",
+ "label": "T1",
+ "mock": false,
+ "n_workflows": 10,
+ "name": "B00_P_heavy_T1_s901",
+ "reset_status": [
+  "200"
+ ],
+ "sampling_pins": {
+  "repetition_penalty": 1.05,
+  "top_k": 20,
+  "top_p": 0.8
+ },
+ "spec": {
+  "context": "shared",
+  "k": 1,
+  "matched": true,
+  "mode": "decompose",
+  "n": 1,
+  "out": [
+   128,
+   1024,
+   64
+  ],
+  "topology": "T1"
+ },
+ "stage": "pilot",
+ "start_et": "2026-12-07T08:54:31-05:00",
+ "t0": 1796651671.2604427,
+ "t1": 1796651929.901674,
+ "task_ids": [
+  "syn_901000_800_901000000-901000001-901000002-901000003-901000004-901000005-901000006-901000007",
+  "syn_901001_800_901001000-901001001-901001002-901001003-901001004-901001005-901001006-901001007",
+  "syn_901002_800_901002000-901002001-901002002-901002003-901002004-901002005-901002006-901002007",
+  "syn_901003_800_901003000-901003001-901003002-901003003-901003004-901003005-901003006-901003007",
+  "syn_901004_800_901004000-901004001-901004002-901004003-901004004-901004005-901004006-901004007",
+  "syn_901005_800_901005000-901005001-901005002-901005003-901005004-901005005-901005006-901005007",
+  "syn_901006_800_901006000-901006001-901006002-901006003-901006004-901006005-901006006-901006007",
+  "syn_901007_800_901007000-901007001-901007002-901007003-901007004-901007005-901007006-901007007",
+  "syn_901008_800_901008000-901008001-901008002-901008003-901008004-901008005-901008006-901008007",
+  "syn_901009_800_901009000-901009001-901009002-901009003-901009004-901009005-901009006-901009007"
+ ],
+ "templates_sha256": "c2363149a4ff31b7fe109393b82891ddad66d269dcdbfcc65af24a54b731b52f",
+ "utc_end": "2026-12-07T13:58:50+00:00",
+ "wall_s": 258.64
+}

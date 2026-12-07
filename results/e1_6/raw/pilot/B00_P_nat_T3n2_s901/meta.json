@@ -1,0 +1,72 @@
+{
+ "args": {
+  "context": "shared",
+  "doc_words": 1200,
+  "domain": null,
+  "exec_temp": 0.0,
+  "gap": 1.0,
+  "gpu_ms": 100,
+  "k": 1,
+  "layout": "P3",
+  "mock": false,
+  "mode": "decompose",
+  "n": 2,
+  "n_wf": 0,
+  "name": "B00_P_nat_T3n2_s901",
+  "no_samplers": false,
+  "out": null,
+  "per_domain": 5,
+  "poll_s": 0.25,
+  "seed": 901,
+  "stage": "pilot",
+  "tasks": "real",
+  "topology": "T3",
+  "unmatched": false,
+  "warm": false
+ },
+ "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"4662\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0",
+ "client_host": "gpu-node-1 (localhost)",
+ "end_et": "2026-12-07T09:19:57-05:00",
+ "failed_workflows": [],
+ "git": "2596049",
+ "label": "T3n2",
+ "mock": false,
+ "n_workflows": 10,
+ "name": "B00_P_nat_T3n2_s901",
+ "reset_status": [
+  "200"
+ ],
+ "sampling_pins": {
+  "repetition_penalty": 1.05,
+  "top_k": 20,
+  "top_p": 0.8
+ },
+ "spec": {
+  "context": "shared",
+  "k": 1,
+  "matched": true,
+  "mode": "decompose",
+  "n": 2,
+  "out": null,
+  "topology": "T3"
+ },
+ "stage": "pilot",
+ "start_et": "2026-12-07T09:18:27-05:00",
+ "t0": 1796653107.9230163,
+ "t1": 1796653197.3755426,
+ "task_ids": [
+  "gsm8k_test_000002",
+  "gsm8k_test_000005",
+  "gsm8k_test_000016",
+  "gsm8k_test_000031",
+  "gsm8k_test_000035",
+  "hotpotqa_validation_5a70f4c45542994082a3e437",
+  "hotpotqa_validation_5a758ce05542992db947367c",
+  "hotpotqa_validation_5a75a0725542992d0ec05fc9",
+  "hotpotqa_validation_5a75ac415542992d0ec05fdb",
+  "hotpotqa_validation_5a78eb8155429970f5fffdd2"
+ ],
+ "templates_sha256": "c2363149a4ff31b7fe109393b82891ddad66d269dcdbfcc65af24a54b731b52f",
+ "utc_end": "2026-12-07T14:19:57+00:00",
+ "wall_s": 89.45
+}

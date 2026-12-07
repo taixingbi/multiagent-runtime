@@ -1,0 +1,22 @@
+2026-12-07 08:43:57 ET start B00 (S-orig)
+{"manifest": "B00", "server": "S-orig", "runs": 19, "pending": 19}
+{"name": "B00_V_T1_s900", "label": "T1", "n": 3, "failed": 0, "median_wall_s": 24.936, "wall_s": 76.6} 
+{"name": "B00_V_T2k4_s900", "label": "T2k4", "n": 3, "failed": 0, "median_wall_s": 9.77, "wall_s": 31.3} 
+{"name": "B00_V_T2k4p_s900", "label": "T2k4p", "n": 3, "failed": 0, "median_wall_s": 10.307, "wall_s": 32.85} 
+{"name": "B00_V_T3n2_s900", "label": "T3n2", "n": 3, "failed": 0, "median_wall_s": 25.228, "wall_s": 77.52} 
+{"name": "B00_V_T1_nosamp_s900", "label": "T1", "n": 5, "failed": 0, "median_wall_s": 25.037, "wall_s": 129.0} 
+{"name": "B00_V_T1_samp_s900", "label": "T1", "n": 5, "failed": 0, "median_wall_s": 25.052, "wall_s": 129.07} 
+{"name": "B00_V_T3n3u_P3_s900", "label": "T3n3u", "n": 3, "failed": 0, "median_wall_s": 22.581, "wall_s": 69.69} 
+{"name": "B00_V_T3n3u_P0_s900", "label": "T3n3u", "n": 3, "failed": 0, "median_wall_s": 22.907, "wall_s": 70.71} 
+{"name": "B00_P_heavy_T1_s901", "label": "T1", "n": 10, "failed": 0, "median_wall_s": 24.989, "wall_s": 258.64} 
+{"name": "B00_P_heavy_T2k2_s901", "label": "T2k2", "n": 10, "failed": 0, "median_wall_s": 14.803, "wall_s": 157.11} 
+{"name": "B00_P_heavy_T2k4_s901", "label": "T2k4", "n": 10, "failed": 0, "median_wall_s": 9.78, "wall_s": 106.83} 
+{"name": "B00_P_heavy_T2k8_s901", "label": "T2k8", "n": 10, "failed": 0, "median_wall_s": 7.283, "wall_s": 81.86} 
+{"name": "B00_P_heavy_T3n2_s901", "label": "T3n2", "n": 10, "failed": 0, "median_wall_s": 25.109, "wall_s": 260.08} 
+{"name": "B00_P_heavy_T3n3_s901", "label": "T3n3", "n": 10, "failed": 0, "median_wall_s": 25.302, "wall_s": 261.91} 
+{"name": "B00_P_light_T1_s901", "label": "T1", "n": 10, "failed": 0, "median_wall_s": 9.423, "wall_s": 103.21} 
+{"name": "B00_P_light_T2k4_s901", "label": "T2k4", "n": 10, "failed": 0, "median_wall_s": 5.686, "wall_s": 65.85} 
+{"name": "B00_P_nat_T1_s901", "label": "T1", "n": 10, "failed": 0, "median_wall_s": 5.377, "wall_s": 59.0} 
+{"name": "B00_P_nat_T2k4r_s901", "label": "T2k4r", "n": 10, "failed": 0, "median_wall_s": 5.935, "wall_s": 66.76} 
+{"name": "B00_P_nat_T3n2_s901", "label": "T3n2", "n": 10, "failed": 0, "median_wall_s": 8.479, "wall_s": 89.45} 
+2026-12-07 09:19:58 ET done B00

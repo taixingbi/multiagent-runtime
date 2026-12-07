@@ -1,0 +1,69 @@
+{
+ "args": {
+  "context": "partition",
+  "doc_words": 800,
+  "domain": null,
+  "exec_temp": 0.0,
+  "gap": 1.0,
+  "gpu_ms": 100,
+  "k": 4,
+  "layout": "P3",
+  "mock": false,
+  "mode": "decompose",
+  "n": 1,
+  "n_wf": 3,
+  "name": "B00_V_T2k4p_s900",
+  "no_samplers": false,
+  "out": "128,1024,64",
+  "per_domain": 0,
+  "poll_s": 0.25,
+  "seed": 900,
+  "stage": "pilot",
+  "tasks": "synthetic",
+  "topology": "T2",
+  "unmatched": false,
+  "warm": false
+ },
+ "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"4662\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0",
+ "client_host": "gpu-node-1 (localhost)",
+ "end_et": "2026-12-07T08:46:24-05:00",
+ "failed_workflows": [],
+ "git": "2596049",
+ "label": "T2k4p",
+ "mock": false,
+ "n_workflows": 3,
+ "name": "B00_V_T2k4p_s900",
+ "reset_status": [
+  "200"
+ ],
+ "sampling_pins": {
+  "repetition_penalty": 1.05,
+  "top_k": 20,
+  "top_p": 0.8
+ },
+ "spec": {
+  "context": "partition",
+  "k": 4,
+  "matched": true,
+  "mode": "decompose",
+  "n": 1,
+  "out": [
+   128,
+   1024,
+   64
+  ],
+  "topology": "T2"
+ },
+ "stage": "pilot",
+ "start_et": "2026-12-07T08:45:51-05:00",
+ "t0": 1796651151.690389,
+ "t1": 1796651184.542022,
+ "task_ids": [
+  "syn_900000_800_900000000-900000001-900000002-900000003-900000004-900000005-900000006-900000007",
+  "syn_900001_800_900001000-900001001-900001002-900001003-900001004-900001005-900001006-900001007",
+  "syn_900002_800_900002000-900002001-900002002-900002003-900002004-900002005-900002006-900002007"
+ ],
+ "templates_sha256": "c2363149a4ff31b7fe109393b82891ddad66d269dcdbfcc65af24a54b731b52f",
+ "utc_end": "2026-12-07T13:46:24+00:00",
+ "wall_s": 32.85
+}

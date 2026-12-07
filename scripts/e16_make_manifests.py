@@ -112,7 +112,7 @@ def main_blocks(fz: dict) -> dict:
         runs = []
         for i, seed in enumerate(MAIN_SEEDS):
             for lab, o, doc, lay in _rot(conds, i):
-                pt = "light" if o == LIGHT else ("loop" if doc == LOOP_DOC else "heavy")
+                pt = "loop" if doc == LOOP_DOC else ("light" if o == LIGHT else "heavy")  # doc first: loop out == LIGHT
                 runs.append(run(f"{blk}_{pt}_{lab}_{lay}_s{seed}", seed=seed, n_wf=N_WF, out=o, doc_words=doc,
                                 layout=lay, stage=s, **cond(lab)))
         out[blk] = {"block": blk, "stage": s, "server": SERVER, "runs": runs,
