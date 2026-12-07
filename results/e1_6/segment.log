@@ -30,3 +30,21 @@
 {"name": "X01_T4k2n2_P0_s902", "label": "T4k2n2", "n": 10, "failed": 0, "median_wall_s": 15.452, "wall_s": 163.21} 
 2026-12-07 09:38:18 ET done X01
 2026-12-07 09:38:18 ET segment complete: B00 X01
+2026-12-07 09:40:35 ET start B01 (S-orig)
+{"manifest": "B01", "server": "S-orig", "runs": 15, "pending": 15}
+{"name": "B01_heavy_T1_P3_s911", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 24.983, "wall_s": 517.82} 
+{"name": "B01_heavy_T2k2_P3_s911", "label": "T2k2", "n": 20, "failed": 0, "median_wall_s": 14.794, "wall_s": 315.04} 
+{"name": "B01_heavy_T2k4_P3_s911", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 9.776, "wall_s": 214.56} 
+{"name": "B01_heavy_T3n2_P3_s911", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.125, "wall_s": 521.31} 
+{"name": "B01_heavy_T3n3_P3_s911", "label": "T3n3", "n": 20, "failed": 0, "median_wall_s": 25.298, "wall_s": 524.81} 
+{"name": "B01_heavy_T2k2_P3_s912", "label": "T2k2", "n": 20, "failed": 0, "median_wall_s": 14.785, "wall_s": 314.81} 
+{"name": "B01_heavy_T2k4_P3_s912", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 9.771, "wall_s": 214.48} 
+{"name": "B01_heavy_T3n2_P3_s912", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.128, "wall_s": 521.67} 
+{"name": "B01_heavy_T3n3_P3_s912", "label": "T3n3", "n": 20, "failed": 0, "median_wall_s": 25.278, "wall_s": 524.87} 
+{"name": "B01_heavy_T1_P3_s912", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 25.001, "wall_s": 518.58} 
+{"name": "B01_heavy_T2k4_P3_s913", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 9.774, "wall_s": 214.47} 
+{"name": "B01_heavy_T3n2_P3_s913", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.133, "wall_s": 521.63} 
+{"name": "B01_heavy_T3n3_P3_s913", "label": "T3n3", "n": 20, "failed": 0, "median_wall_s": 25.305, "wall_s": 524.73} 
+{"name": "B01_heavy_T1_P3_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 25.018, "wall_s": 518.62} 
+{"name": "B01_heavy_T2k2_P3_s913", "label": "T2k2", "n": 20, "failed": 0, "median_wall_s": 14.792, "wall_s": 314.94} 
+2026-12-07 11:25:44 ET done B01
