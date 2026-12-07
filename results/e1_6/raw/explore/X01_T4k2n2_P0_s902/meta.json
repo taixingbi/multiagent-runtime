@@ -1,0 +1,76 @@
+{
+ "args": {
+  "context": "shared",
+  "doc_words": 800,
+  "domain": null,
+  "exec_temp": 0.0,
+  "gap": 1.0,
+  "gpu_ms": 100,
+  "k": 2,
+  "layout": "P0",
+  "mock": false,
+  "mode": "decompose",
+  "n": 2,
+  "n_wf": 10,
+  "name": "X01_T4k2n2_P0_s902",
+  "no_samplers": false,
+  "out": "128,1024,64",
+  "per_domain": 0,
+  "poll_s": 0.25,
+  "seed": 902,
+  "stage": "explore",
+  "tasks": "synthetic",
+  "topology": "T4",
+  "unmatched": false,
+  "warm": false
+ },
+ "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"4662\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0",
+ "client_host": "gpu-node-1 (localhost)",
+ "end_et": "2026-12-07T09:38:17-05:00",
+ "failed_workflows": [],
+ "git": "700cfd3",
+ "label": "T4k2n2",
+ "mock": false,
+ "n_workflows": 10,
+ "name": "X01_T4k2n2_P0_s902",
+ "reset_status": [
+  "200"
+ ],
+ "sampling_pins": {
+  "repetition_penalty": 1.05,
+  "top_k": 20,
+  "top_p": 0.8
+ },
+ "spec": {
+  "context": "shared",
+  "k": 2,
+  "matched": true,
+  "mode": "decompose",
+  "n": 2,
+  "out": [
+   128,
+   1024,
+   64
+  ],
+  "topology": "T4"
+ },
+ "stage": "explore",
+ "start_et": "2026-12-07T09:35:34-05:00",
+ "t0": 1796654134.1043704,
+ "t1": 1796654297.3135083,
+ "task_ids": [
+  "syn_902000_800_902000000-902000001-902000002-902000003-902000004-902000005-902000006-902000007",
+  "syn_902001_800_902001000-902001001-902001002-902001003-902001004-902001005-902001006-902001007",
+  "syn_902002_800_902002000-902002001-902002002-902002003-902002004-902002005-902002006-902002007",
+  "syn_902003_800_902003000-902003001-902003002-902003003-902003004-902003005-902003006-902003007",
+  "syn_902004_800_902004000-902004001-902004002-902004003-902004004-902004005-902004006-902004007",
+  "syn_902005_800_902005000-902005001-902005002-902005003-902005004-902005005-902005006-902005007",
+  "syn_902006_800_902006000-902006001-902006002-902006003-902006004-902006005-902006006-902006007",
+  "syn_902007_800_902007000-902007001-902007002-902007003-902007004-902007005-902007006-902007007",
+  "syn_902008_800_902008000-902008001-902008002-902008003-902008004-902008005-902008006-902008007",
+  "syn_902009_800_902009000-902009001-902009002-902009003-902009004-902009005-902009006-902009007"
+ ],
+ "templates_sha256": "c2363149a4ff31b7fe109393b82891ddad66d269dcdbfcc65af24a54b731b52f",
+ "utc_end": "2026-12-07T14:38:17+00:00",
+ "wall_s": 163.21
+}

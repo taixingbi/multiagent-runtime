@@ -9,7 +9,8 @@ Per workflow:
   eff_decode_batch : time-weighted mean number of this workflow's requests in decode (t_first..t_end), over the time
                      at least one decodes
   decode_tok_s     : output tokens / wall
-  gpu_util_mean, gpu_busy_s (integral of utilization.gpu over the workflow), kv_peak (polled gauge), kv_bound
+  gpu_util_mean, gpu_busy_s (integral of utilization.gpu over the workflow), energy_j (integral of power.draw;
+                   descriptive efficiency, added T16-D13 before B01 data), kv_peak (polled gauge), kv_bound
                    (max over time of sum(input + generated-so-far upper bound) of overlapping requests / pool)
   serial_equiv_s   : demand in seconds under the frozen per-request cost model (T16-D09):
                      sum over requests of a + b * uncached_prefill + c * output, i.e. the time the same work would
@@ -31,7 +32,7 @@ def jl(p: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
 
 
-def gpu_rows(run: Path) -> list[tuple[float, float]]:
+def gpu_rows(run: Path) -> list[tuple[float, float, float]]:
     p = run / "gpu.csv"
     if not p.exists():
         return []
@@ -40,7 +41,7 @@ def gpu_rows(run: Path) -> list[tuple[float, float]]:
         f = [x.strip() for x in line.split(",")]
         try:
             t = datetime.strptime(f[0], "%Y/%m/%d %H:%M:%S.%f").timestamp()  # node-local clock = client clock
-            out.append((t, float(f[1])))
+            out.append((t, float(f[1]), float(f[3])))  # (time, utilization %, power W)
         except (ValueError, IndexError):
             continue
     return out
@@ -70,8 +71,9 @@ def workflow_metrics(w: dict, reqs: list[dict], gpu: list, kv: list, cost: dict 
     dec = [(r["t_first"] or r["t_end"], r["t_end"]) for r in reqs]
     area, busy = _overlap_count(dec)
     ex = [r for r in reqs if r["role"] == "executor"]
-    g = [(t, u) for t, u in gpu if t0 <= t <= t1]
-    gpu_busy = sum(u0 / 100 * (tb - ta) for (ta, u0), (tb, _) in itertools.pairwise(g)) if len(g) > 1 else None
+    g = [x for x in gpu if t0 <= x[0] <= t1]
+    gpu_busy = sum(a[1] / 100 * (b[0] - a[0]) for a, b in itertools.pairwise(g)) if len(g) > 1 else None
+    energy = sum(a[2] * (b[0] - a[0]) for a, b in itertools.pairwise(g)) if len(g) > 1 else None
     kvw = [x["vllm:kv_cache_usage_perc"] for x in kv if t0 <= x["t"] <= t1 and x.get("vllm:kv_cache_usage_perc") is not None]
     # ledger upper bound on KV: at each request start, sum of (input + max output) of requests overlapping it
     bound = max((sum((q["input_tokens"] or 0) + (q["output_tokens"] or 0) for q in reqs
@@ -85,7 +87,8 @@ def workflow_metrics(w: dict, reqs: list[dict], gpu: list, kv: list, cost: dict 
           "exec_phase_s": (max(r["t_end"] for r in ex) - min(r["t_start"] for r in ex)) if ex else 0.0,
           "verify_s": sum(r["t_end"] - r["t_start"] for r in reqs if r["role"] == "verifier"),
           "eff_decode_batch": area / busy if busy else None, "decode_tok_s": w["output_tokens"] / w["wall_s"],
-          "gpu_util_mean": st.mean(u for _, u in g) if g else None, "gpu_busy_s": gpu_busy,
+          "gpu_util_mean": st.mean(x[1] for x in g) if g else None, "gpu_busy_s": gpu_busy,
+          "energy_j": energy, "power_w_mean": st.mean(x[2] for x in g) if g else None,
           "kv_peak": max(kvw) if kvw else None, "kv_bound": bound,
           "ttft_ms_mean": st.mean(r["ttft_ms"] for r in reqs if r["ttft_ms"] is not None) if reqs else None}
     if cost:
@@ -116,7 +119,8 @@ def run_metrics(run: Path, cost: dict | None = None) -> dict:
                                            "eff_decode_batch", "decode_tok_s", "gpu_util_mean", "gpu_busy_s",
                                            "cached_frac", "input_tokens", "uncached_tokens", "output_tokens",
                                            "n_calls", "depth", "peak_inflight", "planner_s", "exec_phase_s",
-                                           "verify_s", "serial_equiv_s", "structure_ratio", "ttft_ms_mean")},
+                                           "verify_s", "serial_equiv_s", "structure_ratio", "ttft_ms_mean",
+                                           "energy_j", "power_w_mean")},
             "wall_s_p90": (sorted(r["wall_s"] for r in rows)[int(0.9 * (len(rows) - 1))] if rows else None),
             "kv_peak_max": agg("kv_peak", max), "kv_bound_max": agg("kv_bound", max),
             "run_wall_s": meta.get("wall_s")}

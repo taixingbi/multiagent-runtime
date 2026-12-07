@@ -20,3 +20,12 @@
 {"name": "B00_P_nat_T2k4r_s901", "label": "T2k4r", "n": 10, "failed": 0, "median_wall_s": 5.935, "wall_s": 66.76} 
 {"name": "B00_P_nat_T3n2_s901", "label": "T3n2", "n": 10, "failed": 0, "median_wall_s": 8.479, "wall_s": 89.45} 
 2026-12-07 09:19:58 ET done B00
+2026-12-07 09:20:29 ET start X01 (S-orig)
+{"manifest": "X01", "server": "S-orig", "runs": 6, "pending": 6}
+{"name": "X01_T1_s902", "label": "T1", "n": 10, "failed": 0, "median_wall_s": 24.999, "wall_s": 258.69} 
+{"name": "X01_T2k4_s902", "label": "T2k4", "n": 10, "failed": 0, "median_wall_s": 9.777, "wall_s": 106.77} 
+{"name": "X01_T3n2_s902", "label": "T3n2", "n": 10, "failed": 0, "median_wall_s": 25.113, "wall_s": 260.1} 
+{"name": "X01_T4k2n2_s902", "label": "T4k2n2", "n": 10, "failed": 0, "median_wall_s": 15.015, "wall_s": 159.16} 
+{"name": "X01_T4k4n2_s902", "label": "T4k4n2", "n": 10, "failed": 0, "median_wall_s": 9.997, "wall_s": 109.02} 
+{"name": "X01_T4k2n2_P0_s902", "label": "T4k2n2", "n": 10, "failed": 0, "median_wall_s": 15.452, "wall_s": 163.21} 
+2026-12-07 09:38:18 ET done X01
