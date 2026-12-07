@@ -37,3 +37,7 @@ The code, config and results moves wait for a block boundary because `run_block`
 | Memory note slug `e16-approval` | internal; content updated to E1.5s |
 
 Old commit messages (d83bfe3 … dec3191 and the B01-cal completion commit) keep the `E1.6` prefix; history is not rewritten.
+
+## Name reuse: the new E1.6 (2026-12-07)
+
+On 2026-12-07 the owner started a **new** phase named E1.6: single-GPU, single-session multi-agent workflow topology characterization (`docs/e1_6/`). It is **not** this study. Commits up to and including 31bb640 whose message starts with `E1.6:`, and decision IDs `E16-D01`–`E16-D15`, belong to E1.5s. The new E1.6 uses decision IDs `T16-Dxx`, commit prefix `E1.6 (topology):`, and node runner directory `~/e16topo_runner/`. Old history under `docs/e1_6/`, `src/e16/` and similar paths, before commit a79385a, is E1.5s material.

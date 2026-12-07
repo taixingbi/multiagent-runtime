@@ -1,17 +1,17 @@
 # E1.5s Final Report: Token-Budget Generalization under Dynamic Workload Shift
 
-**Status: P1 complete (2026-12-07); P2 awaiting approval.** Sections are filled in as blocks complete.
+**Status: closed at G-E1.5s-P1 (2026-12-07).** P1 is complete. P2 (sections 4–7, and RQ2–RQ4 / H2–H5) was **deferred by the research owner**, not completed or failed. Those sections stay empty by design, and their hypotheses are untested.
 
 ## Summary
 
 | Question | Answer | Tier | Evidence |
 |---|---|---|---|
 | RQ1 / H1: does a W0-calibrated fixed budget generalize? | **No, not everywhere: H1 supported, narrowly.** Regret ≥ 0.10 with CI excluding 0 on OUT-L, EQ-P, EQ-D; after Holm (15 contrasts) only EQ-P (0.101, p_Holm = 0.019). Optimal budgets point both ways: EQ-P wants 0.5×, decode-heavy shapes 1.5× | M (n = 3 seeds) | §3; `tables/b01.json` |
-| RQ2 / H2: does adaptive black-box control recover from shifts? | pending (B03, B02) | | |
-| RQ3 / H3: when does KV telemetry add value? | pending (B03, B05) | | |
-| H4: what drives the value of telemetry? | pending | | |
-| H5: does a simple budget suffice under predictable workloads? | pending | | |
-| RQ4: adaptation cost and recovery time | pending (B04) | | |
+| RQ2 / H2: does adaptive black-box control recover from shifts? | **not tested: P2 deferred by owner** | | |
+| RQ3 / H3: when does KV telemetry add value? | **not tested: P2 deferred by owner** | | |
+| H4: what drives the value of telemetry? | **not tested: P2 deferred by owner** | | |
+| H5: does a simple budget suffice under predictable workloads? | **not tested: P2 deferred by owner** | | |
+| RQ4: adaptation cost and recovery time | **not tested: P2 deferred by owner** | | |
 
 ## 1. Starting point (from `evidence_review.md`)
 

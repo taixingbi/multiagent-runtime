@@ -37,7 +37,7 @@ The B00-I CPU work comes first:
 
 ## G-E1.5s-P1: Generalization (2026-12-07, report written after B01)
 
-**Status: ready for review. Awaiting owner approval before any P2 work.** P1 used ≈ 30.6 GPU-h: B00 1.7 h, B01-cal 2.8 h, B01-orc 5.2 h, B01 21.0 h. All 367 runs are OK: 36 + 34 + 60 + 237, with 0 failures and 0 retries. The server is idle on gpu-node-1 in S-obs. S-orig is restored at Final (block R), per protocol §2. Nothing was pushed, and E1/E1.5 were not touched.
+**Status: reviewed by the owner on 2026-12-07; P2 deferred (see below).** P1 used ≈ 30.6 GPU-h: B00 1.7 h, B01-cal 2.8 h, B01-orc 5.2 h, B01 21.0 h. All 367 runs are OK: 36 + 34 + 60 + 237, with 0 failures and 0 retries. The server is idle on gpu-node-1 in S-obs. S-orig is restored at Final (block R), per protocol §2. Nothing was pushed, and E1/E1.5 were not touched.
 
 ### Integrity checklist
 
@@ -147,8 +147,8 @@ Sources: `results/e1_5s/tables/b01.json`, `scripts/e15s_b01.py`. Under C2, peak 
 
 ## G-E1.5s-P2: Adaptation and observability
 
-Not started.
+**Status: DEFERRED by the research owner (2026-12-07 ≈07:20 ET).** P2 was not started: no P2 code, runs or partial results exist. Also not run, by owner instruction: the optional W0 calibration-grid extension. E1.5s stops at the completed G-E1.5s-P1 gate; its 367 runs, reports and conclusions stand as they are. P2 is neither completed nor failed. S-orig was restored and verified (block R brought forward; `results/e1_5s/preflight/R_restore_S-orig.json`).
 
 ## G-E1.5s-Final
 
-Not started.
+Not held: E1.5s ends at G-E1.5s-P1 with P2 deferred by the owner. The Final gate's applicable items are done: S-orig restored and verified; E1/E1.5 untouched; nothing pushed.
