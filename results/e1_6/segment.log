@@ -48,3 +48,21 @@
 {"name": "B01_heavy_T1_P3_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 25.018, "wall_s": 518.62} 
 {"name": "B01_heavy_T2k2_P3_s913", "label": "T2k2", "n": 20, "failed": 0, "median_wall_s": 14.792, "wall_s": 314.94} 
 2026-12-07 11:25:44 ET done B01
+2026-12-07 11:26:23 ET start B02 (S-orig)
+{"manifest": "B02", "server": "S-orig", "runs": 15, "pending": 15}
+{"name": "B02_heavy_T2k8_P3_s911", "label": "T2k8", "n": 20, "failed": 0, "median_wall_s": 7.276, "wall_s": 164.61} 
+{"name": "B02_light_T1_P3_s911", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.404, "wall_s": 207.24} 
+{"name": "B02_light_T2k2_P3_s911", "label": "T2k2", "n": 20, "failed": 0, "median_wall_s": 6.9, "wall_s": 157.17} 
+{"name": "B02_light_T2k4_P3_s911", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 5.677, "wall_s": 132.66} 
+{"name": "B02_light_T2k8_P3_s911", "label": "T2k8", "n": 20, "failed": 0, "median_wall_s": 5.081, "wall_s": 120.69} 
+{"name": "B02_light_T1_P3_s912", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.405, "wall_s": 207.35} 
+{"name": "B02_light_T2k2_P3_s912", "label": "T2k2", "n": 20, "failed": 0, "median_wall_s": 6.899, "wall_s": 157.18} 
+{"name": "B02_light_T2k4_P3_s912", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 5.682, "wall_s": 132.72} 
+{"name": "B02_light_T2k8_P3_s912", "label": "T2k8", "n": 20, "failed": 0, "median_wall_s": 5.081, "wall_s": 120.73} 
+{"name": "B02_heavy_T2k8_P3_s912", "label": "T2k8", "n": 20, "failed": 0, "median_wall_s": 7.281, "wall_s": 164.68} 
+{"name": "B02_light_T2k2_P3_s913", "label": "T2k2", "n": 20, "failed": 0, "median_wall_s": 6.9, "wall_s": 157.17} 
+{"name": "B02_light_T2k4_P3_s913", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 5.68, "wall_s": 132.68} 
+{"name": "B02_light_T2k8_P3_s913", "label": "T2k8", "n": 20, "failed": 0, "median_wall_s": 5.079, "wall_s": 120.68} 
+{"name": "B02_heavy_T2k8_P3_s913", "label": "T2k8", "n": 20, "failed": 0, "median_wall_s": 7.28, "wall_s": 164.66} 
+{"name": "B02_light_T1_P3_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.41, "wall_s": 207.33} 
+2026-12-07 12:05:55 ET done B02
