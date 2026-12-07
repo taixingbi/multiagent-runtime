@@ -66,3 +66,24 @@
 {"name": "B02_heavy_T2k8_P3_s913", "label": "T2k8", "n": 20, "failed": 0, "median_wall_s": 7.28, "wall_s": 164.66} 
 {"name": "B02_light_T1_P3_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.41, "wall_s": 207.33} 
 2026-12-07 12:05:55 ET done B02
+2026-12-07 12:06:39 ET start B03 (S-orig)
+{"manifest": "B03", "server": "S-orig", "runs": 18, "pending": 18}
+{"name": "B03_loop_T1_P0_s911", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.767, "wall_s": 214.28} 
+{"name": "B03_loop_T1_P3_s911", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.352, "wall_s": 206.22} 
+{"name": "B03_loop_T3n2u_P0_s911", "label": "T3n2u", "n": 20, "failed": 0, "median_wall_s": 16.364, "wall_s": 346.01} 
+{"name": "B03_loop_T3n2u_P3_s911", "label": "T3n2u", "n": 20, "failed": 0, "median_wall_s": 15.919, "wall_s": 337.65} 
+{"name": "B03_loop_T3n3u_P0_s911", "label": "T3n3u", "n": 20, "failed": 0, "median_wall_s": 22.963, "wall_s": 477.92} 
+{"name": "B03_loop_T3n3u_P3_s911", "label": "T3n3u", "n": 20, "failed": 0, "median_wall_s": 22.545, "wall_s": 470.19} 
+{"name": "B03_loop_T1_P3_s912", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.362, "wall_s": 206.3} 
+{"name": "B03_loop_T3n2u_P0_s912", "label": "T3n2u", "n": 20, "failed": 0, "median_wall_s": 16.351, "wall_s": 345.87} 
+{"name": "B03_loop_T3n2u_P3_s912", "label": "T3n2u", "n": 20, "failed": 0, "median_wall_s": 15.918, "wall_s": 337.65} 
+{"name": "B03_loop_T3n3u_P0_s912", "label": "T3n3u", "n": 20, "failed": 0, "median_wall_s": 22.931, "wall_s": 477.52} 
+{"name": "B03_loop_T3n3u_P3_s912", "label": "T3n3u", "n": 20, "failed": 0, "median_wall_s": 22.537, "wall_s": 470.05} 
+{"name": "B03_loop_T1_P0_s912", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.765, "wall_s": 214.36} 
+{"name": "B03_loop_T3n2u_P0_s913", "label": "T3n2u", "n": 20, "failed": 0, "median_wall_s": 16.349, "wall_s": 345.78} 
+{"name": "B03_loop_T3n2u_P3_s913", "label": "T3n2u", "n": 20, "failed": 0, "median_wall_s": 15.931, "wall_s": 337.89} 
+{"name": "B03_loop_T3n3u_P0_s913", "label": "T3n3u", "n": 20, "failed": 0, "median_wall_s": 22.957, "wall_s": 477.47} 
+{"name": "B03_loop_T3n3u_P3_s913", "label": "T3n3u", "n": 20, "failed": 0, "median_wall_s": 22.542, "wall_s": 470.5} 
+{"name": "B03_loop_T1_P0_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.761, "wall_s": 214.31} 
+{"name": "B03_loop_T1_P3_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.365, "wall_s": 206.44} 
+2026-12-07 13:49:45 ET done B03
