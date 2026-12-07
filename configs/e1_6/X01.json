@@ -1,0 +1,71 @@
+{
+ "block": "X01",
+ "note": "exploratory T4 hybrid pilot (owner 2026-12-07), separate from the frozen confirmatory matrix",
+ "runs": [
+  {
+   "doc_words": 800,
+   "n_wf": 10,
+   "name": "X01_T1_s902",
+   "out": "128,1024,64",
+   "seed": 902,
+   "stage": "explore",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "n_wf": 10,
+   "name": "X01_T2k4_s902",
+   "out": "128,1024,64",
+   "seed": 902,
+   "stage": "explore",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "n": 2,
+   "n_wf": 10,
+   "name": "X01_T3n2_s902",
+   "out": "128,1024,64",
+   "seed": 902,
+   "stage": "explore",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "k": 2,
+   "n": 2,
+   "n_wf": 10,
+   "name": "X01_T4k2n2_s902",
+   "out": "128,1024,64",
+   "seed": 902,
+   "stage": "explore",
+   "topology": "T4"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "n": 2,
+   "n_wf": 10,
+   "name": "X01_T4k4n2_s902",
+   "out": "128,1024,64",
+   "seed": 902,
+   "stage": "explore",
+   "topology": "T4"
+  },
+  {
+   "doc_words": 800,
+   "k": 2,
+   "layout": "P0",
+   "n": 2,
+   "n_wf": 10,
+   "name": "X01_T4k2n2_P0_s902",
+   "out": "128,1024,64",
+   "seed": 902,
+   "stage": "explore",
+   "topology": "T4"
+  }
+ ],
+ "server": "S-orig",
+ "stage": "explore"
+}

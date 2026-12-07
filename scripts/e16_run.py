@@ -40,15 +40,17 @@ def tasks_for(a) -> list[dict]:
     ts = [from_normalized(r) if "input" in r else r for r in rows]
     if a.domain:
         ts = [t for t in ts if t["domain"] == a.domain]
+    if a.per_domain:  # first N of each domain, in manifest order (pilot: a balanced small sample)
+        return [t for d in ("math", "qa") for t in [x for x in ts if x["domain"] == d][: a.per_domain]]
     return ts[: a.n_wf] if a.n_wf else ts
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["pilot", "main", "diag", "dev"])
+    ap.add_argument("--stage", required=True, choices=["pilot", "explore", "main", "diag", "dev"])
     ap.add_argument("--name", required=True)
     ap.add_argument("--seed", type=int, required=True)
-    ap.add_argument("--topology", required=True, choices=["T1", "T2", "T3"])
+    ap.add_argument("--topology", required=True, choices=["T1", "T2", "T3", "T4"])
     ap.add_argument("--k", type=int, default=1)
     ap.add_argument("--n", type=int, default=1)
     ap.add_argument("--mode", default="decompose", choices=["decompose", "redundant"])
@@ -57,6 +59,7 @@ def main() -> None:
     ap.add_argument("--layout", default="P3", choices=["P0", "P2", "P3"])
     ap.add_argument("--tasks", default="synthetic", choices=["synthetic", "real"])
     ap.add_argument("--domain", default=None)
+    ap.add_argument("--per-domain", type=int, default=0, help="real tasks: first N per domain (overrides --n-wf)")
     ap.add_argument("--n-wf", type=int, default=10)
     ap.add_argument("--doc-words", type=int, default=1200)
     ap.add_argument("--out", default=None, help="P,E,V workflow-total output tokens (fixed length); omit = natural")
@@ -65,6 +68,7 @@ def main() -> None:
     ap.add_argument("--gap", type=float, default=1.0, help="idle seconds between workflows")
     ap.add_argument("--gpu-ms", type=int, default=100)
     ap.add_argument("--poll-s", type=float, default=0.25)
+    ap.add_argument("--no-samplers", action="store_true", help="GPU sampler and /metrics poller off (overhead check)")
     ap.add_argument("--mock", action="store_true")
     a = ap.parse_args()
 
@@ -84,8 +88,9 @@ def main() -> None:
                                                                capture_output=True, text=True, check=False).stdout.strip(),
             "client_host": "gpu-node-1 (localhost)" if os.environ.get("E1_NODE_LOCAL") == "1" else "local",
             "mock": a.mock}
-    sampler = None if a.mock else GpuSampler(out / "gpu.csv", period_ms=a.gpu_ms)
-    poller = None if a.mock else MetricsPoller(VLLMClient(url), out / "metrics_ts.jsonl", period_s=a.poll_s)
+    off = a.mock or a.no_samplers
+    sampler = None if off else GpuSampler(out / "gpu.csv", period_ms=a.gpu_ms)
+    poller = None if off else MetricsPoller(VLLMClient(url), out / "metrics_ts.jsonl", period_s=a.poll_s)
     for s in (sampler, poller):
         if s:
             s.start()

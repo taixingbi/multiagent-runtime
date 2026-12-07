@@ -2,7 +2,7 @@
 
 ## G-E1.6-P0: Planning (2026-12-07, CPU only)
 
-**Status: ready for review. Awaiting approval. No E1.6 GPU work has started.** The GPU is idle on S-orig, restored at the E1.5s close-out.
+**Status: APPROVED by the owner 2026-12-07 (T16-D08):** P1, the full B01–B04 core matrix (no trims), B05 conditional, plus an exploratory T4 pilot. The GPU is idle on S-orig, restored at the E1.5s close-out.
 
 ### Deliverables
 

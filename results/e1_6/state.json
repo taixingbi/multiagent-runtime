@@ -1,0 +1,21 @@
+{
+ "experiment": "E1.6 (topology)",
+ "updated_et": "2026-12-07 08:43 ET",
+ "blocks_done": [
+  "P0",
+  "B00-I"
+ ],
+ "next_block": "B00 (19) -> X01 (6, explore) -> G-E1.6-P1 freeze -> B01..B04 (63) -> B05 (3, conditional) -> final, S-orig check",
+ "gpu_held": false,
+ "current_serving": "S-orig",
+ "rules": [
+  "no push",
+  "no E2",
+  "no Bedrock",
+  "one GPU, one session",
+  "E1/E1.5/E1.5s immutable",
+  "pilot/explore never pooled with main",
+  "stop on failed gate or scope change"
+ ],
+ "current": null
+}

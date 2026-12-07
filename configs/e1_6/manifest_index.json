@@ -1,0 +1,20 @@
+{
+ "files": {
+  "B00.json": {
+   "runs": 19,
+   "server": "S-orig",
+   "sha256": "9490612fd61e5598e704af2a94cb7717830a64b994ddb227f5ca70e6682b1d66",
+   "stage": "pilot"
+  },
+  "X01.json": {
+   "runs": 6,
+   "server": "S-orig",
+   "sha256": "a0af6b3435c887d27123c587a81d1ad86482186ca749a259f5e2ef8bde3a1398",
+   "stage": "explore"
+  }
+ },
+ "order": [
+  "B00",
+  "X01"
+ ]
+}

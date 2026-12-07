@@ -1,0 +1,200 @@
+{
+ "block": "B00",
+ "note": "validation V (seed 900) + pilot P (seed 901); pilot data never pooled with B01-B05",
+ "runs": [
+  {
+   "doc_words": 800,
+   "n_wf": 3,
+   "name": "B00_V_T1_s900",
+   "out": "128,1024,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "n_wf": 3,
+   "name": "B00_V_T2k4_s900",
+   "out": "128,1024,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T2"
+  },
+  {
+   "context": "partition",
+   "doc_words": 800,
+   "k": 4,
+   "n_wf": 3,
+   "name": "B00_V_T2k4p_s900",
+   "out": "128,1024,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "n": 2,
+   "n_wf": 3,
+   "name": "B00_V_T3n2_s900",
+   "out": "128,1024,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "n_wf": 5,
+   "name": "B00_V_T1_nosamp_s900",
+   "no_samplers": true,
+   "out": "128,1024,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 800,
+   "n_wf": 5,
+   "name": "B00_V_T1_samp_s900",
+   "out": "128,1024,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 600,
+   "layout": "P3",
+   "n": 3,
+   "n_wf": 3,
+   "name": "B00_V_T3n3u_P3_s900",
+   "out": "128,256,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 600,
+   "layout": "P0",
+   "n": 3,
+   "n_wf": 3,
+   "name": "B00_V_T3n3u_P0_s900",
+   "out": "128,256,64",
+   "seed": 900,
+   "stage": "pilot",
+   "topology": "T3",
+   "unmatched": true
+  },
+  {
+   "doc_words": 800,
+   "n_wf": 10,
+   "name": "B00_P_heavy_T1_s901",
+   "out": "128,1024,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 800,
+   "k": 2,
+   "n_wf": 10,
+   "name": "B00_P_heavy_T2k2_s901",
+   "out": "128,1024,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "n_wf": 10,
+   "name": "B00_P_heavy_T2k4_s901",
+   "out": "128,1024,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "k": 8,
+   "n_wf": 10,
+   "name": "B00_P_heavy_T2k8_s901",
+   "out": "128,1024,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T2"
+  },
+  {
+   "doc_words": 800,
+   "n": 2,
+   "n_wf": 10,
+   "name": "B00_P_heavy_T3n2_s901",
+   "out": "128,1024,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "n": 3,
+   "n_wf": 10,
+   "name": "B00_P_heavy_T3n3_s901",
+   "out": "128,1024,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T3"
+  },
+  {
+   "doc_words": 800,
+   "n_wf": 10,
+   "name": "B00_P_light_T1_s901",
+   "out": "128,256,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T1"
+  },
+  {
+   "doc_words": 800,
+   "k": 4,
+   "n_wf": 10,
+   "name": "B00_P_light_T2k4_s901",
+   "out": "128,256,64",
+   "seed": 901,
+   "stage": "pilot",
+   "topology": "T2"
+  },
+  {
+   "n_wf": 0,
+   "name": "B00_P_nat_T1_s901",
+   "per_domain": 5,
+   "seed": 901,
+   "stage": "pilot",
+   "tasks": "real",
+   "topology": "T1"
+  },
+  {
+   "exec_temp": 0.7,
+   "k": 4,
+   "mode": "redundant",
+   "n_wf": 0,
+   "name": "B00_P_nat_T2k4r_s901",
+   "per_domain": 5,
+   "seed": 901,
+   "stage": "pilot",
+   "tasks": "real",
+   "topology": "T2"
+  },
+  {
+   "n": 2,
+   "n_wf": 0,
+   "name": "B00_P_nat_T3n2_s901",
+   "per_domain": 5,
+   "seed": 901,
+   "stage": "pilot",
+   "tasks": "real",
+   "topology": "T3"
+  }
+ ],
+ "server": "S-orig",
+ "stage": "pilot"
+}

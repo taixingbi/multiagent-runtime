@@ -7,6 +7,9 @@ T2 parallel   : Planner -> k Executors in parallel -> Verifier over all k candid
                 context "shared": every branch sees all documents; "partition": branch i sees document part i
 T3 loop       : Planner -> (Executor -> Verifier) x n; iteration > 1 revises with the previous verdict visible
                 matched=True splits the executor/verifier token budget over the n iterations
+T4 hybrid     : Planner -> (k Executors in parallel -> Verifier) x n; exploratory pilot only (owner, T16-D08).
+                Round > 1: every branch revises with the previous candidates and verdict visible. matched=True
+                splits E over k x n branch-rounds and V over n rounds.
 
 Output lengths: `out` = {"planner": P, "executor": E, "verifier": V} gives *workflow totals* in fixed-length mode
 (synthetic, ignore_eos). In natural mode (`out` is None) MAFB max_tokens (768) and JSON schemas apply.
@@ -29,7 +32,7 @@ from e1 import roles
 from e16.prompts import REVISE_NOTE, build
 
 MAX_TOKENS = 768  # MAFB p14_qwen7b_chain, every role (E1 E-D05)
-TOPOLOGIES = ("T1", "T2", "T3")
+TOPOLOGIES = ("T1", "T2", "T3", "T4")
 
 
 @dataclass
@@ -63,10 +66,12 @@ class Spec:
         assert self.topology in TOPOLOGIES
         assert self.k >= 1 and self.n >= 1
         assert self.mode in ("decompose", "redundant") and self.context in ("shared", "partition")
-        if self.topology != "T2":
+        if self.topology not in ("T2", "T4"):
             assert self.k == 1 and self.context == "shared"
-        if self.topology != "T3":
+        if self.topology not in ("T3", "T4"):
             assert self.n == 1
+        if self.topology == "T4":
+            assert self.k >= 2 and self.n >= 2 and self.mode == "decompose"
 
     def label(self) -> str:
         t = self.topology
@@ -74,6 +79,8 @@ class Spec:
             t += f"k{self.k}" + ("r" if self.mode == "redundant" else "") + ("p" if self.context == "partition" else "")
         if t == "T3":
             t += f"n{self.n}" + ("" if self.matched else "u")
+        if t == "T4":
+            t += f"k{self.k}n{self.n}" + ("p" if self.context == "partition" else "") + ("" if self.matched else "u")
         return t
 
 
@@ -149,8 +156,10 @@ class Workflow:
             outputs = {"planner": plan, "executor": cand, "verifier": ver}
         elif s.topology == "T2":
             outputs = self._fanout(pid, plan, E, V)
-        else:
+        elif s.topology == "T3":
             outputs = self._loop(pid, plan, E, V)
+        else:
+            outputs = self._hybrid(pid, plan, E, V)
         t1 = time.time()
         row = self.summary(t0, t1)
         self.ctx.write("workflows.jsonl", row)
@@ -190,6 +199,28 @@ class Workflow:
             hist.append(("verifier", ver))
             dep, depth = vid, depth + 2
         return {"planner": plan, "executor": cand, "verifier": ver, "history": hist}
+
+    def _hybrid(self, pid: str, plan: str, E: int | None, V: int | None) -> dict:
+        s, k, n = self.spec, self.spec.k, self.spec.n
+        tasks = partition_task(self.task, k) if s.context == "partition" else [self.task] * k
+        e_out = split(E, k * n) if (E is not None and s.matched) else [E] * (k * n)
+        v_out = split(V, n) if (V is not None and s.matched) else [V] * n
+        hist: list = [("planner", plan)]
+        deps, depth, cands, ver = [pid], 1, [], None
+        for it in range(n):
+            base = f"You are executor branch {{}} of {k}: carry out part {{}} of the plan."
+            notes = [base.format(i + 1, i + 1) + ("\n\n" + REVISE_NOTE if it else "") for i in range(k)]
+            with ThreadPoolExecutor(k) as ex:
+                futs = [ex.submit(self.call, f"executor_it{it + 1}_{i}", "executor", tasks[i], list(hist), notes[i],
+                                  e_out[it * k + i], list(deps), depth, i, it + 1) for i in range(k)]
+                res = [f.result() for f in futs]
+            cands = [x for _, x in res]
+            hist.append(("executor", cands))
+            vid, ver = self.call(f"verifier_it{it + 1}", "verifier", self.task, list(hist), None, v_out[it],
+                                 [r for r, _ in res], depth + 1, None, it + 1)
+            hist.append(("verifier", ver))
+            deps, depth = [vid], depth + 2
+        return {"planner": plan, "executor": cands, "verifier": ver, "history": hist}
 
     # ---- per-workflow summary --------------------------------------------------------------------------------
     def summary(self, t0: float, t1: float) -> dict:

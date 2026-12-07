@@ -1,6 +1,6 @@
 # E1.6 Experimental Protocol
 
-Status: **proposed; frozen only on P0 approval.** The work points marked "pilot-gated" are fixed at G-E1.6-P1 by the rules below, before any B01 data exists.
+Status: **approved by the owner 2026-12-07 (full core matrix, no trims; B05 conditional; T4 exploratory pilot), amended before any data by T16-D08–D11.** The work points marked "pilot-gated" are fixed at G-E1.6-P1 by the rules below, before any B01 data exists.
 
 ## 1. Setup
 
@@ -28,8 +28,8 @@ Status: **proposed; frozen only on P0 approval.** The work points marked "pilot-
 
 | Point | Docs | (P, E, V) workflow totals | Role |
 |---|---|---|---|
-| **D-heavy** | 1,200 words | (128, 1024, 64) | B01, B02, B04: executor decode ≈ 84% of output |
-| **D-light** | 1,200 words | (128, 256, 64) | B02: executor ≈ 57% of output |
+| **D-heavy** | 800 words (T16-D11) | (128, 1024, 64) | B01, B02, B04: executor decode ≈ 84% of output |
+| **D-light** | 800 words | (128, 256, 64) | B02: executor ≈ 57% of output |
 | **Loop** | 600 words | per round (128 planner, E 256, V 64), unmatched | B03 |
 
 **Pilot-gated rules for G-E1.6-P1:**
@@ -43,15 +43,16 @@ Seeds: pilot 900–901; main 911–913, three runs per condition. One run = 20 w
 
 | Block | Question | Conditions (topology label, layout P3 unless noted) | Runs |
 |---|---|---|---|
-| **B00** validation + pilot | instrumentation, sizing | see §6 | 17 short |
+| **B00** validation + pilot | instrumentation, sizing, quality protocol | see §6 | 19 short |
+| **X01** T4 hybrid pilot (exploratory) | does parallel + verify/revise behave as a composition of T2 and T3? | D-heavy, seed 902, 10 workflows: T1, T2k4, T3n2, T4k2n2, T4k4n2, T4k2n2 under P0 | 6 short |
 | **B01** matched comparison | RQ1, RQ4 | D-heavy: T1, T2k2, T2k4, T3n2, T3n3 | 5 × 3 = 15 |
 | **B02** fan-out scaling | RQ1, RQ2 | D-heavy: T2k8 (k = 1, 2, 4 come from B01); D-light: T1, T2k2, T2k4, T2k8 | 5 × 3 = 15 |
 | **B03** loop scaling | RQ3 | Loop point, unmatched: n ∈ {1, 2, 3} × layout {P0, P3} | 6 × 3 = 18 |
 | **B04** context sharing | RQ5, RQ3 | D-heavy: T2k4 partition (P3), T2k4 shared P0, T2k4 shared P2, T3n2 P0, T3n2 P2 (P3 shared comes from B01) | 5 × 3 = 15 |
 | **B05** natural (conditional) | RQ1–RQ5 under realistic use; quality | 120 real tasks: T1, T2k4 redundant (executors T = 0.7, seeds 1–4), T3n2; one run each at seed 911 | 3 long |
-| T4 hybrid | — | not included. Proposed only if B01–B03 show that the parallel and loop effects interact in ways a composition would clarify | 0 |
+| T4 hybrid | — | **exploratory only** (X01; owner 2026-12-07). Never pooled with, or added to, the confirmatory matrix | — |
 
-Total: core 63 runs (B01–B04), pilot 17 runs, conditional 3.
+Total: core 63 runs (B01–B04), pilot 19 runs (B00) + 6 exploratory (X01), conditional 3 (B05).
 
 **Order.** Within a block, conditions are interleaved per seed (seed-major, condition order rotated by seed), so drift does not line up with a condition.
 
@@ -70,12 +71,50 @@ The unit is the **run**, n = 3. Paired by seed: the same tasks across topologies
 
 Quality (B05) is descriptive: accuracy per topology, McNemar against T1, and verifier effect (E1 categories). With n = 120, differences below about 10 points are not detectable (E1 power note). No quality claim is primary.
 
-## 6. B00: validation and pilot (17 runs, ≈ 45 min GPU)
+## 5a. Separating topology from computational demand (T16-D09)
+
+"Matched work" in B01–B04 means **matched output tokens and identical documents**. It is not fully matched computation:
+- calls, input tokens and prefill differ by topology;
+- cached tokens differ by topology and layout.
+
+Every comparison therefore reports, per topology:
+- input, uncached-prefill, cached and output tokens;
+- calls;
+- depth;
+- critical path;
+- orchestration time.
+
+It also applies a frozen **per-request cost model**, fitted in B00 on pilot requests that ran alone: e2e = a + b · uncached prefill + c · output.
+
+- **serial_equiv** = Σ over a workflow's requests of the model cost: the time its computational demand would take executed one call at a time.
+- **demand ratio** = serial_equiv(topology) / serial_equiv(T1): the effect of *how much work* the topology creates.
+- **structure ratio** = wall / serial_equiv: the effect of *how the work is arranged* (overlap, batching, barriers).
+
+The wall ratio vs T1 equals the demand ratio × the structure ratio (relative to T1's). A topology effect is claimed only for the structure ratio. A latency change that comes with a demand ratio ≠ 1 is reported as a demand effect.
+
+The model is valid only if its fit on isolated requests has R² ≥ 0.9 (B00 check V-cost); otherwise the decomposition is reported as unavailable.
+
+## 5b. Quality protocol (B05; T16-D10)
+
+- **Final answer** (`src/e16/answers.py`, no gold access): MAFB's rule on the last round.
+  - accept → the candidate;
+  - revise → the verifier's answer;
+  - reject → no answer.
+  - With k candidates, accept takes the verdict's own answer if present, else the majority of the normalised candidate answers (ties → lowest branch).
+- **Scoring:** E1's unchanged evaluator (math numeric EM; QA SQuAD EM and F1), run locally only. Gold answers are never synced to the GPU node.
+- **Validity gate** (B00 natural pilot), for every pilot topology:
+  - extractable final answers ≥ 0.90;
+  - verifier JSON parsed ≥ 0.95.
+
+  If this fails, B05 is not frozen and not run; the other blocks continue.
+
+## 6. B00: validation and pilot (19 runs, ≈ 45 min GPU)
 
 | # | Run | Checks |
 |---|---|---|
 | V1–V4 | T1, T2k4, T2k4 partition, T3n2 at D-heavy, 3 workflows, seed 900 | ledger graph = spec (calls, depends_on, depth); output tokens exact; cached_tokens present; gpu.csv at ≈ 100 ms; poller at ≈ 0.25 s; resets succeed; branches really overlap (peak in-flight = k) |
-| V5–V6 | T1 D-heavy, 3 workflows, with samplers off vs on | sampler overhead on wall < 2% |
+| V5–V6 | T1 D-heavy, 5 workflows, with samplers off vs on | sampler overhead on wall < 2% |
+| V7a–b | T3n3 unmatched, Loop point, P3 and P0, 3 workflows | the worst B03 prompts run; P3 append-only reuse (check V-cache) |
 | P1–P6 | D-heavy: T1, T2k2, T2k4, T2k8, T3n2, T3n3; 10 workflows; seed 901 | effect sizes and spread; the §3 rules; KV peak; k = 8 health |
 | P7–P8 | D-light: T1, T2k4; 10 workflows | the decode-light contrast exists |
 | P9–P11 | natural: T1, T2k4 redundant, T3n2 on 10 real tasks (5 math, 5 QA) | natural token lengths and durations to size B05; JSON validity; loop revision behaviour |

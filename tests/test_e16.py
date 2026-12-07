@@ -44,13 +44,14 @@ def test_split_and_partition_preserve_totals():
 
 @pytest.mark.parametrize("spec", [Spec("T1", out=OUT), Spec("T2", k=2, out=OUT), Spec("T2", k=4, out=OUT),
                                   Spec("T2", k=8, out=OUT), Spec("T2", k=4, context="partition", out=OUT),
-                                  Spec("T3", n=2, out=OUT), Spec("T3", n=3, out=OUT)])
+                                  Spec("T3", n=2, out=OUT), Spec("T3", n=3, out=OUT),
+                                  Spec("T4", k=2, n=2, out=OUT), Spec("T4", k=4, n=2, out=OUT)])
 def test_matched_work_output_totals(tmp_path, spec):
     ctx = Ctx(MockClient(), tmp_path)
     w = run_sequence(ctx, spec, [_task(s) for s in range(3)])
     assert all(x["output_tokens"] == sum(OUT) for x in w)
     led = [json.loads(x) for x in (tmp_path / "request_ledger.jsonl").read_text().splitlines()]
-    calls = {"T1": 3, "T2": 2 + spec.k, "T3": 1 + 2 * spec.n}[spec.topology]
+    calls = {"T1": 3, "T2": 2 + spec.k, "T3": 1 + 2 * spec.n, "T4": 1 + spec.n * (spec.k + 1)}[spec.topology]
     assert len(led) == 3 * calls and all(r["fixed_output"] and not r["json_schema"] for r in led)
 
 
@@ -115,10 +116,54 @@ def test_redundant_mode_samples_with_distinct_seeds(tmp_path):
     assert all(r["temperature"] == 0.7 and r["json_schema"] and r["max_tokens"] == 768 for r in ex)
 
 
+def test_hybrid_rounds_depend_on_previous_verdict(tmp_path):
+    wf = Workflow(Ctx(MockClient(), tmp_path), Spec("T4", k=2, n=2, out=OUT), _task(), {})
+    res = wf.run()
+    led = {x["node"]: x for x in wf.nodes}
+    v1 = led["verifier_it1"]["request_id"]
+    assert all(led[f"executor_it2_{i}"]["depends_on"] == [v1] for i in range(2))
+    assert sorted(led["verifier_it1"]["depends_on"]) == sorted(led[f"executor_it1_{i}"]["request_id"] for i in range(2))
+    assert res["depth"] == 5 and res["n_calls"] == 7
+
+
 def test_spec_validation_and_labels():
     assert Spec("T2", k=4, context="partition").label() == "T2k4p"
     assert Spec("T3", n=2, matched=False).label() == "T3n2u"
+    assert Spec("T4", k=2, n=2).label() == "T4k2n2"
+    with pytest.raises(AssertionError):
+        Spec("T4", k=1, n=2)
     with pytest.raises(AssertionError):
         Spec("T1", k=2)
     with pytest.raises(AssertionError):
         Spec("T2", n=2)
+
+
+def test_final_answer_rules():
+    from e16.answers import final_answer
+
+    cand = lambda a: json.dumps({"reasoning": "r", "intermediate": [], "answer": a})
+    ver = lambda d, a=None: json.dumps({"rationale": "x", "decision": d, "answer": a})
+    assert final_answer({"planner": "{}", "executor": cand("7"), "verifier": ver("accept")}) == ("7", "completed")
+    assert final_answer({"executor": cand("7"), "verifier": ver("revise", "8")}) == ("8", "completed")
+    assert final_answer({"executor": cand("7"), "verifier": ver("reject")})[1] == "rejected"
+    assert final_answer({"executor": cand("7"), "verifier": "not json"})[1] == "invalid_output"
+    # T2: accept without a verdict answer -> majority of candidates, ties -> lowest branch
+    t2 = {f"executor_{i}": cand(a) for i, a in enumerate(["5", "6", "6", "5"])} | {"verifier": ver("accept")}
+    assert final_answer(t2) == ("5", "completed")
+    t2["executor_1"] = cand("5")
+    assert final_answer(t2) == ("5", "completed")
+    assert final_answer({**t2, "verifier": ver("accept", "9")}) == ("9", "completed")
+    # T3 / T4: only the last round counts
+    t3 = {"executor_it1": cand("1"), "verifier_it1": ver("revise", "2"), "executor_it2": cand("3"),
+          "verifier_it2": ver("accept")}
+    assert final_answer(t3) == ("3", "completed")
+    t4 = {"executor_it1_0": cand("1"), "executor_it1_1": cand("1"), "verifier_it1": ver("accept"),
+          "executor_it2_0": cand("4"), "executor_it2_1": cand("2"), "verifier_it2": ver("accept")}
+    assert final_answer(t4) == ("4", "completed")
+
+
+def test_e16_code_never_reads_gold_answers():
+    import pathlib
+
+    for p in pathlib.Path("src/e16").glob("*.py"):
+        assert "references" not in p.read_text(), p
