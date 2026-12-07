@@ -87,3 +87,21 @@
 {"name": "B03_loop_T1_P0_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.761, "wall_s": 214.31} 
 {"name": "B03_loop_T1_P3_s913", "label": "T1", "n": 20, "failed": 0, "median_wall_s": 9.365, "wall_s": 206.44} 
 2026-12-07 13:49:45 ET done B03
+2026-12-07 13:50:23 ET start B04 (S-orig)
+{"manifest": "B04", "server": "S-orig", "runs": 15, "pending": 15}
+{"name": "B04_heavy_T2k4p_P3_s911", "label": "T2k4p", "n": 20, "failed": 0, "median_wall_s": 10.319, "wall_s": 225.36} 
+{"name": "B04_heavy_T2k4_P0_s911", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 10.237, "wall_s": 223.63} 
+{"name": "B04_heavy_T2k4_P2_s911", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 9.761, "wall_s": 214.35} 
+{"name": "B04_heavy_T3n2_P0_s911", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.684, "wall_s": 532.04} 
+{"name": "B04_heavy_T3n2_P2_s911", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.163, "wall_s": 521.73} 
+{"name": "B04_heavy_T2k4_P0_s912", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 10.235, "wall_s": 223.69} 
+{"name": "B04_heavy_T2k4_P2_s912", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 9.755, "wall_s": 214.14} 
+{"name": "B04_heavy_T3n2_P0_s912", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.684, "wall_s": 532.06} 
+{"name": "B04_heavy_T3n2_P2_s912", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.166, "wall_s": 521.81} 
+{"name": "B04_heavy_T2k4p_P3_s912", "label": "T2k4p", "n": 20, "failed": 0, "median_wall_s": 10.319, "wall_s": 225.41} 
+{"name": "B04_heavy_T2k4_P2_s913", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 9.782, "wall_s": 214.61} 
+{"name": "B04_heavy_T3n2_P0_s913", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.689, "wall_s": 532.27} 
+{"name": "B04_heavy_T3n2_P2_s913", "label": "T3n2", "n": 20, "failed": 0, "median_wall_s": 25.157, "wall_s": 521.71} 
+{"name": "B04_heavy_T2k4p_P3_s913", "label": "T2k4p", "n": 20, "failed": 0, "median_wall_s": 10.315, "wall_s": 225.32} 
+{"name": "B04_heavy_T2k4_P0_s913", "label": "T2k4", "n": 20, "failed": 0, "median_wall_s": 10.247, "wall_s": 223.71} 
+2026-12-07 15:16:40 ET done B04
