@@ -2,7 +2,7 @@
 
 Platform 3, `multiagent-runtime`. Written 2026-12-07 (CPU only).
 
-**Status: proposed, awaiting approval at G-E1.8-P0.** On approval, this protocol is frozen in a commit before any GPU data. Its decision rules may not change after data. Literature: `e1_8_context_literature_review.md`.
+**Status: approved by the owner on 2026-12-07 with changes (Amendment 1, §11), and frozen in the commit that adds this line, before any GPU data.** Where §3, §4, §7 or §9 conflict with Amendment 1, the amendment governs. Decision rules may not change after data. Literature: `e1_8_context_literature_review.md`.
 
 ## 1. Questions and hypotheses (all unverified)
 
@@ -168,3 +168,79 @@ If V-cache or V-recon fails, cache effects cannot be measured reliably. **Stop a
 - E1–E1.7 data and protocols are not modified.
 - The user's uncommitted `.gitignore` and raw traces are untouched; only this phase's files are committed.
 - No E1.5s P2, multi-session E1.7, E2, AWS or Bedrock.
+
+## 11. Amendment 1: owner's approval conditions (2026-12-07, before any GPU data)
+
+### 11.1 New strong baseline: A2, optimized full history
+
+- **What A2 is.** A2 keeps the **complete** interaction history (every executor, verifier and planner output, in order), append-only, with the same never-compressed prefix as A. The only difference from A: a role's full MAFB template is sent the **first** time that role appears in the context. Later turns of the same role carry the reference line `[Executor turn: follow the same Executor instructions and output format given earlier in this conversation.]` (or Verifier), plus the call's own note.
+- **Implementation.** `src/e18c/context.py` (`compact=True`).
+- **Tests** (`tests/test_e18c.py`):
+  - A reproduces E1.6's P3 messages exactly.
+  - A2 keeps every output turn and the identical prefix.
+  - A2 sends each full template once.
+  - A2 is append-only.
+- **No compression.** A2 removes no history content.
+
+### 11.2 Compression strategies are built on A2's layout
+
+B1, C2, D80 and D60 use the compact instructions of A2. When the first occurrence of a role has been windowed out or summarized away, the next turn of that role gets the full template again, so role semantics are kept.
+
+**Attribution:**
+
+| Contrast | What it measures |
+|---|---|
+| **A2 vs A** | The effect of removing repeated instructions (*not* compression) |
+| **S vs A2** | The effect of compression or windowing alone (primary for every compression claim) |
+| **S vs A** | The combined effect (reported, never attributed to compression) |
+
+### 11.3 Revised matrix (replaces §4's table)
+
+| Regime | Cell | Rounds n | Growth (P, E, V per round) | Strategies | Reps | Workflows |
+|---|---|---|---|---|---|---|
+| Controlled | loop_hi | 2, 4, 8 | (128, 256, 64) | A, A2, B1, C2, D80 | 3 seeds (1811–1813) | 45 |
+| Controlled | loop_lo | 8 | (128, 64, 32) | A, A2, C2, D80, D60 | 3 | 15 |
+| Controlled | hyb_hi (T4, k = 2, E split) | 4 | (128, 256, 64) | A, A2, C2 | 2 seeds | 6 |
+| **Natural** | nat_loop | **8** | natural (cap 768; JSON schemas) | A, A2, B1, C2, D80 | 24 tasks (first 12 GSM8K, first 12 HotpotQA) | 120 |
+
+**Reductions for budget** (lower priority):
+- natural n = 4 dropped; n = 8 is the owner's priority;
+- loop_lo only at n = 8;
+- B1 and D80 dropped from the hybrid;
+- the hybrid uses 2 seeds.
+
+**Other rules:**
+- **Natural max_tokens** is min(768, 4,096 − prompt). A workflow overflows when fewer than 64 tokens are left, or when a fixed-output call would not fit. Every call is checked with `/tokenize` before it is sent, for every strategy; that time is inside e2e.
+- **Retention probe** in **both** regimes (untimed, after the workflow):
+  - round 1's executor note plants `Reference code for this task: KX-####. Keep it; later rounds may need it.`;
+  - the probe asks for the code with the context a next round would get;
+  - exact match counts as retained;
+  - a probe that cannot fit counts as not retained.
+- **Natural answers:** the E1.6 final-answer rule on the last completed round's verifier and executor. A workflow that overflows before completing round n is scored on its last completed round **and** flagged incomplete. Accuracy is reported both ways: overflow = wrong, and last-round answer.
+
+### 11.4 Revised decision rules (replace §7's outcome table; unit, contrast and statistics unchanged)
+
+| Outcome | Rule |
+|---|---|
+| **Efficiency GO (compression)** | Some S ∈ {B1, C2, D80, D60} in some controlled cell where **A2** completes: median Δe2e vs **A2** ≤ −5% with all seeds < 0; retention ≥ A2's − 10 points in that cell; natural accuracy (overflow = wrong) ≥ A2's − 5 points |
+| **Capacity GO (compression)** | Natural regime, n = 8: **A2** completes < 90% of tasks while some S completes ≥ 98%, **and** S's accuracy (overflow = wrong) ≥ A2's + 5 points |
+| **Reported, never attributed to compression** | A2 vs A on e2e, computed tokens, completion, retention and accuracy (the template effect). The same rules applied against **A** are reported too, so a capacity gain against A that disappears against A2 is visible |
+| **H4** | D80 or D60 beats C2 if, in ≥ 2 of the comparable cells, its median e2e is lower by ≥ 2% with retention not lower |
+| **NO-GO** | Neither compression GO holds. Close the direction and record the negative result, including the template effect as a separate finding |
+
+### 11.5 Revised budget and prediction
+
+| Run | Workflows | Estimate |
+|---|---|---|
+| V01: controlled loop_hi n = 4 (5 strategies) + n = 8 (A, A2) + natural 2 tasks × 5 strategies | 17 | ≈ 8 min |
+| Controlled main | 66 | ≈ 34 min |
+| Natural main | 120 | ≈ 51 min |
+| **Total** | **≈ 203** | **≈ 1.55 GPU-h** |
+
+- The 1.9 h stop rule (§9) stands. Validation **V-len** now also records A's and A2's overflow round at n = 8.
+
+**Prediction added for A2 (before data):**
+- A2 cuts growth from about 760 to about 380 tokens per round (high growth) and from about 540 to about 160 (low growth).
+- A2 should therefore complete low growth at n = 8 and the natural tasks mostly, and sit close to the limit at high growth, n = 8.
+- Latency: A2 ≈ A within about 1–2%, because the removed template tokens were cached.
+- Compression's capacity advantage over **A2** is therefore predicted to be small or absent.
