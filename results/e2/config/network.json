@@ -1,0 +1,10 @@
+{
+ "measured_et": "2026-12-08 07:48:35-07:49:41",
+ "link": "dedicated wired 10.10.10.0/24, 1 Gbps switch (enp3s0 on node-1, enp12s0 on node-2, both 1000 Mb/s)",
+ "method": "1 GiB random file over HTTP (python3 http.server bound to the wired address, curl), single TCP stream, 3 transfers per direction; ping 100 packets at 50 ms",
+ "node1_from_node2": {"bytes_per_s": [117633854, 117683053, 117683968], "seconds": [9.128, 9.124, 9.124],
+                      "mbit_per_s_median": 941.5, "rtt_ms_min_avg_max_mdev": [0.109, 0.383, 0.674, 0.154]},
+ "node2_from_node1": {"bytes_per_s": [117492932, 117653252, 117655960], "seconds": [9.139, 9.126, 9.126],
+                      "mbit_per_s_median": 941.2, "rtt_ms_min_avg_max_mdev": [0.115, 0.415, 0.913, 0.252]},
+ "e3_note": "Qwen2.5-7B fp16 KV = 57,344 B/token. At 117.6 MB/s one direction moves ~2,050 tokens of KV per second (~0.49 ms/token), vs recompute prefill ~0.18 ms/token on the RTX 3090 (E1.6). On this 1 GbE link KV transfer is ~2.7x slower than recomputation; it would need >= ~2.7x more bandwidth to break even (before protocol overheads)."
+}

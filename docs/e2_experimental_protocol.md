@@ -219,3 +219,64 @@ Any failure stops E2 for an owner decision. V01 data are not pooled into M1–M6
 - **Energy resolution.** The nvidia-smi ≈ 1 s averaging window makes per-workflow energy coarse for short workflows. It is reported per cell.
 - **Synthetic outputs** in M1–M5. Quality is only measured in M6, which has 24 tasks: differences under about 25 points are undetectable (as in E1.8).
 - **Static placements only.** Nothing here tests runtime rebalancing, work stealing or migration.
+
+---
+
+## 12. Amendment 1 (owner approval at G-E2-P0, 2026-12-08)
+
+Written 2026-12-08 07:38 ET, before any E2 GPU request. It takes effect at the freeze commit, which is made after V01 and before M1. Sections 1–11 are kept as proposed. Where this amendment differs, it governs.
+
+### 12.1 Owner decisions
+
+| # | Decision |
+|---|---|
+| D1 | **Option H-A.** gpu-node-2 runs vLLM 0.17.1 in a **separate** conda env, `e2vllm0171`, built from node-1's exact `pip freeze` (176 packages, python 3.11.15). It uses node-1's launch: `--dtype float16 --max-model-len 4096 --gpu-memory-utilization 0.80 --enable-prefix-caching --enable-prompt-tokens-details`, `VLLM_SERVER_DEV_MODE=1`, and block size 16 and chunked prefill 2,048 by default. The owner's `vllm` (0.34.0) and `vllm0171` envs are not modified |
+| D2 | The gpu-node-2 server may be stopped and restarted for E2, then restored with the owner's exact launch command. gpu-node-1 is neither modified nor restarted |
+| D3 | The **full** matrix (§5) is approved, including M6, M5 warm-both, M2 L = 256 and the k16 cell |
+| D4 | Benchmark cap: **3.0 h wall and 6.0 reserved GPU-h**, covering V01 and M1–M6. Environment preparation (P2) is timed and reported **separately** |
+| D5 | All E2 traffic uses the wired 10.10.10.x network. **Round-trip time and achieved TCP bandwidth** between the nodes are measured and recorded (V01 plus a bandwidth test), as input for a possible later E3 on KV transfer |
+| D6 | A2 context and native APC are the default configuration |
+| D7 | The dynamic-placement gate is amended (§12.2) |
+| D8 | Analytical predictions are hypotheses. V01 re-measures s(b) on both GPUs, and the predictions are recalibrated before the freeze (§12.3) |
+| D9 | Infrastructure alignment and V01 complete before the matrix. The amended protocol is frozen before confirmatory data |
+| D10 | Stop at the E2 baseline evaluation gate. No dynamic scheduling, no E3 |
+
+### 12.2 Amended §9: dynamic-placement gate
+
+The energy veto (§9 criterion 3) is **removed**. Each cell is evaluated on four separate axes, and none vetoes another:
+
+| Axis | Measure per cell and placement |
+|---|---|
+| (a) Latency | Median and p90 workflow wall; paired ratio vs B1-G1 with a bootstrap CI (§8) |
+| (b) Resource efficiency | Busy GPU-seconds, active board energy and total board energy (both boards, idle included) per workflow; redundant prefill tokens |
+| (c) SLO attainment | Share of workflows with wall ≤ SLO, for **SLO-tight = 0.90 ×** and **SLO-base = 1.00 ×** the cell's B1-G1 median wall. Thresholds are fixed per cell from B1-G1 data |
+| (d) Latency–energy Pareto | The set of placements not dominated on (median wall, median active energy per workflow), plus the marginal cost in joules per second saved for any placement faster than B1-G1 |
+
+**GO for a future dynamic-placement study** needs both:
+1. **Opportunity:** at least one cell where a multi-GPU placement gives a **meaningful latency improvement** (median wall ratio ≤ 0.90 with CI upper < 0.95, **or** SLO-tight attainment higher by ≥ 25 percentage points), **and** at least one cell where co-location is preferred. The best placement must depend on the workload.
+2. **Headroom:** the frozen static cost-model selector (§9.2) captures < 90% of the oracle latency gain.
+
+**Outcomes:**
+- If (1) holds but (2) fails: **NO-GO for a dynamic mechanism**, and the static selector rule is recommended instead.
+- If (1) fails: **NO-GO**.
+
+Energy and GPU-second costs are reported alongside every verdict as the price of the latency gain. A latency gain that costs more energy is **not** rejected for that reason.
+
+### 12.3 Revalidated predictions (D8)
+
+V01 measures s(b) for b ∈ {1, 2, 4, 8, 16} and prefill ms/token on **both** GPUs. Before the freeze, the planning model's s(b) table is replaced by the V01 values; s(16) was an assumption until then. The model is rerun and saved as `results/e2/planning/budget_model_v01.json`. The P0 predictions (`budget_model.json`) are kept unchanged, so both prediction sets are reported against the data.
+
+**The "maximum benefit of splitting parallel decode" bound,** s(k)/s(k/2) − 1, is itself treated as a hypothesis. The M1 T2 cells test it directly by comparing a stage's executor-phase duration under B1-G1 (k branches on one GPU) with B3 (k/2 per GPU). The bound is reported as measured. If B3 shortens the executor phase by more than the V01 bound plus 2 points in any T2 cell, the bound is reported as refuted.
+
+The H1–H8 thresholds and rules (§4) are unchanged.
+
+### 12.4 Implementation clarifications (fixed before data)
+
+- **Shared-prefix length** is set by synthetic document words, calibrated with `/tokenize` on node-1. 200 / 800 / 1,600 words give 287 / 1,034 / 2,043 tokens of documents, which are L short / medium / long. Map-reduce slices are 2,000 words, about 2,526 tokens.
+- **Warm conditions:** after both resets, the planner's exact prompt (system + shared documents + planner template) is prefilled with `max_tokens = 1` on the warm GPU(s). This is untimed and recorded in the workflow row.
+- **Resets:** **both** GPUs are reset before every workflow, under every placement, B1 included. The counter snapshots for both GPUs are taken after the warm-up and immediately before and after the workflow.
+- **T4:** the verifier budget is V = 64 **per round**, not split.
+- **Map-reduce:** each mapper's slice is in its private note. The reducer (verifier) sees the plan plus the k summaries, never the slices.
+- **M6 decomposition:** every executor sees the same shared context, which stays cacheable, and is assigned a different contiguous **evidence partition** (document indices) in its private note, "carry out part i of the plan". Outputs are MAFB JSON with max_tokens = min(768, 4,096 − prompt).
+- **Orchestrator:** runs on gpu-node-1 and addresses GPU 1 as `http://10.10.10.1:8000` (same host) and GPU 2 as `http://10.10.10.2:8000`. GPU 1 is sampled by node-1's nvidia-smi (100 ms). GPU 2 is sampled by an nvidia-smi on node-2, started per block by the driver. `/metrics` is polled on both every 0.25 s.
+- **Runs:** one run = one cell × one seed: 6 tasks × the cell's placements, in a rotated order per task. M6 is split into two runs of 12 tasks.
