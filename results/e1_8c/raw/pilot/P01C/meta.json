@@ -1,0 +1,22 @@
+{
+ "args": {
+  "gap": 0.3,
+  "max_tasks": 24,
+  "mock": false,
+  "name": "P01C",
+  "plan": "main",
+  "regime": "controlled",
+  "seed": 1800,
+  "stage": "pilot"
+ },
+ "client_host": "gpu-node-1 (localhost)",
+ "end_et": "2026-12-07T21:22:27-05:00",
+ "errors": 0,
+ "git": "cfd32cd",
+ "name": "P01C",
+ "plan": "main",
+ "regime": "controlled",
+ "stage": "pilot",
+ "start_et": "2026-12-07T20:50:52-05:00",
+ "wall_s": 1894.6
+}
