@@ -17,7 +17,9 @@ Platform 3 has its own experiment numbering (E1, E2, …), research questions, p
 | E1.5 | KV-capacity cliff, retention, admission control and observability | **complete**, G-E1.5 PASS (2026-12-05) | `docs/e1_5/final_report.md` | `src/e15`, `docs/e1_5/`, `configs/e1_5/`, `results/e1_5/` |
 | E1.5s | Token-budget generalization across workload shapes (formerly named "E1.6") | **closed at G-E1.5s-P1** (2026-12-07). P1 complete; **P2 deferred by the research owner** (not completed, not failed) | `docs/e1_5s/final_report.md` | `src/e15s`, `docs/e1_5s/`, `configs/e1_5s/`, `results/e1_5s/` |
 | E1.6 | Single-GPU, single-session multi-agent workflow topology characterization | **complete** (2026-12-07, T16-D14) | `docs/e1_6/final_report.md` | `src/e16`, `docs/e1_6/`, `configs/e1_6/`, `results/e1_6/` |
-| E2 (multi-GPU) and any later phase | — | **not authorized**; each needs separate authorization | — | — |
+| E1.7-Prefix | Topology-aware shared prefix scheduling pilot | **closed, NO-GO** (2026-12-07; accepted by owner 2026-12-08) | `docs/e1_7_prefix_pilot_report.md` | `docs/e1_7_prefix_*`, `results/e1_7p/` |
+| E1.8-Context | Cache-aware context management pilot | **closed, NO-GO for compression**; A2 adopted as context baseline (2026-12-07; accepted 2026-12-08) | `docs/e1_8_context_pilot_report.md` | `src/e18c`, `docs/e1_8_context_*`, `results/e1_8c/` |
+| E2 | Multi-GPU (two replicas), single-session multi-agent placement | **E2-P0 complete, stopped at G-E2-P0** (2026-12-08); GPU work not yet approved | `docs/e2_experimental_protocol.md` | `docs/e2_*`, `scripts/e2_*`, `results/e2/` |
 
 Naming note: the name "E1.6" was reused. Decision IDs `E16-Dxx` and commits prefixed `E1.6:` before a79385a belong to E1.5s. The topology study uses `T16-Dxx` and the commit prefix `E1.6 (topology):`. See `docs/e1_5s/naming.md`.
 
@@ -50,7 +52,7 @@ gpu-node-1 is shared hardware. GPU work starts only when no external workload oc
 ## Rules
 
 - Work is committed locally. The repository has a GitHub remote (`origin`); it is pushed only when the owner explicitly asks (last push: `013f4cc`, 2026-12-07).
-- Each phase runs only within its written approval. E2 and any new phase need separate authorization. No AWS or Bedrock calls.
+- Each phase runs only within its written approval. E2 GPU work and any new phase need separate authorization. No AWS or Bedrock calls.
 - `data/` and raw traces with task text are git-ignored. Endpoint URLs come from the environment or the git-ignored `.env` and are never committed.
 
 ## Commands

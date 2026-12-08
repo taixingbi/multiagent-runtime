@@ -1,0 +1,136 @@
+######## gpu-node-1
+== host
+gpu-node-1
+7.0.0-42-generic
+20
+               total        used        free      shared  buff/cache   available
+Mem:              31           6           2           0          23          25
+2026-12-08 07:11:50 EST
+== gpu
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], power.limit [W], driver_version, pci.bus_id, pcie.link.gen.current, pcie.link.width.current
+0, NVIDIA GeForce RTX 3090, 24576 MiB, 20207 MiB, 0 %, 350.00 W, 595.71.05, 00000000:01:00.0, 1, 16
+pid, used_gpu_memory [MiB]
+171359, 20184 MiB
+	[4mGPU0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	0-19	0		N/A
+
+Legend:
+
+== vllm procs
+PID 171187: bash -c source ~/miniconda3/etc/profile.d/conda.sh && conda activate vllm && setsid nohup env CUDA_VISIBLE_DEVICES=0 VLLM_SERVER_DEV_MODE=1 /home/tb/miniconda3/envs/vllm/bin/vllm serve Qwen/Qwen2.5-7B-Instruct --host 0.0.0.0 --port 8000 --dtype float16 --max-model-len 4096 --gpu-memory-utilization 0.80 --enable-prefix-caching --enable-prompt-tokens-details >> ~/vllm.log 2>&1 < /dev/null & echo sta
+  start: Mon Dec  7 07:21:01 2026
+PID 171246: /home/tb/miniconda3/envs/vllm/bin/python3.11 /home/tb/miniconda3/envs/vllm/bin/vllm serve Qwen/Qwen2.5-7B-Instruct --host 0.0.0.0 --port 8000 --dtype float16 --max-model-len 4096 --gpu-memory-utilization 0.80 --enable-prefix-caching --enable-prompt-tokens-details 
+  start: Mon Dec  7 07:21:01 2026
+CUDA_VISIBLE_DEVICES=0
+VLLM_SERVER_DEV_MODE=1
+== listen
+LISTEN 0      2048         0.0.0.0:8000       0.0.0.0:*    users:(("vllm",pid=171246,fd=26))           
+== versions
+0.17.1 2.10.0+cu128 4.57.6
+== model snapshot
+a09a35458c702b33eeacc393d103063234e8bc28
+a09a35458c702b33eeacc393d103063234e8bc28
+c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539  tokenizer.json
+5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583  tokenizer_config.json
+7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c  config.json
+3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f  generation_config.json
+624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028  model.safetensors.index.json
+total 24
+drwxrwxr-x 2 tb hunter 4096 Mar  8  2026 .
+drwxrwxr-x 3 tb hunter 4096 Mar  8  2026 ..
+lrwxrwxrwx 1 tb hunter   52 Mar  8  2026 config.json -> ../../blobs/0178295f88afc3c7f279ed284f961f8c1be00654
+lrwxrwxrwx 1 tb hunter   52 Mar  8  2026 generation_config.json -> ../../blobs/0eb3c536657dcd12626e09eca4b6198c0cbcde1e
+lrwxrwxrwx 1 tb hunter   52 Mar  8  2026 merges.txt -> ../../blobs/20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0
+lrwxrwxrwx 1 tb hunter   76 Mar  8  2026 model-00001-of-00004.safetensors -> ../../blobs/a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7
+lrwxrwxrwx 1 tb hunter   76 Mar  8  2026 model-00002-of-00004.safetensors -> ../../blobs/f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185
+lrwxrwxrwx 1 tb hunter   76 Mar  8  2026 model-00003-of-00004.safetensors -> ../../blobs/8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5
+lrwxrwxrwx 1 tb hunter   76 Mar  8  2026 model-00004-of-00004.safetensors -> ../../blobs/1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd
+lrwxrwxrwx 1 tb hunter   52 Mar  8  2026 model.safetensors.index.json -> ../../blobs/14d037fdda5a1311dcc0275003a7a370d84114e6
+lrwxrwxrwx 1 tb hunter   52 Mar  8  2026 tokenizer_config.json -> ../../blobs/07bfe0640cb5a0037f9322287fbfc682806cf672
+lrwxrwxrwx 1 tb hunter   52 Mar  8  2026 tokenizer.json -> ../../blobs/443909a61d429dff23010e5bddd28ff530edda00
+lrwxrwxrwx 1 tb hunter   52 Mar  8  2026 vocab.json -> ../../blobs/4783fe10ac3adce15ac8f358ef5462739852c569
+== api
+{"object":"list","data":[{"id":"Qwen/Qwen2.5-7B-Instruct","object":"model","created":1796731911,"owned_by":"vllm","root":"Qwen/Qwen2.5-7B-Instruct","parent":null,"max_model_len":4096,"permission":[{"id":"modelperm-ba48906d38e8edff","object":"model_permission","created":1796731911,"allow_create_engine":false,"allow_sampling":true,"allow_logprobs":true,"allow_search_indices":false,"allow_view":true,"allow_fine_tuning":false,"organization":"*","group":null,"is_blocking":false}]}]}
+{"version":"0.17.1"}
+vllm:num_requests_running{engine="0",model_name="Qwen/Qwen2.5-7B-Instruct"} 0.0
+vllm:num_requests_waiting{engine="0",model_name="Qwen/Qwen2.5-7B-Instruct"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="Qwen/Qwen2.5-7B-Instruct"} 0.0
+vllm:prompt_tokens_total{engine="0",model_name="Qwen/Qwen2.5-7B-Instruct"} 2.7900275e+07
+vllm:cache_config_info{block_size="16",cache_dtype="auto",calculate_kv_scales="False",cpu_kvcache_space_bytes="None",cpu_offload_gb="0",cpu_offload_params="set()",enable_prefix_caching="True",engine="0",gpu_memory_utilization="0.8",is_attention_free="False",kv_cache_memory_bytes="None",kv_offloading_backend="native",kv_offloading_size="None",kv_sharing_fast_prefill="False",mamba_block_size="None",mamba_cache_dtype="auto",mamba_cache_mode="none",mamba_page_size_padded="None",mamba_ssm_cache_dtype="auto",num_cpu_blocks="None",num_gpu_blocks="4662",num_gpu_blocks_override="None",prefix_caching_hash_algo="sha256",sliding_window="None",swap_space="4.0"} 1.0
+== logs
+-rw-r--r-- 1 tb hunter     19010 Nov 21 06:00 /home/tb/vllm_8000.log
+-rw-r--r-- 1 tb hunter    242246 Dec  4 15:46 /home/tb/vllm_e1_20261204T151624.log
+-rw-r--r-- 1 tb hunter   7267203 Dec  4 23:40 /home/tb/vllm_e1_20261204T184115.log
+-rw-r--r-- 1 tb hunter    554069 Dec  5 00:05 /home/tb/vllm_e1_20261204T234034.log
+-rw-r--r-- 1 tb hunter    601021 Dec  5 00:31 /home/tb/vllm_e1_20261205T000522.log
+-rw-r--r-- 1 tb hunter   1053344 Dec  5 01:17 /home/tb/vllm_e1_20261205T003136.log
+-rw-r--r-- 1 tb hunter  23582343 Dec  5 11:38 /home/tb/vllm_e1_20261205T011731.log
+-rw-r--r-- 1 tb hunter  58260953 Dec  7 07:20 /home/tb/vllm_e1_20261205T172019.log
+-rw-r--r-- 1 tb hunter 184917016 Dec  8 07:11 /home/tb/vllm.log
+######## gpu-node-2
+== host
+gpu-node-2
+7.0.0-44-generic
+16
+               total        used        free      shared  buff/cache   available
+Mem:              30           4           8           0          17          26
+2026-12-08 07:11:52 EST
+== gpu
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], power.limit [W], driver_version, pci.bus_id, pcie.link.gen.current, pcie.link.width.current
+0, NVIDIA GeForce RTX 3090, 24576 MiB, 19803 MiB, 0 %, 350.00 W, 595.112.07, 00000000:01:00.0, 1, 16
+pid, used_gpu_memory [MiB]
+3260, 19780 MiB
+	[4mGPU0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	0-15	0		N/A
+
+Legend:
+
+== vllm procs
+PID 3174: bash -c source ~/miniconda3/etc/profile.d/conda.sh && conda activate vllm && cd ~ && nohup env CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 vllm serve Qwen/Qwen2.5-7B-Instruct --host 0.0.0.0 --port 8000 --dtype float16 --max-model-len 4096 --gpu-memory-utilization 0.85 > ~/vllm.log 2>&1 < /dev/null & sleep 2; pgrep -f "vllm serve Qwen" >/dev/null && echo launched 
+  start: Mon Dec  7 20:18:44 2026
+PID 3181: /home/tb/miniconda3/envs/vllm/bin/python /home/tb/miniconda3/envs/vllm/bin/vllm serve Qwen/Qwen2.5-7B-Instruct --host 0.0.0.0 --port 8000 --dtype float16 --max-model-len 4096 --gpu-memory-utilization 0.85 
+  start: Mon Dec  7 20:18:44 2026
+CUDA_VISIBLE_DEVICES=0
+== listen
+LISTEN 0      2048          0.0.0.0:8000       0.0.0.0:*    users:(("vllm",pid=3181,fd=24))           
+== versions
+0.34.0 2.14.0+cu130 5.22.2
+== model snapshot
+a09a35458c702b33eeacc393d103063234e8bc28
+a09a35458c702b33eeacc393d103063234e8bc28
+c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539  tokenizer.json
+5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583  tokenizer_config.json
+7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c  config.json
+3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f  generation_config.json
+624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028  model.safetensors.index.json
+total 24
+drwxrwxr-x 2 tb tb 4096 Nov 19 20:42 .
+drwxrwxr-x 3 tb tb 4096 May 29  2026 ..
+lrwxrwxrwx 1 tb tb   52 May 29  2026 config.json -> ../../blobs/0178295f88afc3c7f279ed284f961f8c1be00654
+lrwxrwxrwx 1 tb tb   52 Nov 19 20:42 generation_config.json -> ../../blobs/0eb3c536657dcd12626e09eca4b6198c0cbcde1e
+lrwxrwxrwx 1 tb tb   52 Nov 19 20:42 .gitattributes -> ../../blobs/a6344aac8c09253b3b630fb776ae94478aa0275b
+lrwxrwxrwx 1 tb tb   52 Nov 19 20:42 LICENSE -> ../../blobs/6634c8cc3133b3848ec74b9f275acaaa1ea618ab
+lrwxrwxrwx 1 tb tb   52 May 29  2026 merges.txt -> ../../blobs/20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0
+lrwxrwxrwx 1 tb tb   76 May 29  2026 model-00001-of-00004.safetensors -> ../../blobs/a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7
+lrwxrwxrwx 1 tb tb   76 May 29  2026 model-00002-of-00004.safetensors -> ../../blobs/f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185
+lrwxrwxrwx 1 tb tb   76 May 29  2026 model-00003-of-00004.safetensors -> ../../blobs/8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5
+lrwxrwxrwx 1 tb tb   76 May 29  2026 model-00004-of-00004.safetensors -> ../../blobs/1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd
+lrwxrwxrwx 1 tb tb   52 May 29  2026 model.safetensors.index.json -> ../../blobs/14d037fdda5a1311dcc0275003a7a370d84114e6
+lrwxrwxrwx 1 tb tb   52 Nov 19 20:42 README.md -> ../../blobs/4e9536cebaeb5cac673952ad5d0eeae469900f81
+lrwxrwxrwx 1 tb tb   52 May 29  2026 tokenizer_config.json -> ../../blobs/07bfe0640cb5a0037f9322287fbfc682806cf672
+lrwxrwxrwx 1 tb tb   52 May 29  2026 tokenizer.json -> ../../blobs/443909a61d429dff23010e5bddd28ff530edda00
+lrwxrwxrwx 1 tb tb   52 May 29  2026 vocab.json -> ../../blobs/4783fe10ac3adce15ac8f358ef5462739852c569
+== api
+{"object":"list","data":[{"id":"Qwen/Qwen2.5-7B-Instruct","object":"model","created":1796731914,"owned_by":"vllm","root":"Qwen/Qwen2.5-7B-Instruct","parent":null,"max_model_len":4096,"permission":[{"id":"modelperm-a5e5a6ee2bd965ad","object":"model_permission","created":1796731914,"allow_create_engine":false,"allow_sampling":true,"allow_logprobs":true,"allow_search_indices":false,"allow_view":true,"allow_fine_tuning":false,"organization":"*","group":null,"is_blocking":false}]}]}
+{"version":"0.34.0"}
+vllm:num_requests_running{engine="0",model_name="/home/tb/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28"} 0.0
+vllm:num_requests_waiting{engine="0",model_name="/home/tb/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28"} 0.0
+vllm:num_requests_waiting_by_reason{engine="0",model_name="/home/tb/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",reason="capacity"} 0.0
+vllm:num_requests_waiting_by_reason{engine="0",model_name="/home/tb/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",reason="deferred"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="/home/tb/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28"} 0.0
+vllm:prompt_tokens_total{engine="0",model_name="/home/tb/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28"} 68.0
+vllm:cache_config_info{_block_size_resolved="True",_extensible_kv_cache_resolved="True",block_size="64",cache_dtype="auto",cache_hit_alignment_tokens="None",effective_attention_block_size="64",enable_extensible_kv_cache="True",enable_mamba_shared_prefix_checkpoint="False",enable_prefix_caching="True",engine="0",gpu_memory_utilization="0.85",hash_block_size="None",is_attention_free="False",kv_cache_dtype_skip_layers="[]",kv_cache_layout="None",kv_cache_max_concurrency="18.25",kv_cache_memory_bytes="None",kv_cache_size_tokens="74752",kv_offloading_backend="native",kv_offloading_size="None",kv_sharing_fast_prefill="False",mamba_block_size="None",mamba_cache_dtype="auto",mamba_cache_mode="none",mamba_page_size_padded="None",mamba_ssm_cache_dtype="auto",num_cpu_blocks="None",num_gpu_blocks="1168",num_gpu_blocks_override="None",prefix_cache_retention_interval="0",prefix_caching_hash_algo="sha256",prefix_match_unit="None",replayssm_buffer_len="16",simple_cpu_offload_num_blocks="None",skip_page_size_padded="None",sliding_window="None",swa_bounded_replay="True",use_kda_recoverssm="False",use_replayssm="False",user_specified_block_size="False"} 1.0
+== logs
+-rw-rw-r-- 1 tb tb   46488 Dec  8 07:11 /home/tb/vllm.log
+-rw-rw-r-- 1 tb tb 5152749 Dec  7 19:38 /home/tb/vllm.mistral.log
+-rw-rw-r-- 1 tb tb   45676 Nov 24 18:57 /home/tb/vllm.qwen.log
