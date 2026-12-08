@@ -280,3 +280,44 @@ The H1–H8 thresholds and rules (§4) are unchanged.
 - **M6 decomposition:** every executor sees the same shared context, which stays cacheable, and is assigned a different contiguous **evidence partition** (document indices) in its private note, "carry out part i of the plan". Outputs are MAFB JSON with max_tokens = min(768, 4,096 − prompt).
 - **Orchestrator:** runs on gpu-node-1 and addresses GPU 1 as `http://10.10.10.1:8000` (same host) and GPU 2 as `http://10.10.10.2:8000`. GPU 1 is sampled by node-1's nvidia-smi (100 ms). GPU 2 is sampled by an nvidia-smi on node-2, started per block by the driver. `/metrics` is polled on both every 0.25 s.
 - **Runs:** one run = one cell × one seed: 6 tasks × the cell's placements, in a rotated order per task. M6 is split into two runs of 12 tasks.
+
+### 12.5 V01 result and freeze (2026-12-08 07:50:21–07:57:17 ET, 416 s)
+
+V01 passed every check in §7. Data: `results/e2/raw/val/V01/v01.json`. It is not pooled with M1–M6.
+
+| Check | GPU 1 (node-1) | GPU 2 (node-2, `e2vllm0171`) | Pass |
+|---|---|---|---|
+| Config | vLLM 0.17.1, block 16, util 0.80, 4,662 blocks (3.98 GiB), chunked 2,048 | identical | yes |
+| Tokenization (chat + 1k-token document probes) | — | identical ids | yes |
+| Reset | repeat 1,040 cached → after reset 0 | repeat 1,040 → after reset `null` (vLLM omits zero; treated as 0) | yes |
+| Accounting (client `cached_tokens` vs server `local_cache_hit`) | 1,984 = 1,984 | 1,984 = 1,984 | yes |
+| Prefill | 0.2025 ms/token (TTFT 141 / 444 / 653 ms at 544 / ≈2,050 / 3,074 tokens) | 0.1994 ms/token (131 / 427 / 636 ms) | yes (Δ 1.5%) |
+| Decode step at b = 1 | 19.77 ms | 19.64 ms | yes (Δ 0.7%) |
+| s(b), b = 2 / 4 / 8 / 16 | 1.000 / 1.007 / 1.035 / 1.099 | 0.993 / 1.010 / 1.024 / 1.097 | measured (s(16) was assumed 1.15) |
+| Network, from node-1: `/health` p50; `/tokenize` (2k tokens) p50 | 0.32 ms; 6.1 ms | 0.33 ms; 7.0 ms | yes |
+| Clock (NTP offset) | −0.8 ms | −4.0 ms | yes (≤ 20 ms) |
+| Idle board power, model loaded | 29.6 W | 9.7 W | recorded (enters total energy) |
+| Busy board power (util > 80%) | 311 W | 301 W | recorded |
+| Placement plumbing (13 workflows: T1, T2k4, T3n4, T4, MR k4 × placements) | ledger `gpu` = rule in all | | yes |
+| Determinism: same task twice on one GPU | identical outputs | identical | yes |
+| Same task on GPU 1 vs GPU 2 | 5 of 6 node outputs identical (floating-point differences across devices) | | recorded |
+
+**Network (D5)** is in `results/e2/config/network.json`:
+- 941 Mbit/s achieved TCP throughput per direction (1 GiB over HTTP, single stream);
+- RTT 0.38 / 0.42 ms average.
+- At 57,344 B of fp16 KV per token, moving one token's KV takes about 0.49 ms over this link, against about 0.20 ms to recompute it. This is recorded for E3.
+
+**Recalibrated predictions (D8)** are in `results/e2/planning/budget_model_v01.json`, using s(b) averaged over both GPUs, a 19.71 ms step and 0.201 ms/token. The measured bound on splitting a balanced decode stage, s(k)/s(k/2) − 1, is:
+
+| k | Bound |
+|---|---|
+| 2 | −0.3% (no benefit) |
+| 4 | +1.2% |
+| 8 | +2.1% |
+| 16 | +6.7% |
+
+The P0 predictions shift by ≤ 0.013 in every cell. The direction of every hypothesis is unchanged.
+
+**Frozen static selector for §12.2 (2):** choose B3 when `budget_model_v01.json` predicts B3 / B1 < 0.97, else B1-G1. That is B3 for MRk4 and MRk8, and B1-G1 everywhere else.
+
+**Freeze.** This protocol (§1–§12) and `configs/e2/manifest.json` (38 runs, 672 workflows, `cells_sha256` in the file) are frozen by the commit containing this section. No confirmatory data had been collected at that point.

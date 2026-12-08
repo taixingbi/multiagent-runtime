@@ -15,6 +15,7 @@ decision rules use measured data.
 from __future__ import annotations
 
 import json
+import statistics as st
 import sys
 from dataclasses import dataclass, field
 
@@ -179,7 +180,33 @@ def cells() -> list[dict]:
     return c
 
 
+def calibrate(path: str) -> dict:
+    """Amendment 1 §12.3: replace s(b), decode step and prefill ms/token by V01 measurements (mean of both GPUs);
+    s(b) for b between measured points is interpolated linearly."""
+    global PRE, DEC
+    from pathlib import Path
+    v = json.loads(Path(path).read_text())
+    meas = {}
+    for b in (1, 2, 4, 8, 16):
+        meas[b] = st.mean(v["decode"][g][str(b)]["s"] for g in ("1", "2"))
+    DEC = st.mean(v["decode"][g]["1"]["step_ms_median"] for g in ("1", "2")) / 1000
+    slopes = []
+    for g in ("1", "2"):
+        p = v["prefill"][g]
+        slopes.append((p["2400"]["ttft_ms_median"] - p["400"]["ttft_ms_median"])
+                      / (p["2400"]["prompt_tokens"] - p["400"]["prompt_tokens"]))
+    PRE = st.mean(slopes) / 1000
+    pts = sorted(meas)
+    S.clear()
+    for b in range(1, 17):
+        lo = max(x for x in pts if x <= b)
+        hi = min(x for x in pts if x >= b)
+        S[b] = meas[lo] if lo == hi else meas[lo] + (meas[hi] - meas[lo]) * (b - lo) / (hi - lo)
+    return {"s": {b: round(S[b], 4) for b in pts}, "dec_ms": round(DEC * 1000, 3), "pre_ms_per_token": round(PRE * 1000, 4)}
+
+
 def main() -> None:
+    cal = calibrate(sys.argv[sys.argv.index("--v01") + 1]) if "--v01" in sys.argv else None
     rows, tot = [], {}
     for cell in cells():
         res = {}
@@ -194,7 +221,8 @@ def main() -> None:
                          "uncached_g1": r["unc"][1], "uncached_g2": r["unc"][2],
                          "busy_gpu_s": round(r["busy"][1] + r["busy"][2], 2)})
             tot[cell["block"]] = tot.get(cell["block"], 0.0) + cell["wf"] * (w + RESET_S)
-    json.dump({"rows": rows, "block_wall_s": {k: round(v) for k, v in tot.items()},
+    json.dump({"calibration": cal or {"s": S, "dec_ms": DEC * 1000, "pre_ms_per_token": PRE * 1000, "source": "E1.6"},
+               "rows": rows, "block_wall_s": {k: round(v) for k, v in tot.items()},
                "total_wall_s": round(sum(tot.values()))}, sys.stdout, indent=1)
     print()
 

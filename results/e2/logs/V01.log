@@ -1,0 +1,9 @@
+{"section": "idle", "t": 20.0}
+{"section": "parity", "t": 20.1, "ok": true}
+{"section": "reset", "t": 23.9, "r": {"1": {"first": 0, "repeat": 1040, "after_reset": 0, "prompt": 1045}, "2": {"first": null, "repeat": 1040, "after_reset": null, "prompt": 1045}}, "acc": {"1": {"client_cached": 1984, "server_cache_hit": 1984.0}, "2": {"client_cached": 1984, "server_cache_hit": 1984.0}}}
+{"section": "prefill", "t": 42.3, "p": {"1": {"400": 140.8, "1600": 444.0, "2400": 653.1}, "2": {"400": 131.1, "1600": 426.5, "2400": 635.6}}}
+{"section": "decode", "t": 211.5, "s": {"1": {"1": 1.0, "2": 1.0, "4": 1.007, "8": 1.035, "16": 1.099}, "2": {"1": 1.0, "2": 0.993, "4": 1.01, "8": 1.024, "16": 1.097}}, "step1": {"1": 19.77, "2": 19.64}}
+{"section": "network", "t": 212.0, "n": {"1": {"health_ms_p50": 0.3162365173920989, "health_ms_max": 5.7226920034736395, "tokenize2k_ms_p50": 6.142166559584439}, "2": {"health_ms_p50": 0.33263652585446835, "health_ms_max": 1.2173601426184177, "tokenize2k_ms_p50": 7.028030464425683}}}
+{"section": "plumbing", "t": 375.0, "ok": true}
+{"section": "determinism", "t": 414.6, "d": {"g1_repeat_identical": true, "g2_repeat_identical": true, "g1_vs_g2_identical": false, "g1_vs_g2_nodes_identical": 5, "n_nodes": 6, "wall_s": [9.75162649154663, 9.77792501449585, 9.632681608200073, 9.598217248916626]}}
+{"done": true, "wall_s": 414.7}

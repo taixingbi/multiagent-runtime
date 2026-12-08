@@ -1,0 +1,391 @@
+{
+ "t0": 1796734222.5196748,
+ "idle": {
+  "t0": 1796734222.5201464,
+  "t1": 1796734242.5203025
+ },
+ "parity": {
+  "1": {
+   "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"4662\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0",
+   "models": "Qwen/Qwen2.5-7B-Instruct",
+   "version": {
+    "version": "0.17.1"
+   }
+  },
+  "2": {
+   "cache_config_info": "vllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"4662\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0",
+   "models": "Qwen/Qwen2.5-7B-Instruct",
+   "version": {
+    "version": "0.17.1"
+   }
+  },
+  "tokenize_identical": true,
+  "n_tok": [
+   410,
+   1063
+  ]
+ },
+ "reset": {
+  "1": {
+   "first": 0,
+   "repeat": 1040,
+   "after_reset": 0,
+   "prompt": 1045
+  },
+  "2": {
+   "first": null,
+   "repeat": 1040,
+   "after_reset": null,
+   "prompt": 1045
+  }
+ },
+ "account": {
+  "1": {
+   "client_cached": 1984,
+   "server_cache_hit": 1984.0
+  },
+  "2": {
+   "client_cached": 1984,
+   "server_cache_hit": 1984.0
+  }
+ },
+ "prefill": {
+  "1": {
+   "400": {
+    "prompt_tokens": 544,
+    "ttft_ms_median": 140.84911346435547,
+    "ttft_ms": [
+     154.56795692443848,
+     141.33644104003906,
+     140.35344123840332,
+     135.14161109924316,
+     140.84911346435547
+    ]
+   },
+   "1600": {
+    "prompt_tokens": 2055,
+    "ttft_ms_median": 443.96257400512695,
+    "ttft_ms": [
+     443.96257400512695,
+     436.0835552215576,
+     436.9232654571533,
+     445.10936737060547,
+     444.96655464172363
+    ]
+   },
+   "2400": {
+    "prompt_tokens": 3074,
+    "ttft_ms_median": 653.1369686126709,
+    "ttft_ms": [
+     653.28049659729,
+     653.1369686126709,
+     652.616024017334,
+     644.1230773925781,
+     655.6046009063721
+    ]
+   }
+  },
+  "2": {
+   "400": {
+    "prompt_tokens": 544,
+    "ttft_ms_median": 131.11376762390137,
+    "ttft_ms": [
+     144.59848403930664,
+     130.1724910736084,
+     131.11376762390137,
+     130.8906078338623,
+     131.38556480407715
+    ]
+   },
+   "1600": {
+    "prompt_tokens": 2055,
+    "ttft_ms_median": 426.4817237854004,
+    "ttft_ms": [
+     426.57470703125,
+     426.9084930419922,
+     424.6537685394287,
+     425.01282691955566,
+     426.4817237854004
+    ]
+   },
+   "2400": {
+    "prompt_tokens": 3074,
+    "ttft_ms_median": 635.6024742126465,
+    "ttft_ms": [
+     637.6748085021973,
+     632.9939365386963,
+     635.6024742126465,
+     627.6562213897705,
+     637.3207569122314
+    ]
+   }
+  }
+ },
+ "decode": {
+  "1": {
+   "1": {
+    "step_ms_median": 19.769339467964922,
+    "n": 3,
+    "s": 1.0
+   },
+   "2": {
+    "step_ms_median": 19.768519962535187,
+    "n": 6,
+    "s": 0.9999585466458774
+   },
+   "4": {
+    "step_ms_median": 19.90719542783849,
+    "n": 12,
+    "s": 1.0069732203292354
+   },
+   "8": {
+    "step_ms_median": 20.45153356065937,
+    "n": 24,
+    "s": 1.0345076826567678
+   },
+   "16": {
+    "step_ms_median": 21.717125761742686,
+    "n": 48,
+    "s": 1.098525613206958
+   }
+  },
+  "2": {
+   "1": {
+    "step_ms_median": 19.641725689757106,
+    "n": 3,
+    "s": 1.0
+   },
+   "2": {
+    "step_ms_median": 19.510242050769282,
+    "n": 6,
+    "s": 0.9933059018813001
+   },
+   "4": {
+    "step_ms_median": 19.83333989685657,
+    "n": 12,
+    "s": 1.0097554670157822
+   },
+   "8": {
+    "step_ms_median": 20.111951641007963,
+    "n": 24,
+    "s": 1.0239401546828482
+   },
+   "16": {
+    "step_ms_median": 21.5484806135589,
+    "n": 48,
+    "s": 1.0970767514992912
+   }
+  }
+ },
+ "network": {
+  "1": {
+   "health_ms_p50": 0.3162365173920989,
+   "health_ms_max": 5.7226920034736395,
+   "tokenize2k_ms_p50": 6.142166559584439
+  },
+  "2": {
+   "health_ms_p50": 0.33263652585446835,
+   "health_ms_max": 1.2173601426184177,
+   "tokenize2k_ms_p50": 7.028030464425683
+  }
+ },
+ "plumbing": [
+  {
+   "cell": "T1_light",
+   "placement": "B1G1",
+   "gpu_rule_ok": true,
+   "wall_s": 9.334564447402954,
+   "uncached": {
+    "1": 1839,
+    "2": 0
+   },
+   "outputs": 448
+  },
+  {
+   "cell": "T1_light",
+   "placement": "B1G2",
+   "gpu_rule_ok": true,
+   "wall_s": 9.241140365600586,
+   "uncached": {
+    "1": 0,
+    "2": 1839
+   },
+   "outputs": 448
+  },
+  {
+   "cell": "T1_light",
+   "placement": "B2",
+   "gpu_rule_ok": true,
+   "wall_s": 9.70248556137085,
+   "uncached": {
+    "1": 2093,
+    "2": 1682
+   },
+   "outputs": 448
+  },
+  {
+   "cell": "T2k4_heavy",
+   "placement": "B1G1",
+   "gpu_rule_ok": true,
+   "wall_s": 9.689297437667847,
+   "uncached": {
+    "1": 2960,
+    "2": 0
+   },
+   "outputs": 1216
+  },
+  {
+   "cell": "T2k4_heavy",
+   "placement": "B2",
+   "gpu_rule_ok": true,
+   "wall_s": 9.80516266822815,
+   "uncached": {
+    "1": 1626,
+    "2": 3014
+   },
+   "outputs": 1216
+  },
+  {
+   "cell": "T2k4_heavy",
+   "placement": "B3",
+   "gpu_rule_ok": true,
+   "wall_s": 9.85435438156128,
+   "uncached": {
+    "1": 2918,
+    "2": 1722
+   },
+   "outputs": 1216
+  },
+  {
+   "cell": "T2k4_heavy",
+   "placement": "B1G2",
+   "gpu_rule_ok": true,
+   "wall_s": 9.602773666381836,
+   "uncached": {
+    "1": 0,
+    "2": 2960
+   },
+   "outputs": 1216
+  },
+  {
+   "cell": "T3n4_light",
+   "placement": "B1G1",
+   "gpu_rule_ok": true,
+   "wall_s": 18.488653421401978,
+   "uncached": {
+    "1": 2171,
+    "2": 0
+   },
+   "outputs": 896
+  },
+  {
+   "cell": "T3n4_light",
+   "placement": "B2",
+   "gpu_rule_ok": true,
+   "wall_s": 19.05275797843933,
+   "uncached": {
+    "1": 2582,
+    "2": 2405
+   },
+   "outputs": 896
+  },
+  {
+   "cell": "T4k4n2_heavy",
+   "placement": "B1G1",
+   "gpu_rule_ok": true,
+   "wall_s": 11.166081190109253,
+   "uncached": {
+    "1": 3202,
+    "2": 0
+   },
+   "outputs": 1280
+  },
+  {
+   "cell": "T4k4n2_heavy",
+   "placement": "B2",
+   "gpu_rule_ok": true,
+   "wall_s": 11.443270683288574,
+   "uncached": {
+    "1": 3126,
+    "2": 2620
+   },
+   "outputs": 1280
+  },
+  {
+   "cell": "T4k4n2_heavy",
+   "placement": "B3",
+   "gpu_rule_ok": true,
+   "wall_s": 11.37109637260437,
+   "uncached": {
+    "1": 3076,
+    "2": 2670
+   },
+   "outputs": 1280
+  },
+  {
+   "cell": "MRk4_prefill",
+   "placement": "B1G1",
+   "gpu_rule_ok": true,
+   "wall_s": 7.740782976150513,
+   "uncached": {
+    "1": 11709,
+    "2": 0
+   },
+   "outputs": 448
+  },
+  {
+   "cell": "MRk4_prefill",
+   "placement": "B2",
+   "gpu_rule_ok": true,
+   "wall_s": 6.607428312301636,
+   "uncached": {
+    "1": 5995,
+    "2": 6626
+   },
+   "outputs": 448
+  },
+  {
+   "cell": "MRk4_prefill",
+   "placement": "B3",
+   "gpu_rule_ok": true,
+   "wall_s": 6.6630377769470215,
+   "uncached": {
+    "1": 6531,
+    "2": 6090
+   },
+   "outputs": 448
+  }
+ ],
+ "determinism": {
+  "g1_repeat_identical": true,
+  "g2_repeat_identical": true,
+  "g1_vs_g2_identical": false,
+  "g1_vs_g2_nodes_identical": 5,
+  "n_nodes": 6,
+  "uncached": [
+   {
+    "1": 2944,
+    "2": 0
+   },
+   {
+    "1": 2944,
+    "2": 0
+   },
+   {
+    "1": 0,
+    "2": 2945
+   },
+   {
+    "1": 0,
+    "2": 2945
+   }
+  ],
+  "wall_s": [
+   9.75162649154663,
+   9.77792501449585,
+   9.632681608200073,
+   9.598217248916626
+  ]
+ },
+ "t1": 1796734637.206843
+}
