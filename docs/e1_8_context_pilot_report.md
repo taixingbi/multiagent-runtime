@@ -20,7 +20,7 @@
 | V01C + V01N validation (17 workflows) | 20:42:25–20:50:19 | 7.9 min | gpu-node-1 |
 | P01C controlled pilot (66 workflows) | 20:50:51–21:22:27 | 31.6 min (1,895 s) | gpu-node-1 |
 | P01N natural pilot (120 workflows) | 21:22:32–22:11:18 | 48.7 min (2,919 s) | gpu-node-1 |
-| Analysis, figures, reports | 22:11–22:22 | 11 min | none |
+| Analysis, figures, reports | 22:11–22:13 | 2 min | none |
 
 - **GPU time used:** 5,287 s = **1.47 GPU-h** of the 2.0 cap; the 1.9 h stop rule was not reached.
 - **Errors:** 0 errors in 203 workflows. Context overflows are designed outcomes and are recorded.
