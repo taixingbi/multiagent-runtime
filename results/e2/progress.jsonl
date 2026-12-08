@@ -1,2 +1,90 @@
 {"t_et": "2026-12-08T07:50:21-05:00", "event": "run_start", "run": "V01", "block": "V01"}
 {"t_et": "2026-12-08T07:57:17-05:00", "event": "run_end", "run": "V01", "block": "V01", "rc": 0, "wall_s": 416.0}
+{"t_et": "2026-12-08T07:58:08-05:00", "event": "block_start", "block": "M1", "git": "6a9a8e6"}
+{"t_et": "2026-12-08T07:58:08-05:00", "event": "run_start", "run": "M1_T1_light_s2101", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:01:05-05:00", "event": "run_end", "run": "M1_T1_light_s2101", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 177.1}
+{"t_et": "2026-12-08T08:01:05-05:00", "event": "run_start", "run": "M1_T1_light_s2102", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:04:03-05:00", "event": "run_end", "run": "M1_T1_light_s2102", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 177.5}
+{"t_et": "2026-12-08T08:04:03-05:00", "event": "run_start", "run": "M1_T2k2_heavy_s2101", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:08:38-05:00", "event": "run_end", "run": "M1_T2k2_heavy_s2101", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 275.7}
+{"t_et": "2026-12-08T08:08:38-05:00", "event": "run_start", "run": "M1_T2k2_heavy_s2102", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:13:14-05:00", "event": "run_end", "run": "M1_T2k2_heavy_s2102", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 275.4}
+{"t_et": "2026-12-08T08:13:14-05:00", "event": "run_start", "run": "M1_T2k4_heavy_s2101", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:17:18-05:00", "event": "run_end", "run": "M1_T2k4_heavy_s2101", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 244.4}
+{"t_et": "2026-12-08T08:17:18-05:00", "event": "run_start", "run": "M1_T2k4_heavy_s2102", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:21:22-05:00", "event": "run_end", "run": "M1_T2k4_heavy_s2102", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 244.4}
+{"t_et": "2026-12-08T08:21:22-05:00", "event": "run_start", "run": "M1_T2k8_heavy_s2101", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:23:42-05:00", "event": "run_end", "run": "M1_T2k8_heavy_s2101", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 139.5}
+{"t_et": "2026-12-08T08:23:42-05:00", "event": "run_start", "run": "M1_T2k8_heavy_s2102", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:26:01-05:00", "event": "run_end", "run": "M1_T2k8_heavy_s2102", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 139.3}
+{"t_et": "2026-12-08T08:26:01-05:00", "event": "run_start", "run": "M1_T2k4_light_s2101", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:27:53-05:00", "event": "run_end", "run": "M1_T2k4_light_s2101", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 111.8}
+{"t_et": "2026-12-08T08:27:53-05:00", "event": "run_start", "run": "M1_T2k4_light_s2102", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:29:45-05:00", "event": "run_end", "run": "M1_T2k4_light_s2102", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 112.2}
+{"t_et": "2026-12-08T08:29:45-05:00", "event": "run_start", "run": "M1_T3n4_light_s2101", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:33:36-05:00", "event": "run_end", "run": "M1_T3n4_light_s2101", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 230.4}
+{"t_et": "2026-12-08T08:33:36-05:00", "event": "run_start", "run": "M1_T3n4_light_s2102", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:37:26-05:00", "event": "run_end", "run": "M1_T3n4_light_s2102", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 230.2}
+{"t_et": "2026-12-08T08:37:26-05:00", "event": "run_start", "run": "M1_T4k4n2_heavy_s2101", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:40:57-05:00", "event": "run_end", "run": "M1_T4k4n2_heavy_s2101", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 211.0}
+{"t_et": "2026-12-08T08:40:57-05:00", "event": "run_start", "run": "M1_T4k4n2_heavy_s2102", "block": "M1", "attempt": 1}
+{"t_et": "2026-12-08T08:44:28-05:00", "event": "run_end", "run": "M1_T4k4n2_heavy_s2102", "block": "M1", "attempt": 1, "rc": 0, "wall_s": 211.0}
+{"t_et": "2026-12-08T08:44:51-05:00", "event": "block_end", "block": "M1", "spent_s": 3195.9}
+{"t_et": "2026-12-08T08:44:54-05:00", "event": "block_start", "block": "M2", "git": "6a9a8e6"}
+{"t_et": "2026-12-08T08:44:54-05:00", "event": "run_start", "run": "M2_T2k4_heavy_L256_s2101", "block": "M2", "attempt": 1}
+{"t_et": "2026-12-08T08:47:52-05:00", "event": "run_end", "run": "M2_T2k4_heavy_L256_s2101", "block": "M2", "attempt": 1, "rc": 0, "wall_s": 178.0}
+{"t_et": "2026-12-08T08:47:52-05:00", "event": "run_start", "run": "M2_T2k4_heavy_L256_s2102", "block": "M2", "attempt": 1}
+{"t_et": "2026-12-08T08:50:50-05:00", "event": "run_end", "run": "M2_T2k4_heavy_L256_s2102", "block": "M2", "attempt": 1, "rc": 0, "wall_s": 177.6}
+{"t_et": "2026-12-08T08:50:50-05:00", "event": "run_start", "run": "M2_T2k4_heavy_L2048_s2101", "block": "M2", "attempt": 1}
+{"t_et": "2026-12-08T08:54:03-05:00", "event": "run_end", "run": "M2_T2k4_heavy_L2048_s2101", "block": "M2", "attempt": 1, "rc": 0, "wall_s": 193.7}
+{"t_et": "2026-12-08T08:54:03-05:00", "event": "run_start", "run": "M2_T2k4_heavy_L2048_s2102", "block": "M2", "attempt": 1}
+{"t_et": "2026-12-08T08:57:16-05:00", "event": "run_end", "run": "M2_T2k4_heavy_L2048_s2102", "block": "M2", "attempt": 1, "rc": 0, "wall_s": 192.9}
+{"t_et": "2026-12-08T08:57:16-05:00", "event": "run_start", "run": "M2_T1_light_L2048_s2101", "block": "M2", "attempt": 1}
+{"t_et": "2026-12-08T08:59:21-05:00", "event": "run_end", "run": "M2_T1_light_L2048_s2101", "block": "M2", "attempt": 1, "rc": 0, "wall_s": 124.9}
+{"t_et": "2026-12-08T08:59:21-05:00", "event": "run_start", "run": "M2_T1_light_L2048_s2102", "block": "M2", "attempt": 1}
+{"t_et": "2026-12-08T09:01:26-05:00", "event": "run_end", "run": "M2_T1_light_L2048_s2102", "block": "M2", "attempt": 1, "rc": 0, "wall_s": 124.5}
+{"t_et": "2026-12-08T09:01:28-05:00", "event": "block_end", "block": "M2", "spent_s": 4187.5}
+{"t_et": "2026-12-08T09:01:29-05:00", "event": "block_start", "block": "M3", "git": "6a9a8e6"}
+{"t_et": "2026-12-08T09:01:29-05:00", "event": "run_start", "run": "M3_T2k4_skewed_s2101", "block": "M3", "attempt": 1}
+{"t_et": "2026-12-08T09:05:41-05:00", "event": "run_end", "run": "M3_T2k4_skewed_s2101", "block": "M3", "attempt": 1, "rc": 0, "wall_s": 251.3}
+{"t_et": "2026-12-08T09:05:41-05:00", "event": "run_start", "run": "M3_T2k4_skewed_s2102", "block": "M3", "attempt": 1}
+{"t_et": "2026-12-08T09:09:52-05:00", "event": "run_end", "run": "M3_T2k4_skewed_s2102", "block": "M3", "attempt": 1, "rc": 0, "wall_s": 251.4}
+{"t_et": "2026-12-08T09:09:52-05:00", "event": "run_start", "run": "M3_T2k4_straggler_s2101", "block": "M3", "attempt": 1}
+{"t_et": "2026-12-08T09:15:58-05:00", "event": "run_end", "run": "M3_T2k4_straggler_s2101", "block": "M3", "attempt": 1, "rc": 0, "wall_s": 366.2}
+{"t_et": "2026-12-08T09:15:58-05:00", "event": "run_start", "run": "M3_T2k4_straggler_s2102", "block": "M3", "attempt": 1}
+{"t_et": "2026-12-08T09:22:04-05:00", "event": "run_end", "run": "M3_T2k4_straggler_s2102", "block": "M3", "attempt": 1, "rc": 0, "wall_s": 366.1}
+{"t_et": "2026-12-08T09:22:07-05:00", "event": "block_end", "block": "M3", "spent_s": 5422.5}
+{"t_et": "2026-12-08T09:22:08-05:00", "event": "block_start", "block": "M4", "git": "6a9a8e6"}
+{"t_et": "2026-12-08T09:22:08-05:00", "event": "run_start", "run": "M4_MRk4_prefill_s2101", "block": "M4", "attempt": 1}
+{"t_et": "2026-12-08T09:24:21-05:00", "event": "run_end", "run": "M4_MRk4_prefill_s2101", "block": "M4", "attempt": 1, "rc": 0, "wall_s": 132.8}
+{"t_et": "2026-12-08T09:24:21-05:00", "event": "run_start", "run": "M4_MRk4_prefill_s2102", "block": "M4", "attempt": 1}
+{"t_et": "2026-12-08T09:26:34-05:00", "event": "run_end", "run": "M4_MRk4_prefill_s2102", "block": "M4", "attempt": 1, "rc": 0, "wall_s": 132.9}
+{"t_et": "2026-12-08T09:26:34-05:00", "event": "run_start", "run": "M4_MRk8_prefill_s2101", "block": "M4", "attempt": 1}
+{"t_et": "2026-12-08T09:29:15-05:00", "event": "run_end", "run": "M4_MRk8_prefill_s2101", "block": "M4", "attempt": 1, "rc": 0, "wall_s": 161.4}
+{"t_et": "2026-12-08T09:29:15-05:00", "event": "run_start", "run": "M4_MRk8_prefill_s2102", "block": "M4", "attempt": 1}
+{"t_et": "2026-12-08T09:31:57-05:00", "event": "run_end", "run": "M4_MRk8_prefill_s2102", "block": "M4", "attempt": 1, "rc": 0, "wall_s": 161.4}
+{"t_et": "2026-12-08T09:31:57-05:00", "event": "run_start", "run": "M4_T2k16_light_s2101", "block": "M4", "attempt": 1}
+{"t_et": "2026-12-08T09:33:15-05:00", "event": "run_end", "run": "M4_T2k16_light_s2101", "block": "M4", "attempt": 1, "rc": 0, "wall_s": 78.5}
+{"t_et": "2026-12-08T09:33:15-05:00", "event": "run_start", "run": "M4_T2k16_light_s2102", "block": "M4", "attempt": 1}
+{"t_et": "2026-12-08T09:34:34-05:00", "event": "run_end", "run": "M4_T2k16_light_s2102", "block": "M4", "attempt": 1, "rc": 0, "wall_s": 78.5}
+{"t_et": "2026-12-08T09:34:39-05:00", "event": "block_end", "block": "M4", "spent_s": 6168.0}
+{"t_et": "2026-12-08T09:34:40-05:00", "event": "block_start", "block": "M5", "git": "6a9a8e6"}
+{"t_et": "2026-12-08T09:34:40-05:00", "event": "run_start", "run": "M5_T2k4_heavy_L2048_warmboth_s2101", "block": "M5", "attempt": 1}
+{"t_et": "2026-12-08T09:37:58-05:00", "event": "run_end", "run": "M5_T2k4_heavy_L2048_warmboth_s2101", "block": "M5", "attempt": 1, "rc": 0, "wall_s": 197.8}
+{"t_et": "2026-12-08T09:37:58-05:00", "event": "run_start", "run": "M5_T2k4_heavy_L2048_warmboth_s2102", "block": "M5", "attempt": 1}
+{"t_et": "2026-12-08T09:41:15-05:00", "event": "run_end", "run": "M5_T2k4_heavy_L2048_warmboth_s2102", "block": "M5", "attempt": 1, "rc": 0, "wall_s": 197.7}
+{"t_et": "2026-12-08T09:41:15-05:00", "event": "run_start", "run": "M5_T2k4_heavy_L2048_warmG1_s2101", "block": "M5", "attempt": 1}
+{"t_et": "2026-12-08T09:43:27-05:00", "event": "run_end", "run": "M5_T2k4_heavy_L2048_warmG1_s2101", "block": "M5", "attempt": 1, "rc": 0, "wall_s": 131.3}
+{"t_et": "2026-12-08T09:43:27-05:00", "event": "run_start", "run": "M5_T2k4_heavy_L2048_warmG1_s2102", "block": "M5", "attempt": 1}
+{"t_et": "2026-12-08T09:45:37-05:00", "event": "run_end", "run": "M5_T2k4_heavy_L2048_warmG1_s2102", "block": "M5", "attempt": 1, "rc": 0, "wall_s": 130.5}
+{"t_et": "2026-12-08T09:45:37-05:00", "event": "run_start", "run": "M5_T1_light_L2048_warmG1_s2101", "block": "M5", "attempt": 1}
+{"t_et": "2026-12-08T09:47:42-05:00", "event": "run_end", "run": "M5_T1_light_L2048_warmG1_s2101", "block": "M5", "attempt": 1, "rc": 0, "wall_s": 125.0}
+{"t_et": "2026-12-08T09:47:42-05:00", "event": "run_start", "run": "M5_T1_light_L2048_warmG1_s2102", "block": "M5", "attempt": 1}
+{"t_et": "2026-12-08T09:49:47-05:00", "event": "run_end", "run": "M5_T1_light_L2048_warmG1_s2102", "block": "M5", "attempt": 1, "rc": 0, "wall_s": 124.7}
+{"t_et": "2026-12-08T09:49:50-05:00", "event": "block_end", "block": "M5", "spent_s": 7075.0}
+{"t_et": "2026-12-08T09:49:51-05:00", "event": "block_start", "block": "M6", "git": "6a9a8e6"}
+{"t_et": "2026-12-08T09:49:51-05:00", "event": "run_start", "run": "M6_T2k4p_natural_a", "block": "M6", "attempt": 1}
+{"t_et": "2026-12-08T09:53:48-05:00", "event": "run_end", "run": "M6_T2k4p_natural_a", "block": "M6", "attempt": 1, "rc": 0, "wall_s": 237.1}
+{"t_et": "2026-12-08T09:53:48-05:00", "event": "run_start", "run": "M6_T2k4p_natural_b", "block": "M6", "attempt": 1}
+{"t_et": "2026-12-08T09:57:49-05:00", "event": "run_end", "run": "M6_T2k4p_natural_b", "block": "M6", "attempt": 1, "rc": 0, "wall_s": 240.9}
+{"t_et": "2026-12-08T09:57:51-05:00", "event": "block_end", "block": "M6", "spent_s": 7553.0}

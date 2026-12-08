@@ -1,0 +1,55 @@
+{
+ "block": "M6",
+ "cell": "T2k4p_natural",
+ "cell_spec": {
+  "E": [],
+  "P": null,
+  "V": null,
+  "block": "M6",
+  "doc_words": 800,
+  "k": 4,
+  "n": 1,
+  "n_tasks": 24,
+  "name": "T2k4p_natural",
+  "natural": true,
+  "placements": [
+   "B1G1",
+   "B2",
+   "B3"
+  ],
+  "seeds": [
+   0
+  ],
+  "topo": "T2",
+  "unique_words": 0,
+  "warm": "none"
+ },
+ "end_et": "2026-12-08T09:57:49-05:00",
+ "errors": 0,
+ "git": "6a9a8e6",
+ "mock": false,
+ "name": "M6_T2k4p_natural_b",
+ "placements": [
+  "B1G1",
+  "B2",
+  "B3"
+ ],
+ "seed": 0,
+ "stage": "main",
+ "start_et": "2026-12-08T09:53:49-05:00",
+ "task_ids": [
+  "hotpotqa_validation_5a7dc7895542995ed0d16673",
+  "hotpotqa_validation_5a7f296f55429934daa2fd10",
+  "hotpotqa_validation_5a803d695542996402f6a494",
+  "hotpotqa_validation_5a83108d55429966c78a6b1e",
+  "hotpotqa_validation_5a8327fd5542990548d0b1a3",
+  "hotpotqa_validation_5a8361f35542996488c2e431",
+  "hotpotqa_validation_5a8468c95542990548d0b2b1",
+  "hotpotqa_validation_5a8639545542991e771815c7",
+  "hotpotqa_validation_5a869e845542991e7718166f",
+  "hotpotqa_validation_5a8777395542996e4f3087f3",
+  "hotpotqa_validation_5a8796345542994846c1cda3",
+  "hotpotqa_validation_5a88a42f554299206df2b317"
+ ],
+ "wall_s": 240.3
+}

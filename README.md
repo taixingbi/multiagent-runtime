@@ -19,7 +19,7 @@ Platform 3 has its own experiment numbering (E1, E2, …), research questions, p
 | E1.6 | Single-GPU, single-session multi-agent workflow topology characterization | **complete** (2026-12-07, T16-D14) | `docs/e1_6/final_report.md` | `src/e16`, `docs/e1_6/`, `configs/e1_6/`, `results/e1_6/` |
 | E1.7-Prefix | Topology-aware shared prefix scheduling pilot | **closed, NO-GO** (2026-12-07; accepted by owner 2026-12-08) | `docs/e1_7_prefix_pilot_report.md` | `docs/e1_7_prefix_*`, `results/e1_7p/` |
 | E1.8-Context | Cache-aware context management pilot | **closed, NO-GO for compression**; A2 adopted as context baseline (2026-12-07; accepted 2026-12-08) | `docs/e1_8_context_pilot_report.md` | `src/e18c`, `docs/e1_8_context_*`, `results/e1_8c/` |
-| E2 | Multi-GPU (two replicas), single-session multi-agent placement | **E2-P0 complete, stopped at G-E2-P0** (2026-12-08); GPU work not yet approved | `docs/e2_experimental_protocol.md` | `docs/e2_*`, `scripts/e2_*`, `results/e2/` |
+| E2 | Multi-GPU (two replicas), single-session multi-agent placement | **Baseline complete, stopped at the E2 baseline gate** (2026-12-08): 672 workflows; co-location wins except in prefill-heavy map-reduce (0.78–0.86); formal gate GO, selector capture 88.4% (see `docs/e2_baseline_report.md`); node-2 restored | `docs/e2_experimental_protocol.md` | `docs/e2_*`, `scripts/e2_*`, `results/e2/` |
 
 Naming note: the name "E1.6" was reused. Decision IDs `E16-Dxx` and commits prefixed `E1.6:` before a79385a belong to E1.5s. The topology study uses `T16-Dxx` and the commit prefix `E1.6 (topology):`. See `docs/e1_5s/naming.md`.
 

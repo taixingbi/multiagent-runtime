@@ -319,7 +319,8 @@ def figures(rows: list[dict], wfs: list[dict], v01: dict | None) -> None:
                     color=col.get(r["placement"], "k"), ms=4)
     ax.set_yticks(range(len(rr)), [f'{r["cell"]} · {r["placement"]}' for r in rr], fontsize=7)
     ax.axvline(1, color="k", lw=0.8)
-    ax.axvspan(0, 0.9, color="#1f77b4", alpha=0.06)
+    ax.axvspan(0.7, 0.9, color="#1f77b4", alpha=0.06)
+    ax.set_xlim(0.7, 1.1)
     ax.set_xlabel("workflow wall / B1-G1 (median of paired ratios, 95% CI)")
     ax.set_title("E2: placement vs single-GPU co-location (blue band: ≥10% faster)")
     ax.invert_yaxis()
@@ -327,7 +328,10 @@ def figures(rows: list[dict], wfs: list[dict], v01: dict | None) -> None:
     fig.savefig(FIG / "fig1_wall_ratio.png", dpi=150)
     plt.close(fig)
     # fig2 latency-energy plane for multi-placement cells
-    cs = [c.name for c in CELLS if sum(1 for r in rows if r["cell"] == c.name) >= 3][:9]
+    multi = [c.name for c in CELLS if sum(1 for r in rows if r["cell"] == c.name) >= 3]
+    key = ("MRk4_prefill", "MRk8_prefill", "T2k4_heavy_L2048_warmboth", "T2k4p_natural")
+    cs = [c for c in key if c in multi] + [c for c in multi if c not in key]
+    cs = cs[:9]
     fig, axs = plt.subplots(3, 3, figsize=(11, 9))
     for ax, cn in zip(axs.flat, cs, strict=False):
         for r in [x for x in rows if x["cell"] == cn]:
